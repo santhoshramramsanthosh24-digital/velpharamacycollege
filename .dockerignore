@@ -5,4 +5,8 @@
 .vercelignore
 Dockerfile*
 *.log
+.DS_Store
+Thumbs.db
+data/security_log.json
+data/traffic_analytics.json
 

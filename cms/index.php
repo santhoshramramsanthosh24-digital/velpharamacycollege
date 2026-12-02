@@ -631,7 +631,7 @@ if (!function_exists('cms_render_image_field')) {
                     <tr data-faculty-row="<?= strtolower(htmlspecialchars($fac['name'] . ' ' . $fac['department'])) ?>">
                       <td>
                         <img src="/<?= htmlspecialchars($fac['image']) ?>" alt="<?= htmlspecialchars($fac['name']) ?>"
-                          class="cms-faculty-thumb" onerror="this.src='/assets/images/Faculty/Dr. G. Saravanan.png'">
+                          class="cms-faculty-thumb" onerror="this.src='/assets/images/Faculty/Dr. G. Saravanan.jpg'">
                       </td>
                       <td style="font-weight: 600; color: #64748B;"><?= (int) $fac['sno'] ?></td>
                       <td>
@@ -1664,7 +1664,7 @@ if (!function_exists('cms_render_image_field')) {
                     <input type="text" id="ab_princ_desig" class="cms-form-control"
                       value="<?= htmlspecialchars($about_data['principal_address']['designation'] ?? 'Principal & Professor, VEL Pharmacy College') ?>">
                   </div>
-                  <?php cms_render_image_field('Principal Portrait Photo', 'ab_princ_img', $about_data['principal_address']['image'] ?? 'assets/images/Faculty/Dr. G. Saravanan.png'); ?>
+                  <?php cms_render_image_field('Principal Portrait Photo', 'ab_princ_img', $about_data['principal_address']['image'] ?? 'assets/images/Faculty/Dr. G. Saravanan.jpg'); ?>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Address / Message to Students</label>
                     <textarea id="ab_princ_msg" class="cms-form-control"
@@ -2760,7 +2760,7 @@ if (!function_exists('cms_render_image_field')) {
           <input type="text" id="facp_banner_badge" class="cms-form-control"
             value="<?= htmlspecialchars($faculties_page_data['banner']['badge'] ?? 'PCI Approved Cadre') ?>">
         </div>
-        <?php cms_render_image_field('Banner Image URL', 'facp_banner_image', $faculties_page_data['banner']['image'] ?? 'assets/images/Faculty/Dr. G. Saravanan.png'); ?>
+        <?php cms_render_image_field('Banner Image URL', 'facp_banner_image', $faculties_page_data['banner']['image'] ?? 'assets/images/Faculty/Dr. G. Saravanan.jpg'); ?>
         <div class="cms-form-group">
           <label class="cms-form-label">Intro Heading</label>
           <input type="text" id="facp_intro_title" class="cms-form-control"
@@ -3799,14 +3799,14 @@ if (!function_exists('cms_render_image_field')) {
           <div style="display: flex; gap: 1.5rem; margin-bottom: 1.5rem; align-items: center;">
             <div
               style="width: 100px; height: 120px; border-radius: var(--radius-md); overflow: hidden; border: 2px solid var(--cms-border); flex-shrink: 0; background: #F8FAFC;">
-              <img id="facultyImgPreview" src="assets/images/Faculty/Dr. G. Saravanan.png"
+              <img id="facultyImgPreview" src="assets/images/Faculty/Dr. G. Saravanan.jpg"
                 style="width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;">
             </div>
             <div style="flex-grow: 1;">
               <label class="cms-form-label">Portrait Image</label>
               <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
                 <input type="text" id="facultyFormImage" name="image" class="cms-form-control"
-                  value="assets/images/Faculty/Dr. G. Saravanan.png">
+                  value="assets/images/Faculty/Dr. G. Saravanan.jpg">
                 <button type="button" class="cms-btn cms-btn-secondary cms-btn-sm"
                   onclick="document.getElementById('facultyImgFileInput').click()">Browse</button>
               </div>

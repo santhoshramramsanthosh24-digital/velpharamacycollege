@@ -46,7 +46,7 @@ if (!isset($faculties)) {
       'dept_slug' => 'chemistry',
       'dept_color' => '#1E6A4D',
       'experience' => '18.5+ Years',
-      'image' => 'assets/images/Faculty/Dr. G. Saravanan.png',
+      'image' => 'assets/images/Faculty/Dr. G. Saravanan.jpg',
       'featured' => true,
       'is_doctorate' => true,
       'badge' => 'Principal & Head',
@@ -83,12 +83,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'chemistry',
       'dept_color' => '#1E6A4D',
       'experience' => '15+ Years',
-      'image' => 'assets/images/Faculty/Dr. R.Kumanan.jpeg',
+      'image' => 'assets/images/Faculty/Dr. R. Kumanan.jpg',
       'featured' => false,
       'is_doctorate' => true,
       'badge' => 'Doctorate / Ph.D.',
       'cadre' => 'Professor & Research Mentor',
-      'email' => 'r.kumanan@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Department of Pharmaceutical Chemistry (Block A, Room 104)',
       'description' => 'Dr. R. Kumanan is an esteemed Professor with over 15 years of academic and investigative expertise in pharmaceutical chemistry, chromatographic method development, and drug discovery. He guides scholars in advanced analytical techniques, reverse-phase HPLC characterization, and molecular analysis of active pharmaceutical ingredients.',
       'specializations' => [
@@ -119,12 +119,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'pharmacognosy',
       'dept_color' => '#1E6A4D',
       'experience' => '14+ Years',
-      'image' => 'assets/images/Faculty/Dr. G. Avinash Kumar.png',
+      'image' => 'assets/images/Faculty/Dr. G. Avinash Kumar.jpg',
       'featured' => false,
       'is_doctorate' => true,
       'badge' => 'Doctorate / Ph.D.',
       'cadre' => 'Associate Professor & Research Guide',
-      'email' => 'g.avinash@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Phytomedicine Research Center (Block B, Room 206)',
       'description' => 'Dr. G. Avinash Kumar holds a Ph.D. with close to 14 years of teaching and investigative research in natural product chemistry, botanical standardizations, and ethnopharmacology. He guides scholars in chromatographic separation of plant active principles, antioxidant bioassays, and standardization of traditional herbal formulations.',
       'specializations' => [
@@ -155,12 +155,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'pharmacology',
       'dept_color' => '#D6B56D',
       'experience' => '10+ Years',
-      'image' => 'assets/images/Faculty/Dr. Kasireddy Paul.jpeg',
+      'image' => 'assets/images/Faculty/Dr. Kasireddy Paul Babu.jpg',
       'featured' => false,
       'is_doctorate' => true,
       'badge' => 'Doctorate / Ph.D.',
       'cadre' => 'Associate Professor & Research Guide',
-      'email' => 'kasireddy.paul@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Preclinical Pharmacology Research Lab (Block A, Room 208)',
       'description' => 'Dr. Kasireddy Paul is a seasoned doctoral researcher and educator specializing in preclinical in-vivo/in-vitro screening, artificial intelligence in precision therapeutics, and neuropharmacological evaluations. He leads advanced investigational pharmacology protocols and guides scholars in translational drug mechanisms.',
       'specializations' => [
@@ -191,12 +191,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'pharmacognosy',
       'dept_color' => '#1E6A4D',
       'experience' => '11+ Years',
-      'image' => 'assets/images/Faculty/Dr. Sudha S.jpeg',
+      'image' => 'assets/images/Faculty/Dr. S. Sudha.jpg',
       'featured' => false,
       'is_doctorate' => true,
       'badge' => 'Doctorate / Ph.D.',
       'cadre' => 'Associate Professor & Phytomedicine Researcher',
-      'email' => 'sudha.s@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Pharmacognosy Research Lab (Block B, Room 204)',
       'description' => 'Dr. Sudha S. brings over 11 years of academic excellence and doctoral expertise in natural pharmacognosy, herbal monograph standardization, and botanical secondary metabolites. She trains students in phytochemical extraction, tissue microscopy, and quality verification of indigenous herbal drugs.',
       'specializations' => [
@@ -227,12 +227,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'pharmacology',
       'dept_color' => '#D6B56D',
       'experience' => '4+ Years',
-      'image' => 'assets/images/Faculty/Mrs. Paladugu Pravallika.png',
+      'image' => 'assets/images/Faculty/Mrs. Paladugu Pravallika.jpg',
       'featured' => false,
       'is_doctorate' => false,
       'badge' => 'Faculty Mentor',
       'cadre' => 'Assistant Professor',
-      'email' => 'p.pravallika@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Preclinical Pharmacology Lab (Block A, Room 210)',
       'description' => 'Mrs. Paladugu Pravallika brings dynamic teaching pedagogy and research enthusiasm in preclinical screening, neuropharmacology, and toxicological bioassays. She engages students through computer-simulated software models, reinforcing receptor theory, autonomic drug interactions, and physiological principles.',
       'specializations' => [
@@ -262,12 +262,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'pharmaceutics',
       'dept_color' => '#1E6A4D',
       'experience' => '3+ Years',
-      'image' => 'assets/images/Faculty/Mrs. S. Jancyrani.jpeg',
+      'image' => 'assets/images/Faculty/Mrs. S. Jancyrani.jpg',
       'featured' => false,
       'is_doctorate' => false,
       'badge' => 'Formulation Specialist',
       'cadre' => 'Assistant Professor',
-      'email' => 's.jancyrani@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Pharmaceutics Formulation Lab (Block A, Room 105)',
       'description' => 'Mrs. S. Jancyrani specializes in pharmaceutics, novel drug delivery systems, and solid oral dosage form technology. She is committed to fostering practical formulation competence among students, with hands-on practice in granulation, tablet compression, and dissolution evaluation.',
       'specializations' => [
@@ -297,12 +297,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'pharmaceutics',
       'dept_color' => '#1E6A4D',
       'experience' => '4+ Years',
-      'image' => 'assets/images/Faculty/C.DIVYA.png',
+      'image' => 'assets/images/Faculty/Mrs. Chittoor Divya.jpg',
       'featured' => false,
       'is_doctorate' => false,
       'badge' => 'Cosmetic & NDDS',
       'cadre' => 'Assistant Professor',
-      'email' => 'c.divya@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Pharmaceutics Pilot Plant & Lab (Block A, Room 108)',
       'description' => 'Mrs. C. Divya brings 4+ years of experience in dosage formulation design, cosmetic science, and physical pharmacy. She combines theoretical lectures with practical lab drills covering emulsification, suspension stability, cosmetic compounding, and dosage form packaging.',
       'specializations' => [
@@ -333,12 +333,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'analysis',
       'dept_color' => '#D6B56D',
       'experience' => '3+ Years',
-      'image' => 'assets/images/Faculty/Ms. M. Divya.jpeg',
+      'image' => 'assets/images/Faculty/Ms. M. Divya.jpg',
       'featured' => false,
       'is_doctorate' => false,
       'badge' => 'Analytical Specialist',
       'cadre' => 'Assistant Professor',
-      'email' => 'm.divya@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Central Instrumental Analysis Lab (Ground Floor, Room 102)',
       'description' => 'Ms. M. Divya is a dedicated faculty member in pharmaceutical analysis with expertise in spectrophotometric method development, instrumental chromatography, and validation per ICH protocols. She coordinates hands-on analytical instrumentation training for undergraduate pharmacy scholars.',
       'specializations' => [
@@ -369,12 +369,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'pharmaceutics',
       'dept_color' => '#1E6A4D',
       'experience' => '4+ Years',
-      'image' => 'assets/images/Faculty/Mrs. Devibala.jpeg',
+      'image' => 'assets/images/Faculty/Mrs. P K Devibala.jpg',
       'featured' => false,
       'is_doctorate' => false,
       'badge' => 'Faculty Mentor',
       'cadre' => 'Assistant Professor',
-      'email' => 'devibala@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Pharmaceutics & Traditional Medicine Lab (Block A, Room 112)',
       'description' => 'Mrs. Devibala is a dedicated pharmaceutics educator and researcher with expertise in green nanotechnology, traditional medicine formulation, and novel delivery systems. She trains students in particulate science, herbal excipient optimization, and formulation stability.',
       'specializations' => [
@@ -405,12 +405,12 @@ if (!isset($faculties)) {
       'dept_slug' => 'pharmacology',
       'dept_color' => '#D6B56D',
       'experience' => '3+ Years',
-      'image' => 'assets/images/Faculty/Mrs. Pooja.jpeg',
+      'image' => 'assets/images/Faculty/Mrs. Chandragiri Pooja.jpg',
       'featured' => false,
       'is_doctorate' => false,
       'badge' => 'Faculty Mentor',
       'cadre' => 'Assistant Professor',
-      'email' => 'pooja@velpharmacycollege.com',
+      'email' => '',
       'office' => 'Department of Pharmacology (Block A, Room 212)',
       'description' => 'Mrs. Pooja specializes in pharmacology screening protocols, clinical pharmacy practice, and pharmacovigilance. She focuses on interactive teaching methods, clinical case problem-solving, and receptor mechanism demonstrations for pharmacy students.',
       'specializations' => [
@@ -908,7 +908,7 @@ include __DIR__ . '/includes/header.php';
           </svg>
           <span id="modalFacultyOffice">Administrative Wing, Room 101</span>
         </div>
-        <div class="modal-contact-item">
+        <div class="modal-contact-item" id="modalFacultyEmailContainer">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
@@ -1041,6 +1041,7 @@ include __DIR__ . '/includes/header.php';
     const modalFacultyOffice = document.getElementById('modalFacultyOffice');
     const modalFacultyEmail = document.getElementById('modalFacultyEmail');
     const modalFacultyEmailLink = document.getElementById('modalFacultyEmailLink');
+    const modalFacultyEmailContainer = document.getElementById('modalFacultyEmailContainer');
 
     // 1. FILTERING ENGINE
     function applyFilters() {
@@ -1157,8 +1158,13 @@ include __DIR__ . '/includes/header.php';
       modalCadreTag.textContent = data.cadre || 'PCI Approved Faculty';
       modalFacultyBio.textContent = data.description;
       modalFacultyOffice.textContent = data.office || 'Main Pharmacy Block';
-      modalFacultyEmail.textContent = data.email || 'info@velpharmacycollege.com';
-      modalFacultyEmailLink.href = `mailto:${data.email || 'info@velpharmacycollege.com'}`;
+      if (data.email && data.email.trim() !== '') {
+        modalFacultyEmail.textContent = data.email;
+        modalFacultyEmailLink.href = `mailto:${data.email}`;
+        if (modalFacultyEmailContainer) modalFacultyEmailContainer.style.display = 'flex';
+      } else {
+        if (modalFacultyEmailContainer) modalFacultyEmailContainer.style.display = 'none';
+      }
 
       // Handle Photo vs Monogram Avatar
       if (data.image && data.image.trim() !== '') {

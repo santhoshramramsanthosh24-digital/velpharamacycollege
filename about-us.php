@@ -198,7 +198,7 @@ $cta = $about_cms['cta_banner'] ?? [];
 
     <div class="principal-spotlight-card fade-up">
       <div class="principal-media">
-        <img src="<?= htmlspecialchars($principal['image'] ?? 'assets/images/Faculty/Dr. G. Saravanan.png') ?>" alt="<?= htmlspecialchars($principal['name'] ?? 'Principal') ?>" loading="lazy" width="450" height="520">
+        <img src="<?= htmlspecialchars($principal['image'] ?? 'assets/images/Faculty/Dr. G. Saravanan.jpg') ?>" alt="<?= htmlspecialchars($principal['name'] ?? 'Principal') ?>" loading="lazy" width="450" height="520">
       </div>
       <div class="principal-body">
         <div class="principal-quote">
