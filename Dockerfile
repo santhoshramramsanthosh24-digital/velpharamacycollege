@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:latest-alpine
+FROM dunglas/frankenphp:latest
 
 WORKDIR /app
 
