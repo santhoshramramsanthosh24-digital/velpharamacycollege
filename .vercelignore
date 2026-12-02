@@ -8,6 +8,4 @@ Thumbs.db
 data/security_log.json
 data/traffic_analytics.json
 *.log
-Dockerfile*
-.dockerignore
 
