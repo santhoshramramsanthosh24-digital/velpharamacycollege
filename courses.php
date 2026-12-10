@@ -152,12 +152,64 @@ $c_el = $courses_cms['eligibility'] ?? [];
 
       <div class="course-overview-card fade-up delay-2">
         <div class="course-overview-img-wrap">
-          <img src="<?= htmlspecialchars($c_ov['image'] ?? 'assets/images/IMG_0098-1-scaled.jpg') ?>" alt="VEL Pharmacy College Advanced Laboratory" class="course-overview-img">
+          <img src="<?= htmlspecialchars($c_ov['image'] ?? 'assets/images/pharmacy-lab-main.jpg') ?>" alt="VEL Pharmacy College Advanced Laboratory" class="course-overview-img">
           <div class="course-overview-badge-tag">
             <div style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-transform: uppercase; margin-bottom: 0.25rem;"><?= htmlspecialchars($c_ov['badge'] ?? 'Off-Campus Center & Hospital') ?></div>
-            <div style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-main);"><?= htmlspecialchars($c_ov['pill'] ?? 'VMCH Campus, Manjankaranai, Tiruvallur') ?></div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-main);"><?= htmlspecialchars($c_ov['pill'] ?? 'Vels Medical College & Hospital Campus (VMCH), Manjankaranai, Tiruvallur') ?></div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <?php
+    $proposed_courses = $courses_cms['proposed_courses'] ?? [
+      [
+        'name' => 'Pharm.D (Doctor of Pharmacy)',
+        'duration' => '6 Years (5 Yrs Study + 1 Yr Internship)',
+        'category' => 'Doctoral Clinical Program',
+        'desc' => 'Post-10+2 clinical pharmacy doctoral program focusing on hospital pharmacotherapy, ward rounds, and patient care.'
+      ],
+      [
+        'name' => 'M.Pharm (Pharmaceutics & Regulatory Affairs)',
+        'duration' => '2 Years (4 Semesters)',
+        'category' => 'Postgraduate Specialization',
+        'desc' => 'Advanced postgraduate master’s program in formulation development, novel drug delivery systems, and global regulatory affairs.'
+      ],
+      [
+        'name' => 'Ph.D. in Pharmaceutical Sciences',
+        'duration' => 'Doctoral Research Program',
+        'category' => 'Doctoral Research (Ph.D.)',
+        'desc' => 'Full-time and part-time doctoral research across Pharmaceutics, Pharmaceutical Chemistry, Pharmacology, Pharmacognosy, and Analysis.'
+      ]
+    ];
+    ?>
+    <div class="fade-up" style="margin-top: 3rem; background: #F5F7F4; border: 1.5px solid #D6B56D; border-radius: var(--radius-lg); padding: 2rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <span class="section-subtitle" style="margin-bottom: 0.25rem; display: block;">Academic Expansion</span>
+          <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-primary-dark); margin: 0;">Proposed Courses</h3>
+        </div>
+        <span class="badge-tag badge-tag-primary">Upcoming PG &amp; Doctoral Programs</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+        <?php foreach ($proposed_courses as $pc_item): ?>
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid #1E6A4D; border-radius: var(--radius-md); padding: 1.35rem; box-shadow: var(--shadow-sm);">
+            <span class="badge-tag badge-tag-secondary" style="font-size: 0.72rem; margin-bottom: 0.6rem; display: inline-block;">
+              <?= htmlspecialchars($pc_item['category'] ?? 'Proposed Program') ?>
+            </span>
+            <h4 style="font-size: 1.1rem; color: #1E6A4D; margin: 0 0 0.35rem;">
+              <?= htmlspecialchars($pc_item['name'] ?? '') ?>
+            </h4>
+            <?php if (!empty($pc_item['duration'])): ?>
+              <div style="font-size: 0.82rem; font-weight: 700; color: #B45309; margin-bottom: 0.5rem;">
+                <?= htmlspecialchars($pc_item['duration']) ?>
+              </div>
+            <?php endif; ?>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.55; margin: 0;">
+              <?= htmlspecialchars($pc_item['desc'] ?? '') ?>
+            </p>
+          </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </div>
@@ -465,7 +517,7 @@ $ga_meta_map = [
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
           </div>
           <div class="nep-pillar-title">240 Hours Internships</div>
-          <div class="nep-pillar-meta">Mandatory practical training in Sem IV (120 hrs) and Sem VI (120 hrs) in GMP plants and teaching hospitals.</div>
+          <div class="nep-pillar-meta">Mandatory practical training in Sem IV (120 hrs) and Sem VI (120 hrs) in Pharmaceutical/ Cosmetics/ Medical Devices/ Food Industry, or in a Hospital/Community Pharmacy, and teaching hospitals.</div>
         </div>
 
         <div class="nep-pillar-item">
@@ -493,10 +545,10 @@ $ga_meta_map = [
           <span class="year-card-badge">YEAR 1 • FOUNDATIONS</span>
           <h4 class="year-card-title">Foundational Sciences &amp; Digital Health</h4>
           <p class="year-card-desc">
-            Human Anatomy &amp; Physiology, Pharmaceutical Analysis I, Pharmaceutics I, Inorganic Chemistry, Communication Skills, and modern <strong>Python Programming for Health Sciences</strong>.
+            Basics of Python Programming for Pharmaceutical Sciences, General Pharmacy, Human Anatomy, Physiology &amp; Pathophysiology I &amp; II, Pharmaceutical Organic Chemistry, Pharmacognosy &amp; Phytochemistry, Physical Pharmaceutics, and <strong>Applied Biostatistics &amp; Data Analytics</strong>.
           </p>
           <div style="margin-top: 1rem; font-size: 0.85rem; color: #1E6A4D; font-weight: 700;">
-            Semesters I &amp; II • 54 Credits Total
+            Semesters I &amp; II • 47 Credits Total
           </div>
         </div>
 
@@ -504,10 +556,10 @@ $ga_meta_map = [
           <span class="year-card-badge">YEAR 2 • FORMULATIONS</span>
           <h4 class="year-card-title">Organic Synthesis &amp; Pharmacology</h4>
           <p class="year-card-desc">
-            Pharmaceutical Organic Chemistry II &amp; III, Physical Pharmaceutics, Microbiology, Pharmacology I, <strong>Machine Learning Fundamentals</strong>, and mandatory <strong>120-Hour Industrial GMP Internship</strong>.
+            <strong>Introduction to Machine Learning in Pharmaceutical Sciences</strong>, General &amp; Systemic Pharmacology I, Heterocyclic Compounds &amp; Stereochemistry, Pharmaceutical Dosage Forms I, Pharmaceutical Engineering, Microbiology, Herbal Drug Technology, Medicinal Chemistry, and <strong>Mandatory Internship Phase I (120 Hours)</strong>.
           </p>
           <div style="margin-top: 1rem; font-size: 0.85rem; color: #1E6A4D; font-weight: 700;">
-            Semesters III &amp; IV • 52 Credits Total
+            Semesters III &amp; IV • 48 Credits Total
           </div>
         </div>
 
@@ -515,10 +567,10 @@ $ga_meta_map = [
           <span class="year-card-badge">YEAR 3 • CLINICAL AI</span>
           <h4 class="year-card-title">Medicinal Chemistry &amp; Hospital Rounds</h4>
           <p class="year-card-desc">
-            Medicinal Chemistry II &amp; III, Pharmacology II &amp; III, Herbal Drug Tech, Biopharmaceutics, <strong>Clinical AI in Diagnostics</strong>, and <strong>120-Hour VMCH Teaching Hospital Internship</strong>.
+            Biomedicinal Chemistry, Industrial Pharmacognosy, Pharmaceutical Dosage Form II, Quality Assurance, Systemic Pharmacology II, Biopharmaceutics &amp; Pharmacokinetics, Pharmaceutical Analysis, Jurisprudence, IPR, <strong>AI Applications in Pharmaceutical Sciences</strong>, and <strong>Mandatory Internship Phase II (120 Hours)</strong>.
           </p>
           <div style="margin-top: 1rem; font-size: 0.85rem; color: #1E6A4D; font-weight: 700;">
-            Semesters V &amp; VI • 54 Credits Total
+            Semesters V &amp; VI • 48 Credits Total
           </div>
         </div>
 
@@ -526,10 +578,10 @@ $ga_meta_map = [
           <span class="year-card-badge">YEAR 4 • RESEARCH</span>
           <h4 class="year-card-title">Instrumental Analysis &amp; Capstone Thesis</h4>
           <p class="year-card-desc">
-            Instrumental Methods of Analysis (HPLC, UV-Vis), Novel Drug Delivery Systems, Pharmacy Practice, Biostatistics, and a <strong>12-Credit Original Research Capstone Thesis &amp; Defense</strong>.
+            Biostatistics &amp; Research Methodology, <strong>AI in Clinical Applications &amp; Translational AI Ethics</strong>, Modern Analytical Techniques, Pharmacovigilance, Pharmacy Practice, Regulatory Affairs, Sterile Dosage Forms &amp; NDDS, and <strong>12-Credit Capstone Research Project &amp; Dissertation Defense</strong>.
           </p>
           <div style="margin-top: 1rem; font-size: 0.85rem; color: #1E6A4D; font-weight: 700;">
-            Semesters VII &amp; VIII • 43 Credits Total
+            Semesters VII &amp; VIII • 50 Credits Total
           </div>
         </div>
       </div>
@@ -557,60 +609,34 @@ $ga_meta_map = [
           <thead>
             <tr>
               <th style="width: 14%;">Semester</th>
-              <th style="width: 16%;">Credits</th>
-              <th style="width: 42%;">Core Course Modules</th>
-              <th style="width: 28%;">Practical &amp; Specialized Focus</th>
+              <th style="width: 14%;">Credits</th>
+              <th style="width: 44%;">NEP 2020 Theory Subjects (Syllabus Titles)</th>
+              <th style="width: 28%;">Practical, Internship &amp; Project Focus</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Semester I</strong></td>
-              <td><span class="badge-tag badge-tag-primary">27 Credits</span></td>
-              <td>Human Anatomy &amp; Physiology I, Pharmaceutical Analysis I, Pharmaceutics I, Pharmaceutical Inorganic Chemistry</td>
-              <td>Python for Healthcare, Remedial Biology / Mathematics</td>
-            </tr>
-            <tr>
-              <td><strong>Semester II</strong></td>
-              <td><span class="badge-tag badge-tag-primary">27 Credits</span></td>
-              <td>Human Anatomy &amp; Physiology II, Pharmaceutical Organic Chemistry I, Biochemistry, Pathophysiology</td>
-              <td>Computer Applications in Pharmacy, Environmental Sciences</td>
-            </tr>
-            <tr>
-              <td><strong>Semester III</strong></td>
-              <td><span class="badge-tag badge-tag-primary">24 Credits</span></td>
-              <td>Pharmaceutical Organic Chemistry II, Physical Pharmaceutics I, Pharmaceutical Microbiology, Pharmaceutical Engineering</td>
-              <td>Machine Learning in Pharmacy, AI Health Analytics</td>
-            </tr>
-            <tr>
-              <td><strong>Semester IV</strong></td>
-              <td><span class="badge-tag badge-tag-primary">28 Credits</span></td>
-              <td>Pharmaceutical Organic Chemistry III, Medicinal Chemistry I, Physical Pharmaceutics II, Pharmacology I, Pharmacognosy I</td>
-              <td><strong>Practice Internship I (120 Hours)</strong> in GMP Pharmaceutical Manufacturing</td>
-            </tr>
-            <tr>
-              <td><strong>Semester V</strong></td>
-              <td><span class="badge-tag badge-tag-primary">26 Credits</span></td>
-              <td>Medicinal Chemistry II, Industrial Pharmacy I, Pharmacology II, Pharmacognosy II, Pharmaceutical Jurisprudence</td>
-              <td>Regulatory Affairs &amp; IPR, Drug Formulation Technology</td>
-            </tr>
-            <tr>
-              <td><strong>Semester VI</strong></td>
-              <td><span class="badge-tag badge-tag-primary">28 Credits</span></td>
-              <td>Medicinal Chemistry III, Pharmacology III, Herbal Drug Technology, Biopharmaceutics &amp; Pharmacokinetics, Pharmaceutical Biotechnology</td>
-              <td>Clinical AI Diagnostics, <strong>Hospital Internship II (120 Hours)</strong> at VMCH Hospital</td>
-            </tr>
-            <tr>
-              <td><strong>Semester VII</strong></td>
-              <td><span class="badge-tag badge-tag-primary">22 Credits</span></td>
-              <td>Instrumental Methods of Analysis (HPLC, UV-Vis), Industrial Pharmacy II, Pharmacy Practice, Novel Drug Delivery Systems</td>
-              <td>Instrumental Analysis Practicals &amp; <strong>Capstone Research Project Phase I</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Semester VIII</strong></td>
-              <td><span class="badge-tag badge-tag-primary">21 Credits</span></td>
-              <td>Biostatistics &amp; Research Methodology, Social &amp; Preventive Pharmacy, Pharmaceutical Marketing / Pharmacovigilance Electives</td>
-              <td><strong>12-Credit Capstone Project Dissertation Defense</strong> &amp; Viva Voce</td>
-            </tr>
+            <?php if (!empty($nep_syllabus_data['semesters'])): ?>
+              <?php foreach ($nep_syllabus_data['semesters'] as $sem): ?>
+                <?php
+                $theory_list = [];
+                $practical_list = [];
+                foreach ($sem['courses'] ?? [] as $c_item) {
+                  $c_label = trim(($c_item['code'] ?? '') . ' ' . ($c_item['title'] ?? ''));
+                  if (($c_item['type'] ?? '') === 'Theory') {
+                    $theory_list[] = $c_label;
+                  } else {
+                    $practical_list[] = $c_label;
+                  }
+                }
+                ?>
+                <tr>
+                  <td><strong>Semester <?= htmlspecialchars($sem['roman'] ?? '') ?></strong></td>
+                  <td><span class="badge-tag badge-tag-primary"><?= (int) ($sem['total_credits'] ?? 0) ?> Credits</span></td>
+                  <td><?= htmlspecialchars(implode(', ', $theory_list)) ?></td>
+                  <td><?= htmlspecialchars(implode(', ', $practical_list)) ?></td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
           </tbody>
         </table>
       </div>

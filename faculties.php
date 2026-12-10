@@ -526,7 +526,7 @@ include __DIR__ . '/includes/header.php';
       </div>
       <div>
         <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #64748B; font-weight: 600;">PCI Approved Cadre</span>
-        <div style="font-size: 1.25rem; font-weight: 750; color: #1E6A4D; margin-top: 0.2rem;">100% Certified</div>
+        <div style="font-size: 1.25rem; font-weight: 750; color: #1E6A4D; margin-top: 0.2rem;">100% Compliance with PCI</div>
       </div>
       <div>
         <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #64748B; font-weight: 600;">Doctorate Scholars</span>
@@ -645,7 +645,8 @@ include __DIR__ . '/includes/header.php';
             aria-label="Click photo to view complete academic profile for <?= htmlspecialchars($fac['name']) ?>"
             title="Click photo to view complete profile">
             <?php if (!empty($fac['image'])): ?>
-              <img src="<?= htmlspecialchars($fac['image']) ?>"
+              <?php $img_ver = file_exists(__DIR__ . '/' . $fac['image']) ? filemtime(__DIR__ . '/' . $fac['image']) : '1'; ?>
+              <img src="<?= htmlspecialchars($fac['image']) ?>?v=<?= $img_ver ?>"
                 alt="<?= htmlspecialchars($fac['name']) ?> - <?= htmlspecialchars($fac['designation']) ?>"
                 class="faculty-card-img" loading="lazy" width="360" height="450">
             <?php else: ?>
@@ -1168,7 +1169,8 @@ include __DIR__ . '/includes/header.php';
 
       // Handle Photo vs Monogram Avatar
       if (data.image && data.image.trim() !== '') {
-        modalFacultyImg.src = data.image;
+        const cardImg = document.querySelector(`.modern-faculty-card[data-index="${index}"] .faculty-card-img`);
+        modalFacultyImg.src = cardImg ? cardImg.src : data.image;
         modalFacultyImg.alt = `${data.name} - ${data.designation}`;
         modalFacultyImg.style.display = 'block';
         modalMonogramAvatar.style.display = 'none';

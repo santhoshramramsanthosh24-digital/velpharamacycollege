@@ -1,7 +1,7 @@
 <?php
 $current_page = 'about';
 $page_title = "About Us | VEL Pharmacy College | History, Vision & Mission";
-$page_description = "Learn about VEL Pharmacy College, established in 2024–25 at the VMCH Medical Campus, Manjankaranai under VISTAS Deemed University. Discover our founding legacy, vision, mission, and principal's address.";
+$page_description = "Learn about VEL Pharmacy College, established in 2024–25 at the Vels Medical College & Hospital Campus (VMCH), Manjankaranai under VISTAS Deemed University. Discover our founding legacy, vision, mission, and principal's address.";
 $canonical_url = "https://velpharmacycollege.com/about-us";
 
 // Breadcrumb Schema
@@ -231,19 +231,55 @@ $cta = $about_cms['cta_banner'] ?? [];
     <div class="groups-grid">
       <?php if (!empty($sisters['list'])): ?>
         <?php foreach ($sisters['list'] as $sIdx => $inst): ?>
-          <div class="group-card fade-up <?= ($sIdx % 3 === 1) ? 'delay-1' : (($sIdx % 3 === 2) ? 'delay-2' : '') ?>">
+          <?php $inst_url = $inst['url'] ?? ''; ?>
+          <?php if (!empty($inst_url)): ?>
+            <a href="<?= htmlspecialchars($inst_url) ?>" target="_blank" rel="noopener noreferrer"
+              class="group-card fade-up <?= ($sIdx % 3 === 1) ? 'delay-1' : (($sIdx % 3 === 2) ? 'delay-2' : '') ?>"
+              style="text-decoration: none; color: inherit; cursor: pointer;"
+              title="Visit <?= htmlspecialchars($inst['name'] ?? '') ?>">
+          <?php else: ?>
+            <div class="group-card fade-up <?= ($sIdx % 3 === 1) ? 'delay-1' : (($sIdx % 3 === 2) ? 'delay-2' : '') ?>">
+          <?php endif; ?>
             <div class="group-num"><?= htmlspecialchars($inst['sno'] ?? str_pad($sIdx + 1, 2, '0', STR_PAD_LEFT)) ?></div>
             <div class="group-content">
-              <h4><?= htmlspecialchars($inst['name'] ?? '') ?></h4>
+              <h4>
+                <?= htmlspecialchars($inst['name'] ?? '') ?>
+                <?php if (!empty($inst_url)): ?>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display: inline; vertical-align: middle; margin-left: 0.25rem; opacity: 0.75;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <?php endif; ?>
+              </h4>
               <span class="group-location">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
                 <?= htmlspecialchars($inst['location'] ?? '') ?>
               </span>
             </div>
-          </div>
+          <?= !empty($inst_url) ? '</a>' : '</div>' ?>
         <?php endforeach; ?>
       <?php endif; ?>
     </div>
+
+    <?php if (!empty($sisters['vistas_schools'])): ?>
+      <div class="fade-up" style="margin-top: 3rem; background: #F5F7F4; border: 1.5px solid #D6B56D; border-radius: var(--radius-lg); padding: 2rem;">
+        <div class="text-center" style="margin-bottom: 1.5rem;">
+          <span class="section-subtitle">VISTAS Deemed University • Schools of Study</span>
+          <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: #1E6A4D; margin: 0.25rem 0 0.5rem;">
+            Constituent Schools Under VELS University (VISTAS)
+          </h3>
+          <p style="font-size: 0.92rem; color: var(--color-text-muted); margin: 0;">
+            Click any school to explore programs and campus information on the official VISTAS portal.
+          </p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem;">
+          <?php foreach ($sisters['vistas_schools'] as $sch): ?>
+            <a href="<?= htmlspecialchars($sch['url'] ?? 'https://vistas.ac.in') ?>" target="_blank" rel="noopener noreferrer"
+              style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3px solid #1E6A4D; border-radius: 8px; padding: 0.65rem 0.9rem; font-size: 0.88rem; font-weight: 600; color: #1E6A4D; text-decoration: none;">
+              <span><?= htmlspecialchars($sch['name'] ?? '') ?></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink: 0; opacity: 0.7;"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    <?php endif; ?>
   </div>
 </section>
 

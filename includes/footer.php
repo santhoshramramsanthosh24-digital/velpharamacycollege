@@ -3,21 +3,21 @@
 <?php
 $foot_settings = $gen_settings ?? ($cms_content['general_settings'] ?? []);
 $foot_contact = $gen_contact ?? ($cms_content['general_contact'] ?? []);
-$f_about = $foot_settings['footer_about'] ?? ($foot_settings['footer_about_text'] ?? 'Established in 2024–25 as an off-campus center of Vels Institute of Science, Technology & Advanced Studies (VISTAS Deemed University) in the VMCH Campus, Manjankaranai. Approved by the Pharmacy Council of India (PCI), New Delhi.');
+$f_about = $foot_settings['footer_about'] ?? ($foot_settings['footer_about_text'] ?? 'Established in 2024–25 as an off-campus center of Vels Institute of Science, Technology & Advanced Studies (VISTAS Deemed University) in the Vels Medical College & Hospital Campus (VMCH), Manjankaranai. Approved by the Pharmacy Council of India (PCI), New Delhi.');
 $f_badge1 = $foot_settings['naac_badge'] ?? ($foot_settings['footer_badge_1'] ?? '30+ Yrs Legacy');
 $f_badge2 = $foot_settings['pci_badge'] ?? ($foot_settings['footer_badge_2'] ?? '11 Campuses');
 $f_phone = $foot_settings['contact_phone'] ?? ($foot_settings['phone_primary'] ?? ($foot_contact['phone_primary'] ?? '+91 812 261 3300'));
 $f_phone_clean = preg_replace('/[^0-9+]/', '', $f_phone);
 $f_email = $foot_settings['contact_email'] ?? ($foot_settings['email_primary'] ?? ($foot_contact['email_primary'] ?? 'vels@vistas.ac.in'));
-$f_address = $foot_contact['address_full'] ?? ($foot_settings['campus_address'] ?? ($foot_contact['campus_address'] ?? 'VMCH Campus, No.12/123, Periyapalayam Road, Velan Nagar, Manjankaranai Village, Uthukottai Taluk, Tiruvallur District – 601102, Tamil Nadu, India'));
+$f_address = $foot_contact['address_full'] ?? ($foot_settings['campus_address'] ?? ($foot_contact['campus_address'] ?? 'Vels Medical College & Hospital Campus (VMCH), No.12/123, Periyapalayam Road, Velan Nagar, Manjankaranai Village, Uthukottai Taluk, Tiruvallur District – 601102, Tamil Nadu, India'));
 $f_tollfree = $foot_settings['toll_free'] ?? ($foot_settings['anti_ragging_tollfree'] ?? ($foot_contact['anti_ragging_tollfree'] ?? '1800-180-5522'));
 $f_tollfree_clean = preg_replace('/[^0-9+]/', '', $f_tollfree);
 $f_copy = $foot_settings['copyright'] ?? ($foot_settings['footer_copyright'] ?? 'VEL Pharmacy College. All Rights Reserved. Member institution of VISTAS.');
-$f_fb = $foot_settings['social_facebook'] ?? 'https://www.facebook.com/velspharmacy';
-$f_ig = $foot_settings['social_instagram'] ?? 'https://www.instagram.com/velspharmacy';
-$f_yt = $foot_settings['social_youtube'] ?? 'https://www.youtube.com/@VelsUniversity';
-$f_li = $foot_settings['social_linkedin'] ?? 'https://www.linkedin.com/school/vistas';
-$f_tw = $foot_settings['social_twitter'] ?? 'https://twitter.com/vistas';
+$f_fb = $foot_contact['social_links']['facebook'] ?? ($foot_settings['social_facebook'] ?? 'https://www.facebook.com/velspharmacy');
+$f_ig = $foot_contact['social_links']['instagram'] ?? ($foot_settings['social_instagram'] ?? 'https://www.instagram.com/vel_pharmacy_college?gwpx=MXV0OGoza2tqdWZ0YQ%3D%3D&utm_source=qr');
+$f_yt = $foot_contact['social_links']['youtube'] ?? ($foot_settings['social_youtube'] ?? 'https://www.youtube.com/@VelsUniversity');
+$f_li = $foot_contact['social_links']['linkedin'] ?? ($foot_settings['social_linkedin'] ?? 'https://www.linkedin.com/school/vistas');
+$f_tw = $foot_contact['social_links']['twitter'] ?? ($foot_settings['social_twitter'] ?? 'https://twitter.com/vistas');
 ?>
 <footer class="site-footer" role="contentinfo">
   <!-- Pre-Footer Institutional Trust Strip -->
@@ -211,7 +211,11 @@ $f_tw = $foot_settings['social_twitter'] ?? 'https://twitter.com/vistas';
             <li><a href="highlights"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2.5">
                   <polyline points="9 18 15 12 9 6" />
-                </svg><span>Institutional Circulars</span></a></li>
+                </svg><span>Notifications &amp; Circulars</span></a></li>
+            <li><a href="https://erp.vistas.ac.in/velsonline/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg><span>ERP Student Login</span></a></li>
             <li><a href="enquiry"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2.5">
                   <polyline points="9 18 15 12 9 6" />
@@ -234,7 +238,7 @@ $f_tw = $foot_settings['social_twitter'] ?? 'https://twitter.com/vistas';
               <div class="footer-contact-info">
                 <strong>Campus Address</strong>
                 <?= nl2br(htmlspecialchars($f_address)) ?>
-                <a href="https://maps.google.com/?q=13.2921,80.0894" target="_blank" rel="noopener noreferrer"
+                <a href="https://maps.google.com/?q=13.2672470,80.1242831" target="_blank" rel="noopener noreferrer"
                   class="footer-map-btn">
                   <span>Open in Google Maps</span>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

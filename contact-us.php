@@ -111,7 +111,7 @@ $c_commute = $contact_cms['commute'] ?? [];
         <h3 class="contact-info-title"><?= htmlspecialchars($c_addr['title'] ?? 'Campus Location') ?></h3>
         <p class="contact-info-text">
           <strong><?= htmlspecialchars($c_addr['institution'] ?? 'VEL Pharmacy College') ?></strong><br>
-          <?= htmlspecialchars($c_addr['address'] ?? 'VMCH Medical Campus, No.12/123, Periyapalayam Road, Velan Nagar, Manjankaranai Village, Uthukottai Taluk, Tiruvallur District – 601102, Tamil Nadu.') ?>
+          <?= htmlspecialchars($c_addr['address'] ?? 'Vels Medical College & Hospital Campus (VMCH), No.12/123, Periyapalayam Road, Velan Nagar, Manjankaranai Village, Uthukottai Taluk, Tiruvallur District – 601102, Tamil Nadu.') ?>
         </p>
         <span class="contact-badge-pill" style="background: #1E6A4D; color: #F5F7F4;">
           <?= htmlspecialchars($c_addr['badge'] ?? '📍 Near VMCH Hospital Gate') ?>
@@ -129,7 +129,7 @@ $c_commute = $contact_cms['commute'] ?? [];
           <a href="tel:<?= preg_replace('/[^0-9+]/', '', $c_phone['phone'] ?? '+918122613300') ?>" style="font-size: 1.25rem; font-weight: 800; color: #1E6A4D; display: block; margin: 0.5rem 0; text-decoration: none;">
             <?= htmlspecialchars($c_phone['phone'] ?? '+91 812 261 3300') ?>
           </a>
-          <?= htmlspecialchars($c_phone['hours'] ?? 'Available Mon–Sat from 8:30 AM to 5:00 PM for all admission queries.') ?>
+          <?= htmlspecialchars($c_phone['hours'] ?? 'Available All 7 Days (Mon–Sun): 8:00 AM – 6:00 PM for all admission queries & campus visits.') ?>
         </p>
         <span class="contact-badge-pill" style="background: #D6B56D; color: #1E6A4D; font-weight: 700;">
           <?= htmlspecialchars($c_phone['badge'] ?? '🛡️ Anti-Ragging: 1800-180-5522') ?>
@@ -151,8 +151,10 @@ $c_commute = $contact_cms['commute'] ?? [];
           <a href="mailto:vels@vistas.ac.in" style="font-size: 0.95rem; font-weight: 650; color: var(--color-primary); display: block; margin: 0.25rem 0 0.65rem; text-decoration: none;">
             vels@vistas.ac.in
           </a>
+          <?php if (!empty($c_email['website'])): ?>
           Official Institution Website:<br>
-          <strong><?= htmlspecialchars($c_email['website'] ?? 'velpharmacycollege.com') ?></strong>
+          <strong><?= htmlspecialchars($c_email['website']) ?></strong>
+          <?php endif; ?>
         </p>
         <span class="contact-badge-pill" style="background: #D6B56D; color: #1E6A4D; font-weight: 700;">
           <?= htmlspecialchars($c_email['badge'] ?? '⚡ Reply Within 24 Business Hours') ?>
@@ -166,14 +168,12 @@ $c_commute = $contact_cms['commute'] ?? [];
         </div>
         <h3 class="contact-info-title"><?= htmlspecialchars($c_hours['title'] ?? 'Visiting & Office Hours') ?></h3>
         <p class="contact-info-text">
-          <strong><?= htmlspecialchars($c_hours['weekday'] ?? 'Monday – Saturday: 8:00 AM – 6:00 PM') ?></strong><br>
-          <strong><?= htmlspecialchars($c_hours['saturday'] ?? 'Sunday: 8:00 AM – 6:00 PM (Open)') ?></strong><br>
-          <span style="color: #1E6A4D; font-weight: 650; display: inline-block; margin-top: 0.35rem;">
-            <?= htmlspecialchars($c_hours['sunday'] ?? 'Visiting Hours: Any time between 8:00 AM to 6:00 PM (All 7 Days Open)') ?>
-          </span>
+          <strong><?= htmlspecialchars($c_hours['weekday'] ?? 'Monday – Sunday : 8:00 AM – 6:00 PM') ?></strong>
+          <?php if (!empty($c_hours['saturday'])): ?><br><strong><?= htmlspecialchars($c_hours['saturday']) ?></strong><?php endif; ?>
+          <?php if (!empty($c_hours['sunday'])): ?><br><span style="color: #1E6A4D; font-weight: 650; display: inline-block; margin-top: 0.35rem;"><?= htmlspecialchars($c_hours['sunday']) ?></span><?php endif; ?>
         </p>
         <span class="contact-badge-pill" style="background: #1E6A4D; color: #F5F7F4;">
-          <?= htmlspecialchars($c_hours['badge'] ?? '🚶 Campus Tours Welcome • Open Daily 8:00 AM – 6:00 PM (Sundays Included)') ?>
+          <?= htmlspecialchars($c_hours['badge'] ?? '🚶 Campus Tours Welcome • ') ?>
         </span>
       </div>
 
@@ -194,8 +194,8 @@ $c_commute = $contact_cms['commute'] ?? [];
         
         <div class="contact-map-wrapper">
           <iframe 
-            src="<?= htmlspecialchars($c_map['embed_url'] ?? 'https://maps.google.com/maps?q=Vels%20Medical%20College%20and%20Hospital%2C%20Manjankaranai&t=m&z=13&output=embed&iwloc=near') ?>" 
-            title="VEL Pharmacy College Location at VMCH Campus Manjankaranai"
+            src="<?= htmlspecialchars($c_map['embed_url'] ?? 'https://maps.google.com/maps?q=13.2672470,80.1242831&t=m&z=16&output=embed&iwloc=near') ?>" 
+            title="VEL Pharmacy College Location at Vels Medical College & Hospital Campus (VMCH)"
             loading="lazy" 
             referrerpolicy="no-referrer-when-downgrade">
           </iframe>
@@ -203,9 +203,9 @@ $c_commute = $contact_cms['commute'] ?? [];
 
         <div class="contact-map-footer">
           <div style="font-size: 0.85rem; color: var(--color-text-muted);">
-            📍 <strong>GPS:</strong> <?= htmlspecialchars($c_map['gps'] ?? '13.2921° N, 80.0894° E • Periyapalayam High Road') ?>
+            📍 <strong>GPS:</strong> <?= htmlspecialchars($c_map['gps'] ?? '13.2672470° N, 80.1242831° E • Periyapalayam High Road') ?>
           </div>
-          <a href="<?= htmlspecialchars($c_map['direction_link'] ?? 'https://maps.google.com/?q=Vels+Medical+College+and+Hospital+Manjankaranai') ?>" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          <a href="<?= htmlspecialchars($c_map['direction_link'] ?? 'https://maps.google.com/?q=13.2672470,80.1242831') ?>" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
             <span>Get Directions</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>

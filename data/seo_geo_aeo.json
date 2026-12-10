@@ -22,7 +22,7 @@
       "page_name": "Home Page",
       "slug": "/",
       "title": "VEL Pharmacy College | Premier B.Pharm Admissions & PCI Approved Campus",
-      "description": "VEL Pharmacy College at VMCH Campus, Manjankaranai, Tiruvallur. PCI-approved Bachelor of Pharmacy (B.Pharm) program with high-tech laboratories, 100% placement support, and hospital clinical training.",
+      "description": "VEL Pharmacy College at Vels Medical College & Hospital Campus (VMCH), Manjankaranai, Tiruvallur. PCI-approved Bachelor of Pharmacy (B.Pharm) program with high-tech laboratories, 100% placement support, and hospital clinical training.",
       "keywords": "VEL Pharmacy College, B.Pharm admission 2027-2028, Pharmacy college Manjankaranai, Pharmacy colleges near Chennai, PCI approved B.Pharm, VISTAS pharmacy",
       "canonical": "https://velpharmacycollege.com/",
       "og_title": "VEL Pharmacy College - Shaping Healthcare Leaders",
@@ -77,7 +77,7 @@
       "page_name": "Contact & Location",
       "slug": "/contact-us",
       "title": "Contact Us & Campus Location | VEL Pharmacy College, Manjankaranai",
-      "description": "Get in touch with VEL Pharmacy College. Phone: +91 812 261 3300. Address: VMCH Campus, Periyapalayam Road, Manjankaranai, Tiruvallur District. Route map and admissions helpdesk.",
+      "description": "Get in touch with VEL Pharmacy College. Phone: +91 812 261 3300. Address: Vels Medical College & Hospital Campus (VMCH), Periyapalayam Road, Manjankaranai, Tiruvallur District. Route map and admissions helpdesk.",
       "keywords": "VEL Pharmacy College contact number, pharmacy college address Tiruvallur, admissions phone, campus route map",
       "canonical": "https://velpharmacycollege.com/contact-us",
       "og_title": "Contact Admissions Desk | VEL Pharmacy College",
@@ -112,15 +112,15 @@
       "established_year": 2024,
       "campus_type": "Medical & Pharmacy Integrated Campus (VMCH)",
       "coordinates": {
-        "latitude": 13.3158,
-        "longitude": 79.9882,
+        "latitude": 13.267247,
+        "longitude": 80.1242831,
         "region": "IN-TN",
         "locality": "Manjankaranai, Tiruvallur"
       },
       "same_as_urls": [
         "https://vistas.ac.in",
         "https://www.facebook.com/VelsUniversityOfficial/",
-        "https://www.instagram.com/velsuniversity/",
+        "https://www.instagram.com/vel_pharmacy_college?gwpx=MXV0OGoza2tqdWZ0YQ%3D%3D&utm_source=qr",
         "https://en.wikipedia.org/wiki/Vels_Institute_of_Science,_Technology_%26_Advanced_Studies"
       ]
     },
@@ -161,35 +161,57 @@
         "id": "qna-pci",
         "question": "Is VEL Pharmacy College approved by the Pharmacy Council of India (PCI)?",
         "direct_answer": "Yes, VEL Pharmacy College is fully approved by the Pharmacy Council of India (PCI), New Delhi. It functions as an approved off-campus center of VISTAS Deemed University, adhering to strict national standards for laboratory infrastructure, faculty cadre, and curriculum.",
-        "keywords": ["PCI approval", "Pharmacy Council of India", "accreditation"],
+        "keywords": [
+          "PCI approval",
+          "Pharmacy Council of India",
+          "accreditation"
+        ],
         "voice_friendly": true
       },
       {
         "id": "qna-eligibility",
         "question": "What is the eligibility criteria for B.Pharm admission at VEL Pharmacy College?",
         "direct_answer": "Candidates must have passed 10+2 (Higher Secondary) with Physics, Chemistry, and either Mathematics or Biology with minimum 50% aggregate marks (40% for reserved categories). Lateral entry into the 2nd year is open for D.Pharm holders.",
-        "keywords": ["B.Pharm eligibility", "admission criteria", "cutoff"],
+        "keywords": [
+          "B.Pharm eligibility",
+          "admission criteria",
+          "cutoff"
+        ],
         "voice_friendly": true
       },
       {
         "id": "qna-location",
         "question": "Where is VEL Pharmacy College located?",
-        "direct_answer": "VEL Pharmacy College is located inside the VMCH Campus on Periyapalayam Road in Manjankaranai Village, Tiruvallur District, Tamil Nadu 601102. It is easily accessible via college bus routes and public transit from Chennai, Tiruvallur, and Gummidipoondi.",
-        "keywords": ["location", "address", "Manjankaranai", "Tiruvallur"],
+        "direct_answer": "VEL Pharmacy College is located inside the Vels Medical College & Hospital Campus (VMCH) on Periyapalayam Road in Manjankaranai Village, Tiruvallur District, Tamil Nadu 601102. It is easily accessible via college bus routes and public transit from Chennai, Tiruvallur, and Gummidipoondi.",
+        "keywords": [
+          "location",
+          "address",
+          "Manjankaranai",
+          "Tiruvallur"
+        ],
         "voice_friendly": true
       },
       {
         "id": "qna-principal",
         "question": "Who is the Principal of VEL Pharmacy College?",
         "direct_answer": "The Principal of VEL Pharmacy College is Dr. G. Saravanan, M.Pharm., Ph.D., FAPP. He has over 18.5 years of academic and pharmaceutical research experience in synthetic medicinal chemistry and rational drug design.",
-        "keywords": ["Principal", "Dr. G. Saravanan", "Dean"],
+        "keywords": [
+          "Principal",
+          "Dr. G. Saravanan",
+          "Dean"
+        ],
         "voice_friendly": true
       },
       {
         "id": "qna-career",
         "question": "What are the job opportunities after graduating B.Pharm from VEL Pharmacy College?",
         "direct_answer": "B.Pharm graduates can pursue lucrative careers as Industrial Formulation Pharmacists, Quality Control Analysts, Hospital & Clinical Pharmacists, Regulatory Affairs Executives, Pharmacovigilance Specialists, Medical Writers, or pursue higher studies like M.Pharm, MBA Pharma, and Ph.D.",
-        "keywords": ["B.Pharm jobs", "career scope", "salary", "placements"],
+        "keywords": [
+          "B.Pharm jobs",
+          "career scope",
+          "salary",
+          "placements"
+        ],
         "voice_friendly": true
       }
     ]

@@ -116,7 +116,7 @@ $floating_not_lnk = $gen_settings['floating_notice_link'] ?? '#announcements';
 $hero_badge = $home_cms['pill_badge'] ?? 'ADMISSIONS OPEN 2027–2028 | PCI Approved | VISTAS University';
 $hero_t1 = $home_cms['title_main'] ?? 'Excellence in';
 $hero_t2 = $home_cms['title_highlight'] ?? 'Pharmaceutical Sciences';
-$hero_desc = $home_cms['description'] ?? '4-Year Bachelor of Pharmacy (B.Pharm) Degree Program at VMCH Medical Campus, Tiruvallur. World-class research laboratories with hands-on hospital clinical training.';
+$hero_desc = $home_cms['description'] ?? '4-Year Bachelor of Pharmacy (B.Pharm) Degree Program at Vels Medical College & Hospital Campus (VMCH), Tiruvallur. World-class research laboratories with hands-on hospital clinical training.';
 $hero_cta1_txt = $home_cms['cta_primary_text'] ?? 'Apply for Admissions 2027–2028';
 $hero_cta1_lnk = $home_cms['cta_primary_link'] ?? 'enquiry';
 $hero_cta2_txt = $home_cms['cta_secondary_text'] ?? 'Explore Curriculum';
@@ -521,6 +521,12 @@ $all_highlights = array_merge($base_highlights, $past_events_to_highlights);
       <p class="section-description">
         <?= htmlspecialchars($events_highlights['description'] ?? 'Stay connected with upcoming academic conferences, hands-on clinical workshops, and premier institutional achievements shaping pharmaceutical education at VEL Pharmacy College.') ?>
       </p>
+      <div style="margin-top: 1.25rem; width: 100%; display: flex; justify-content: center;">
+        <a href="highlights" class="btn btn-primary" style="padding: 0.6rem 1.45rem; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.45rem;">
+          <span>View All Notifications &amp; Circulars</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
     </div>
 
     <div class="events-highlights-grid">
@@ -1000,25 +1006,25 @@ $all_highlights = array_merge($base_highlights, $past_events_to_highlights);
 <section class="section section-alt" aria-labelledby="courseTitle">
   <div class="container">
     <div class="section-header fade-up">
-      <span class="section-subtitle">PREMIER UNDERGRADUATE DEGREE</span>
+      <span class="section-subtitle"><?= htmlspecialchars($course_spotlight['subtitle'] ?? 'PREMIER UNDERGRADUATE DEGREE') ?></span>
       <h2 class="section-title" id="courseTitle">
-        Bachelor of Pharmacy (B.Pharm)
+        <?= htmlspecialchars($course_spotlight['title'] ?? 'Bachelor of Pharmacy (B.Pharm)') ?>
       </h2>
       <p class="section-description">
-        PCI-Approved 4-Year professional degree program structured under the National Education Policy (NEP 2020). Integrating core pharmaceutical sciences with digital AI and clinical hospital immersion.
+        <?= htmlspecialchars($course_spotlight['description'] ?? 'PCI-Approved 4-Year professional degree program structured under the National Education Policy (NEP 2020). Integrating core pharmaceutical sciences with digital AI and clinical hospital immersion.') ?>
       </p>
     </div>
 
     <div class="course-featured-card">
       <div class="course-featured-media motion-from-left">
-        <img src="assets/images/pharmacy-lab-main.jpg" alt="VEL Pharmacy College B.Pharm Laboratory" loading="lazy" width="600" height="420">
-        <div class="course-media-badge">PCI Approved • NEP 2020</div>
+        <img src="<?= htmlspecialchars($course_spotlight['image'] ?? 'assets/images/pharmacy-lab-main.jpg') ?>" alt="VEL Pharmacy College B.Pharm Laboratory" loading="lazy" width="600" height="420">
+        <div class="course-media-badge"><?= htmlspecialchars($course_spotlight['badge'] ?? 'PCI Approved • NEP 2020') ?></div>
       </div>
       <div class="course-featured-body motion-from-right">
-        <span class="course-pill">4 Years • 8 Semesters • 193 Total Credits</span>
-        <h3 class="course-title">Bachelor of Pharmacy (B.Pharm)</h3>
+        <span class="course-pill"><?= htmlspecialchars($course_spotlight['pill'] ?? '4 Years • 8 Semesters • 193 Total Credits') ?></span>
+        <h3 class="course-title"><?= htmlspecialchars($course_spotlight['heading'] ?? ($course_spotlight['title'] ?? 'Bachelor of Pharmacy (B.Pharm)')) ?></h3>
         <p class="course-desc">
-          Designed to develop practice-ready healthcare leaders. Students master medicinal chemistry, formulation technology, pharmacology, clinical AI, hospital practice at VMCH, and complete a 12-credit capstone thesis.
+          <?= htmlspecialchars($course_spotlight['desc'] ?? 'Designed to develop practice-ready healthcare leaders. Students master medicinal chemistry, formulation technology, pharmacology, clinical AI, hospital practice at VMCH, and complete a 12-credit capstone thesis.') ?>
         </p>
 
         <div class="course-meta-grid">

@@ -40,7 +40,7 @@ $enquiry_data = $content['enquiry'] ?? [];
 if (!function_exists('cms_render_image_field')) {
   function cms_render_image_field(string $label, string $input_id, string $current_val, string $help_text = '')
   {
-    $val = htmlspecialchars($current_val ?: 'assets/images/placeholder.jpg');
+    $val = htmlspecialchars($current_val ?: 'assets/images/campus-front.jpg');
     $img_src = !empty($current_val) ? '/' . ltrim($current_val, '/') : '/assets/images/campus-front.jpg';
     ?>
     <div class="cms-form-group">
@@ -48,9 +48,10 @@ if (!function_exists('cms_render_image_field')) {
       <div class="cms-image-field-wrap">
         <img src="<?= $img_src ?>" id="<?= $input_id ?>_preview" class="cms-img-thumb" alt="Preview"
           onerror="this.src='/assets/images/campus-front.jpg'">
-        <div style="flex-grow: 1;">
-          <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <div style="flex-grow: 1; min-width: 0;">
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
             <input type="text" id="<?= $input_id ?>" class="cms-form-control cms-img-input"
+              style="flex: 1 1 180px; min-width: 140px;"
               value="<?= htmlspecialchars($current_val) ?>"
               oninput="document.getElementById('<?= $input_id ?>_preview').src = this.value ? ('/' + this.value.replace(/^\//, '')) : '/assets/images/campus-front.jpg';">
             <button type="button" class="cms-btn cms-btn-secondary cms-btn-sm cms-open-media-picker"
@@ -603,7 +604,7 @@ if (!function_exists('cms_render_image_field')) {
                 </svg>
                 <h3>College Faculty Cadre (<?= count($faculties) ?> Approved Mentors)</h3>
               </div>
-              <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
                 <input type="text" id="facultySearchInput" class="cms-form-control"
                   placeholder="Search faculty name, dept..."
                   style="width: 240px; padding: 0.45rem 0.75rem; font-size: 0.85rem;">
@@ -732,7 +733,7 @@ if (!function_exists('cms_render_image_field')) {
                     <input type="text" id="gs_college_name" class="cms-form-control"
                       value="<?= htmlspecialchars($gen_settings['college_name'] ?? 'VEL Pharmacy College') ?>">
                   </div>
-                  <?php cms_render_image_field('Header & Navigation Logo', 'gs_logo_img', $gen_settings['logo_img'] ?? 'assets/images/logo.png', 'Transparent PNG or SVG recommended'); ?>
+                  <?php cms_render_image_field('Header & Navigation Logo', 'gs_logo_img', $gen_settings['logo_img'] ?? ($gen_settings['logo_image'] ?? 'assets/images/VPC NEW LOGO.png'), 'Transparent PNG or SVG recommended'); ?>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Preloader Logo Animation Video (.mp4)</label>
                     <input type="text" id="gs_preloader_video" class="cms-form-control"
@@ -745,40 +746,40 @@ if (!function_exists('cms_render_image_field')) {
                     <div class="cms-form-group">
                       <label class="cms-form-label">Admissions Direct Phone</label>
                       <input type="text" id="gs_phone_primary" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_settings['contact_phone'] ?? '+91 812 261 3300') ?>">
+                        value="<?= htmlspecialchars($gen_settings['contact_phone'] ?? ($gen_settings['phone_primary'] ?? ($gen_contact['phone_primary'] ?? '+91 812 261 3300'))) ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">Campus Landline</label>
                       <input type="text" id="gs_phone_secondary" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_contact['phone_secondary'] ?? '+91 44 2266 2500') ?>">
+                        value="<?= htmlspecialchars($gen_contact['phone_secondary'] ?? ($gen_settings['phone_secondary'] ?? '+91 44 2266 2500')) ?>">
                     </div>
                   </div>
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                     <div class="cms-form-group">
                       <label class="cms-form-label">Admissions Email</label>
                       <input type="text" id="gs_email_admissions" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_contact['email_admissions'] ?? 'admission@velpharmacycollege.com') ?>">
+                        value="<?= htmlspecialchars($gen_contact['email_admissions'] ?? ($gen_settings['email_admissions'] ?? 'vels@vistas.ac.in')) ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">General Enquiries Email</label>
                       <input type="text" id="gs_email_primary" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_settings['contact_email'] ?? 'vels@vistas.ac.in') ?>">
+                        value="<?= htmlspecialchars($gen_settings['contact_email'] ?? ($gen_settings['email_primary'] ?? ($gen_contact['email_primary'] ?? 'principalvpc@vistas.ac.in'))) ?>">
                     </div>
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">National Toll-Free Helpline</label>
                     <input type="text" id="gs_toll_free" class="cms-form-control"
-                      value="<?= htmlspecialchars($gen_settings['toll_free_helpline'] ?? '1800-180-5522') ?>">
+                      value="<?= htmlspecialchars($gen_settings['toll_free'] ?? ($gen_settings['anti_ragging_tollfree'] ?? ($gen_contact['anti_ragging_tollfree'] ?? '1800-180-5522'))) ?>">
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Header Navigation 'Apply' Button Label</label>
                     <input type="text" id="gs_header_cta_text" class="cms-form-control"
-                      value="<?= htmlspecialchars($gen_settings['header_cta']['text'] ?? 'Apply Now') ?>">
+                      value="<?= htmlspecialchars($gen_settings['admissions_cta_text'] ?? ($gen_settings['nav_apply_text'] ?? ($gen_settings['header_cta']['text'] ?? 'Apply Online 2027-28'))) ?>">
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Header Navigation 'Apply' Button URL</label>
                     <input type="text" id="gs_header_cta_url" class="cms-form-control"
-                      value="<?= htmlspecialchars($gen_settings['header_cta']['url'] ?? 'enquiry') ?>">
+                      value="<?= htmlspecialchars($gen_settings['admissions_cta_url'] ?? ($gen_settings['nav_apply_link'] ?? ($gen_settings['header_cta']['url'] ?? 'enquiry'))) ?>">
                   </div>
                 </div>
               </div>
@@ -794,56 +795,61 @@ if (!function_exists('cms_render_image_field')) {
                   <div class="cms-form-group">
                     <label class="cms-form-label">Campus Short Address (Footer)</label>
                     <input type="text" id="gs_address_short" class="cms-form-control"
-                      value="<?= htmlspecialchars($gen_settings['address_short'] ?? 'VMCH Campus, Manjankaranai, Tiruvallur – 601102') ?>">
+                      value="<?= htmlspecialchars($gen_settings['short_address'] ?? ($gen_settings['address_short'] ?? 'VMCH Campus, Manjankaranai, Tiruvallur – 601102')) ?>">
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Full Campus Postal Address</label>
                     <textarea id="gs_address_full" class="cms-form-control"
-                      rows="2"><?= htmlspecialchars($gen_settings['address_full'] ?? 'VMCH Campus, No.12/123, Periyapalayam Road, Velan Nagar, Manjankaranai Village, Tiruvallur District – 601102, Tamil Nadu.') ?></textarea>
+                      rows="2"><?= htmlspecialchars($gen_contact['address_full'] ?? ($gen_settings['campus_address'] ?? ($gen_contact['campus_address'] ?? 'VMCH Campus, No.12/123, Periyapalayam Road, Velan Nagar, Manjankaranai Village, Tiruvallur District – 601102, Tamil Nadu.'))) ?></textarea>
                   </div>
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
                     <div class="cms-form-group">
                       <label class="cms-form-label">Facebook URL</label>
                       <input type="text" id="gs_social_fb" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_settings['social_links']['facebook'] ?? 'https://facebook.com/vels') ?>">
+                        value="<?= htmlspecialchars($gen_contact['social_links']['facebook'] ?? ($gen_settings['social_facebook'] ?? ($gen_settings['social_links']['facebook'] ?? 'https://www.facebook.com/velspharmacy'))) ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">Instagram URL</label>
                       <input type="text" id="gs_social_ig" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_settings['social_links']['instagram'] ?? 'https://instagram.com/vels') ?>">
+                        value="<?= htmlspecialchars($gen_contact['social_links']['instagram'] ?? ($gen_settings['social_instagram'] ?? ($gen_settings['social_links']['instagram'] ?? ''))) ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">YouTube URL</label>
                       <input type="text" id="gs_social_yt" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_settings['social_links']['youtube'] ?? 'https://youtube.com/vels') ?>">
+                        value="<?= htmlspecialchars($gen_contact['social_links']['youtube'] ?? ($gen_settings['social_youtube'] ?? ($gen_settings['social_links']['youtube'] ?? 'https://www.youtube.com/@VelsUniversity'))) ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">LinkedIn URL</label>
                       <input type="text" id="gs_social_li" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_settings['social_links']['linkedin'] ?? 'https://linkedin.com/school/vels') ?>">
+                        value="<?= htmlspecialchars($gen_contact['social_links']['linkedin'] ?? ($gen_settings['social_linkedin'] ?? ($gen_settings['social_links']['linkedin'] ?? 'https://www.linkedin.com/school/vistas'))) ?>">
                     </div>
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Twitter / X URL</label>
                     <input type="text" id="gs_social_tw" class="cms-form-control"
-                      value="<?= htmlspecialchars($gen_settings['social_links']['twitter'] ?? 'https://twitter.com/vels') ?>">
+                      value="<?= htmlspecialchars($gen_contact['social_links']['twitter'] ?? ($gen_settings['social_twitter'] ?? ($gen_settings['social_links']['twitter'] ?? 'https://twitter.com/vistas'))) ?>">
                   </div>
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
                     <div class="cms-form-group">
-                      <label class="cms-form-label">Footer NAAC Badge Text</label>
+                      <label class="cms-form-label">Footer Heritage Badge Text</label>
                       <input type="text" id="gs_badge_naac" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_settings['footer_badges']['naac'] ?? 'NAAC Grade A') ?>">
+                        value="<?= htmlspecialchars($gen_settings['naac_badge'] ?? ($gen_settings['footer_badge_1'] ?? ($gen_settings['footer_badges']['naac'] ?? '30+ Yrs Legacy'))) ?>">
                     </div>
                     <div class="cms-form-group">
-                      <label class="cms-form-label">Footer PCI Badge Text</label>
+                      <label class="cms-form-label">Footer Campus Badge Text</label>
                       <input type="text" id="gs_badge_pci" class="cms-form-control"
-                        value="<?= htmlspecialchars($gen_settings['footer_badges']['pci'] ?? 'PCI Approved') ?>">
+                        value="<?= htmlspecialchars($gen_settings['pci_badge'] ?? ($gen_settings['footer_badge_2'] ?? ($gen_settings['footer_badges']['pci'] ?? '11 Campuses'))) ?>">
                     </div>
+                  </div>
+                  <div class="cms-form-group">
+                    <label class="cms-form-label">Footer About Description</label>
+                    <textarea id="gs_footer_about" class="cms-form-control"
+                      rows="2"><?= htmlspecialchars($gen_settings['footer_about'] ?? ($gen_settings['footer_about_text'] ?? 'Established in 2024–25 as an off-campus center of Vels Institute of Science, Technology & Advanced Studies (VISTAS), continuing a 30+ year educational legacy.')) ?></textarea>
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Footer Copyright Text</label>
                     <input type="text" id="gs_copyright_text" class="cms-form-control"
-                      value="<?= htmlspecialchars($gen_settings['copyright_text'] ?? '© 2024 VEL Pharmacy College. All Rights Reserved.') ?>">
+                      value="<?= htmlspecialchars($gen_settings['copyright'] ?? ($gen_settings['footer_copyright'] ?? ($gen_settings['copyright_text'] ?? 'VEL Pharmacy College. All Rights Reserved.'))) ?>">
                   </div>
                 </div>
               </div>
@@ -920,8 +926,8 @@ if (!function_exists('cms_render_image_field')) {
                   <div class="cms-form-group">
                     <label class="cms-form-label">Hero Cinema Video URL (.mp4)</label>
                     <input type="text" id="h_hero_video" class="cms-form-control"
-                      value="<?= htmlspecialchars($home_data['hero_video'] ?? ($home_data['video_mp4'] ?? 'assets/videos/VMCH VIDEO - SUBBHIKRISHNAN.mp4')) ?>"
-                      placeholder="assets/videos/VMCH VIDEO - SUBBHIKRISHNAN.mp4">
+                      value="<?= htmlspecialchars($home_data['hero_video'] ?? ($home_data['video_mp4'] ?? 'assets/videos/vmch-campus-hero.mp4')) ?>"
+                      placeholder="assets/videos/vmch-campus-hero.mp4">
                     <small style="color: var(--cms-text-muted); font-size: 0.75rem;">Autoplaying cinematic college video
                       background in hero section</small>
                   </div>
@@ -929,7 +935,7 @@ if (!function_exists('cms_render_image_field')) {
                   <div class="cms-form-group">
                     <label class="cms-form-label">Notice Ticker Announcement Text</label>
                     <input type="text" id="h_announcement" class="cms-form-control"
-                      value="<?= htmlspecialchars($home_data['announcement_text'] ?? 'Admission Open for 2027–2028 Batch: 4-Year B.Pharm Degree Program (PCI Approved)') ?>">
+                      value="<?= htmlspecialchars($home_data['announcement_text'] ?? ($content['home_page']['announcement_text'] ?? ($gen_contact['admission_status'] ?? 'Admission Open for 2027–2028 Batch: 4-Year B.Pharm Degree Program (PCI Approved)'))) ?>">
                   </div>
                 </div>
               </div>
@@ -953,32 +959,32 @@ if (!function_exists('cms_render_image_field')) {
                       value="<?= htmlspecialchars($home_data['welcome']['title'] ?? 'Welcome to VEL Pharmacy College') ?>">
                   </div>
                   <div class="cms-form-group">
-                    <label class="cms-form-label">Welcome Paragraph 1</label>
+                    <label class="cms-form-label">Welcome Description</label>
                     <textarea id="h_welcome_desc_1" class="cms-form-control"
-                      rows="2"><?= htmlspecialchars($home_data['welcome']['desc_1'] ?? 'Pharmacy is the profession concerned with the art and science of preparing from natural and synthetic sources suitable and convenient materials for distribution and use in the treatment and prevention of diseases.') ?></textarea>
+                      rows="2"><?= htmlspecialchars($home_data['welcome']['description'] ?? ($home_data['welcome']['description_1'] ?? ($home_data['welcome']['desc_1'] ?? ''))) ?></textarea>
                   </div>
                   <div class="cms-form-group">
-                    <label class="cms-form-label">Welcome Paragraph 2</label>
+                    <label class="cms-form-label">Founder Bio Paragraph</label>
                     <textarea id="h_welcome_desc_2" class="cms-form-control"
-                      rows="2"><?= htmlspecialchars($home_data['welcome']['desc_2'] ?? 'It embraces knowledge of the identification, selection, pharmacological action, preservation, combination, analysis, and standardization of drugs and medicines.') ?></textarea>
+                      rows="2"><?= htmlspecialchars($home_data['welcome']['founder_bio_p1'] ?? ($home_data['welcome']['description_2'] ?? ($home_data['welcome']['desc_2'] ?? ''))) ?></textarea>
                   </div>
-                  <?php cms_render_image_field('Welcome Section Image', 'h_welcome_image', $home_data['welcome']['image'] ?? 'assets/images/about-group-pharmacy.jpg'); ?>
+                  <?php cms_render_image_field('Welcome Section Image', 'h_welcome_image', $home_data['welcome']['image'] ?? ($home_data['welcome']['founder_image'] ?? 'assets/images/campus-front.jpg')); ?>
                   <div style="border-top: 1px dashed #E2E8F0; padding-top: 1rem; margin-top: 1rem;">
                     <div class="cms-form-group">
                       <label class="cms-form-label">Chancellor / Founder Name</label>
                       <input type="text" id="h_quote_speaker_name" class="cms-form-control"
-                        value="<?= htmlspecialchars($home_data['founder_quote']['speaker_name'] ?? 'Dr. Ishari K. Ganesh') ?>">
+                        value="<?= htmlspecialchars($home_data['welcome']['founder_name'] ?? ($home_data['founder_quote']['speaker_name'] ?? 'Dr. Ishari K. Ganesh')) ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">Chancellor Title</label>
                       <input type="text" id="h_quote_speaker_title" class="cms-form-control"
-                        value="<?= htmlspecialchars($home_data['founder_quote']['speaker_title'] ?? 'Founder, Chancellor & Chairman, Vels Group') ?>">
+                        value="<?= htmlspecialchars($home_data['welcome']['founder_role'] ?? ($home_data['founder_quote']['speaker_title'] ?? 'Founder, Chancellor & Chairman, Vels Group')) ?>">
                     </div>
-                    <?php cms_render_image_field('Chancellor Portrait Photo', 'h_quote_speaker_img', $home_data['founder_quote']['speaker_img'] ?? 'assets/images/chancellor-ishari-ganesh-vistas.jpg'); ?>
+                    <?php cms_render_image_field('Chancellor Portrait Photo', 'h_quote_speaker_img', $home_data['welcome']['founder_image'] ?? ($home_data['founder_quote']['speaker_img'] ?? 'assets/images/chancellor-ishari-ganesh-vistas.jpg')); ?>
                     <div class="cms-form-group">
                       <label class="cms-form-label">Chancellor Message / Quote</label>
                       <textarea id="h_quote_text" class="cms-form-control"
-                        rows="3"><?= htmlspecialchars($home_data['founder_quote']['quote_text'] ?? 'Our mission at VEL Pharmacy College is to foster ethical, industry-ready healthcare leaders empowered with scientific expertise, compassionate clinical perspective, and groundbreaking research capability.') ?></textarea>
+                        rows="3"><?= htmlspecialchars($home_data['welcome']['founder_quote'] ?? ($home_data['founder_quote']['quote'] ?? ($home_data['founder_quote']['quote_text'] ?? ''))) ?></textarea>
                     </div>
                   </div>
                 </div>
@@ -995,6 +1001,26 @@ if (!function_exists('cms_render_image_field')) {
                 </div>
                 <div class="cms-panel-body">
                   <?php
+                  $pillars_hdr = $home_data['pillars_header'] ?? [];
+                  ?>
+                  <div style="background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1rem;">
+                    <div class="cms-form-group">
+                      <label class="cms-form-label">Pillars Section Eyebrow</label>
+                      <input type="text" id="h_pillars_eyebrow" class="cms-form-control"
+                        value="<?= htmlspecialchars($pillars_hdr['eyebrow'] ?? 'Institutional Excellence & Trust') ?>">
+                    </div>
+                    <div class="cms-form-group">
+                      <label class="cms-form-label">Pillars Section Title</label>
+                      <input type="text" id="h_pillars_title" class="cms-form-control"
+                        value="<?= htmlspecialchars($pillars_hdr['title'] ?? 'Pillars of Pharmaceutical Eminence') ?>">
+                    </div>
+                    <div class="cms-form-group" style="margin-bottom: 0;">
+                      <label class="cms-form-label">Pillars Section Subtitle</label>
+                      <textarea id="h_pillars_subtitle" class="cms-form-control"
+                        rows="2"><?= htmlspecialchars($pillars_hdr['subtitle'] ?? '') ?></textarea>
+                    </div>
+                  </div>
+                  <?php
                   $pillars = $home_data['pillars'] ?? [];
                   for ($i = 0; $i < 4; $i++):
                     $p = $pillars[$i] ?? [];
@@ -1003,7 +1029,24 @@ if (!function_exists('cms_render_image_field')) {
                       style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1rem;">
                       <span style="font-size: 0.8rem; font-weight: 700; color: var(--cms-primary);">Pillar
                         #<?= $i + 1 ?></span>
-                      <div class="cms-form-group" style="margin-top: 0.5rem;">
+                      <div style="display: grid; grid-template-columns: 1.5fr 0.7fr 1fr; gap: 0.5rem; margin-top: 0.5rem;">
+                        <div class="cms-form-group">
+                          <label class="cms-form-label">Tag Pill</label>
+                          <input type="text" id="h_pillar_<?= $i ?>_tag" class="cms-form-control"
+                            value="<?= htmlspecialchars($p['tag'] ?? '') ?>">
+                        </div>
+                        <div class="cms-form-group">
+                          <label class="cms-form-label">Stat No.</label>
+                          <input type="text" id="h_pillar_<?= $i ?>_stat_num" class="cms-form-control"
+                            value="<?= htmlspecialchars($p['stat_num'] ?? '') ?>">
+                        </div>
+                        <div class="cms-form-group">
+                          <label class="cms-form-label">Stat Label</label>
+                          <input type="text" id="h_pillar_<?= $i ?>_stat_txt" class="cms-form-control"
+                            value="<?= htmlspecialchars($p['stat_txt'] ?? '') ?>">
+                        </div>
+                      </div>
+                      <div class="cms-form-group">
                         <label class="cms-form-label">Card Title</label>
                         <input type="text" id="h_pillar_<?= $i ?>_title" class="cms-form-control"
                           value="<?= htmlspecialchars($p['title'] ?? '') ?>">
@@ -1012,6 +1055,18 @@ if (!function_exists('cms_render_image_field')) {
                         <label class="cms-form-label">Description</label>
                         <textarea id="h_pillar_<?= $i ?>_desc" class="cms-form-control"
                           rows="2"><?= htmlspecialchars($p['desc'] ?? '') ?></textarea>
+                      </div>
+                      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                        <div class="cms-form-group">
+                          <label class="cms-form-label">Bullet Point 1</label>
+                          <input type="text" id="h_pillar_<?= $i ?>_b1" class="cms-form-control"
+                            value="<?= htmlspecialchars($p['bullet_1'] ?? '') ?>">
+                        </div>
+                        <div class="cms-form-group">
+                          <label class="cms-form-label">Bullet Point 2</label>
+                          <input type="text" id="h_pillar_<?= $i ?>_b2" class="cms-form-control"
+                            value="<?= htmlspecialchars($p['bullet_2'] ?? '') ?>">
+                        </div>
                       </div>
                       <?php cms_render_image_field("Pillar #" . ($i + 1) . " Photo", "h_pillar_{$i}_img", $p['image'] ?? ''); ?>
                     </div>
@@ -1316,22 +1371,22 @@ if (!function_exists('cms_render_image_field')) {
                   <div class="cms-form-group">
                     <label class="cms-form-label">Vision Title</label>
                     <input type="text" id="h_vision_title" class="cms-form-control"
-                      value="<?= htmlspecialchars($home_data['vision_mission']['vision_title'] ?? 'Our Vision') ?>">
+                      value="<?= htmlspecialchars($home_data['welcome']['vision_title'] ?? ($home_data['vision_mission']['vision_title'] ?? ($home_data['vision']['title'] ?? 'Our Vision'))) ?>">
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Vision Description</label>
                     <textarea id="h_vision_desc" class="cms-form-control"
-                      rows="2"><?= htmlspecialchars($home_data['vision_mission']['vision_desc'] ?? 'To be a premier institution in pharmaceutical education and research, imparting knowledge, developing skills, and inculcating professional ethics in pharmacy graduates to serve the global healthcare sector.') ?></textarea>
+                      rows="2"><?= htmlspecialchars($home_data['welcome']['vision_text'] ?? ($home_data['vision_mission']['vision_desc'] ?? ($home_data['vision']['description'] ?? ''))) ?></textarea>
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Mission Title</label>
                     <input type="text" id="h_mission_title" class="cms-form-control"
-                      value="<?= htmlspecialchars($home_data['vision_mission']['mission_title'] ?? 'Our Mission') ?>">
+                      value="<?= htmlspecialchars($home_data['welcome']['mission_title'] ?? ($home_data['vision_mission']['mission_title'] ?? ($home_data['mission']['title'] ?? 'Our Mission'))) ?>">
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Mission Description</label>
                     <textarea id="h_mission_desc" class="cms-form-control"
-                      rows="2"><?= htmlspecialchars($home_data['vision_mission']['mission_desc'] ?? 'To provide value-based quality pharmaceutical education through state-of-the-art infrastructure, experienced faculty, and industry-institution collaboration to meet global healthcare standards.') ?></textarea>
+                      rows="2"><?= htmlspecialchars($home_data['welcome']['mission_text'] ?? ($home_data['vision_mission']['mission_desc'] ?? ($home_data['mission']['description'] ?? ''))) ?></textarea>
                   </div>
 
                   <div style="border-top: 1px dashed #E2E8F0; padding-top: 1rem; margin-top: 1rem;">
@@ -1343,7 +1398,7 @@ if (!function_exists('cms_render_image_field')) {
                     <div class="cms-form-group">
                       <label class="cms-form-label">Course Spotlight Title</label>
                       <input type="text" id="h_cs_title" class="cms-form-control"
-                        value="<?= htmlspecialchars($home_data['course_spotlight']['title'] ?? 'Bachelor of Pharmacy (B.Pharm) — 4-Year Full-Time Degree') ?>">
+                        value="<?= htmlspecialchars($home_data['course_spotlight']['title'] ?? ($home_data['course_spotlight']['heading'] ?? 'Bachelor of Pharmacy (B.Pharm)')) ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">Course Spotlight Badge</label>
@@ -1351,9 +1406,14 @@ if (!function_exists('cms_render_image_field')) {
                         value="<?= htmlspecialchars($home_data['course_spotlight']['badge'] ?? 'PCI Approved & NEP 2020 Aligned') ?>">
                     </div>
                     <div class="cms-form-group">
+                      <label class="cms-form-label">Course Spotlight Pill</label>
+                      <input type="text" id="h_cs_pill" class="cms-form-control"
+                        value="<?= htmlspecialchars($home_data['course_spotlight']['pill'] ?? '4 Years • 8 Semesters • 193 Total Credits') ?>">
+                    </div>
+                    <div class="cms-form-group">
                       <label class="cms-form-label">Course Spotlight Description</label>
                       <textarea id="h_cs_desc" class="cms-form-control"
-                        rows="3"><?= htmlspecialchars($home_data['course_spotlight']['desc'] ?? 'The Bachelor of Pharmacy (B.Pharm) is a four-year professional undergraduate course designed to impart in-depth knowledge of drug manufacturing, formulation development, clinical pharmacy, and pharmacology.') ?></textarea>
+                        rows="3"><?= htmlspecialchars($home_data['course_spotlight']['description'] ?? ($home_data['course_spotlight']['desc'] ?? '')) ?></textarea>
                     </div>
                     <?php cms_render_image_field('Course Spotlight Image', 'h_cs_image', $home_data['course_spotlight']['image'] ?? 'assets/images/pharmacy-lab-main.jpg'); ?>
                   </div>
@@ -1371,7 +1431,7 @@ if (!function_exists('cms_render_image_field')) {
                 </div>
                 <div class="cms-panel-body">
                   <?php
-                  $h_fac_cards = $home_data['facilities']['cards'] ?? [];
+                  $h_fac_cards = $home_data['facilities_section']['cards'] ?? ($home_data['facilities']['cards'] ?? []);
                   for ($i = 0; $i < 6; $i++):
                     $fc = $h_fac_cards[$i] ?? [];
                     ?>
@@ -1412,7 +1472,7 @@ if (!function_exists('cms_render_image_field')) {
                   <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--cms-primary); margin-bottom: 0.75rem;">
                     Why Choose VEL Pharmacy College (4 Cards)</h4>
                   <?php
-                  $why_cards = $home_data['why_choose']['cards'] ?? [];
+                  $why_cards = $home_data['why_choose']['features'] ?? ($home_data['why_choose']['cards'] ?? []);
                   for ($i = 0; $i < 4; $i++):
                     $wc = $why_cards[$i] ?? [];
                     ?>
@@ -1434,36 +1494,49 @@ if (!function_exists('cms_render_image_field')) {
                   <div style="border-top: 1px dashed #E2E8F0; padding-top: 1rem; margin-top: 1rem;">
                     <h4 style="font-size: 0.85rem; font-weight: 700; color: #15803D; margin-bottom: 0.75rem;">Placements
                       &amp; Career Statistics</h4>
-                    <div class="cms-form-group">
-                      <label class="cms-form-label">Placement Section Heading</label>
-                      <input type="text" id="h_place_heading" class="cms-form-control"
-                        value="<?= htmlspecialchars($home_data['placements']['heading'] ?? 'Placements @ VISTAS') ?>">
+                    <?php $hp = $home_data['placements'] ?? []; ?>
+                    <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 0.5rem;">
+                      <div class="cms-form-group">
+                        <label class="cms-form-label">Placement Subtitle</label>
+                        <input type="text" id="h_place_subtitle" class="cms-form-control"
+                          value="<?= htmlspecialchars($hp['subtitle'] ?? 'Career Opportunities') ?>">
+                      </div>
+                      <div class="cms-form-group">
+                        <label class="cms-form-label">Placement Section Heading</label>
+                        <input type="text" id="h_place_heading" class="cms-form-control"
+                          value="<?= htmlspecialchars($hp['title'] ?? ($hp['heading'] ?? 'Placements @ VISTAS Network')) ?>">
+                      </div>
                     </div>
                     <div class="cms-form-group">
-                      <label class="cms-form-label">Description</label>
+                      <label class="cms-form-label">Description Paragraph 1</label>
                       <textarea id="h_place_desc" class="cms-form-control"
-                        rows="2"><?= htmlspecialchars($home_data['placements']['desc'] ?? 'VEL Pharmacy College is supported by the comprehensive placement network of VISTAS Deemed University.') ?></textarea>
+                        rows="2"><?= htmlspecialchars($hp['desc_p1'] ?? ($hp['desc'] ?? '')) ?></textarea>
+                    </div>
+                    <div class="cms-form-group">
+                      <label class="cms-form-label">Description Paragraph 2</label>
+                      <textarea id="h_place_desc2" class="cms-form-control"
+                        rows="2"><?= htmlspecialchars($hp['desc_p2'] ?? '') ?></textarea>
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
                       <div class="cms-form-group">
-                        <label class="cms-form-label" style="font-size: 0.7rem;">Placement Support</label>
+                        <label class="cms-form-label" style="font-size: 0.7rem;">Stat 1 Value</label>
                         <input type="text" id="h_place_support" class="cms-form-control"
-                          value="<?= htmlspecialchars($home_data['placements']['support_pct'] ?? '90%') ?>">
+                          value="<?= htmlspecialchars($hp['stat_1_num'] ?? ($hp['support_pct'] ?? '90%')) ?>">
                       </div>
                       <div class="cms-form-group">
-                        <label class="cms-form-label" style="font-size: 0.7rem;">Placed Count</label>
+                        <label class="cms-form-label" style="font-size: 0.7rem;">Stat 2 Value</label>
                         <input type="text" id="h_place_count" class="cms-form-control"
-                          value="<?= htmlspecialchars($home_data['placements']['placed_annually'] ?? '3,000+') ?>">
+                          value="<?= htmlspecialchars($hp['stat_2_num'] ?? ($hp['placed_annually'] ?? '3000+')) ?>">
                       </div>
                       <div class="cms-form-group">
-                        <label class="cms-form-label" style="font-size: 0.7rem;">Highest Package</label>
+                        <label class="cms-form-label" style="font-size: 0.7rem;">Stat 3 Value</label>
                         <input type="text" id="h_place_highest" class="cms-form-control"
-                          value="<?= htmlspecialchars($home_data['placements']['highest_pkg'] ?? '₹8.0 LPA') ?>">
+                          value="<?= htmlspecialchars($hp['stat_3_num'] ?? ($hp['highest_pkg'] ?? '8 LPA')) ?>">
                       </div>
                       <div class="cms-form-group">
-                        <label class="cms-form-label" style="font-size: 0.7rem;">Average Package</label>
+                        <label class="cms-form-label" style="font-size: 0.7rem;">Stat 4 Value</label>
                         <input type="text" id="h_place_avg" class="cms-form-control"
-                          value="<?= htmlspecialchars($home_data['placements']['avg_pkg'] ?? '₹5.0 LPA') ?>">
+                          value="<?= htmlspecialchars($hp['stat_4_num'] ?? ($hp['avg_pkg'] ?? '5 LPA')) ?>">
                       </div>
                     </div>
                   </div>
@@ -1481,21 +1554,41 @@ if (!function_exists('cms_render_image_field')) {
                 </div>
                 <div class="cms-panel-body">
                   <?php
-                  $faqs = $home_data['faqs'] ?? [];
+                  $faqs_wrap = $home_data['faqs'] ?? [];
+                  $faq_items = $faqs_wrap['items'] ?? (isset($faqs_wrap[0]) ? $faqs_wrap : []);
+                  ?>
+                  <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 0.5rem;">
+                    <div class="cms-form-group">
+                      <label class="cms-form-label">FAQ Subtitle</label>
+                      <input type="text" id="h_faq_subtitle" class="cms-form-control"
+                        value="<?= htmlspecialchars($faqs_wrap['subtitle'] ?? 'Got Questions?') ?>">
+                    </div>
+                    <div class="cms-form-group">
+                      <label class="cms-form-label">FAQ Title</label>
+                      <input type="text" id="h_faq_title" class="cms-form-control"
+                        value="<?= htmlspecialchars($faqs_wrap['title'] ?? 'Frequently Asked Questions') ?>">
+                    </div>
+                  </div>
+                  <div class="cms-form-group">
+                    <label class="cms-form-label">FAQ Intro Description</label>
+                    <textarea id="h_faq_desc" class="cms-form-control"
+                      rows="2"><?= htmlspecialchars($faqs_wrap['description'] ?? '') ?></textarea>
+                  </div>
+                  <?php
                   for ($i = 0; $i < 5; $i++):
-                    $faq = $faqs[$i] ?? [];
+                    $faq = $faq_items[$i] ?? [];
                     ?>
                     <div
                       style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 0.75rem; margin-bottom: 0.75rem;">
                       <div class="cms-form-group">
                         <label class="cms-form-label">Question #<?= $i + 1 ?></label>
                         <input type="text" id="h_faq_<?= $i ?>_q" class="cms-form-control"
-                          value="<?= htmlspecialchars($faq['q'] ?? '') ?>">
+                          value="<?= htmlspecialchars($faq['question'] ?? ($faq['q'] ?? '')) ?>">
                       </div>
                       <div class="cms-form-group">
                         <label class="cms-form-label">Answer</label>
                         <textarea id="h_faq_<?= $i ?>_a" class="cms-form-control"
-                          rows="2"><?= htmlspecialchars($faq['a'] ?? '') ?></textarea>
+                          rows="2"><?= htmlspecialchars($faq['answer'] ?? ($faq['a'] ?? '')) ?></textarea>
                       </div>
                     </div>
                   <?php endfor; ?>
@@ -1509,26 +1602,27 @@ if (!function_exists('cms_render_image_field')) {
                   </div>
                 </div>
                 <div class="cms-panel-body">
+                  <?php $h_cta = $home_data['cta_banner'] ?? ($home_data['bottom_cta'] ?? []); ?>
                   <div class="cms-form-group">
                     <label class="cms-form-label">CTA Banner Headline</label>
                     <input type="text" id="h_cta_title" class="cms-form-control"
-                      value="<?= htmlspecialchars($home_data['bottom_cta']['title'] ?? 'Begin Your Journey in Pharmaceutical Excellence') ?>">
+                      value="<?= htmlspecialchars($h_cta['title'] ?? 'Begin Your Journey in Pharmacy at VEL Pharmacy College') ?>">
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">CTA Banner Subtitle</label>
                     <textarea id="h_cta_desc" class="cms-form-control"
-                      rows="3"><?= htmlspecialchars($home_data['bottom_cta']['desc'] ?? 'Admissions are open for the 2027–2028 academic batch. Secure your seat in our PCI-approved B.Pharm program.') ?></textarea>
+                      rows="3"><?= htmlspecialchars($h_cta['subtitle'] ?? ($h_cta['desc'] ?? 'Admissions are open for the 2027–2028 academic batch.')) ?></textarea>
                   </div>
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                     <div class="cms-form-group">
                       <label class="cms-form-label">Button Text</label>
                       <input type="text" id="h_cta_btn_text" class="cms-form-control"
-                        value="<?= htmlspecialchars($home_data['bottom_cta']['btn_text'] ?? 'Apply for B.Pharm 2027–2028') ?>">
+                        value="<?= htmlspecialchars($h_cta['btn_text'] ?? 'Fill Online Enquiry Form') ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">Button Link</label>
                       <input type="text" id="h_cta_btn_link" class="cms-form-control"
-                        value="<?= htmlspecialchars($home_data['bottom_cta']['btn_link'] ?? 'enquiry') ?>">
+                        value="<?= htmlspecialchars($h_cta['btn_link'] ?? 'enquiry') ?>">
                     </div>
                   </div>
                 </div>
@@ -1590,7 +1684,12 @@ if (!function_exists('cms_render_image_field')) {
                     <textarea id="ab_welcome_p2" class="cms-form-control"
                       rows="3"><?= htmlspecialchars($about_data['welcome']['paragraph_2'] ?? '') ?></textarea>
                   </div>
-                  <?php cms_render_image_field('Welcome Side Image', 'ab_welcome_img', $about_data['welcome']['image'] ?? 'assets/images/about-group-pharmacy.jpg'); ?>
+                  <div class="cms-form-group">
+                    <label class="cms-form-label">Welcome Paragraph 3</label>
+                    <textarea id="ab_welcome_p3" class="cms-form-control"
+                      rows="2"><?= htmlspecialchars($about_data['welcome']['paragraph_3'] ?? '') ?></textarea>
+                  </div>
+                  <?php cms_render_image_field('Welcome Side Image', 'ab_welcome_img', $about_data['welcome']['image'] ?? 'assets/images/campus-front.jpg'); ?>
                 </div>
               </div>
 
@@ -1601,19 +1700,24 @@ if (!function_exists('cms_render_image_field')) {
                   </div>
                 </div>
                 <div class="cms-panel-body">
+                  <div class="cms-form-group">
+                    <label class="cms-form-label">Versatility Section Heading</label>
+                    <input type="text" id="ab_vers_heading" class="cms-form-control"
+                      value="<?= htmlspecialchars($about_data['career_versatility']['heading'] ?? 'Career Versatility') ?>">
+                  </div>
                   <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--cms-primary); margin-bottom: 0.75rem;">5
-                    Versatility Items (Cards)</h4>
+                    Career Versatility Items</h4>
                   <?php
-                  $vers_items = $about_data['versatility']['items'] ?? [];
+                  $vers_items = $about_data['career_versatility']['items'] ?? ($about_data['versatility']['items'] ?? []);
                   for ($i = 0; $i < 5; $i++):
                     $v = $vers_items[$i] ?? [];
                     ?>
                     <div
                       style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 0.65rem; margin-bottom: 0.65rem;">
                       <div class="cms-form-group">
-                        <label class="cms-form-label">Item #<?= $i + 1 ?> Title</label>
+                        <label class="cms-form-label">Item #<?= $i + 1 ?> Tag / Title</label>
                         <input type="text" id="ab_vers_<?= $i ?>_title" class="cms-form-control"
-                          value="<?= htmlspecialchars($v['title'] ?? '') ?>">
+                          value="<?= htmlspecialchars($v['tag'] ?? ($v['title'] ?? '')) ?>">
                       </div>
                       <div class="cms-form-group">
                         <label class="cms-form-label">Text</label>
@@ -1624,22 +1728,32 @@ if (!function_exists('cms_render_image_field')) {
                   <?php endfor; ?>
 
                   <div style="border-top: 1px dashed #E2E8F0; padding-top: 1rem; margin-top: 1rem;">
+                    <?php $ab_leg = $about_data['legacy'] ?? ($about_data['genesis'] ?? []); ?>
                     <div class="cms-form-group">
-                      <label class="cms-form-label">Genesis &amp; Legacy Title</label>
+                      <label class="cms-form-label">Institutional Legacy Title</label>
                       <input type="text" id="ab_legacy_title" class="cms-form-control"
-                        value="<?= htmlspecialchars($about_data['genesis']['title'] ?? 'Genesis of VEL Pharmacy College') ?>">
+                        value="<?= htmlspecialchars($ab_leg['title'] ?? 'Our Institutional Journey') ?>">
                     </div>
                     <div class="cms-form-group">
-                      <label class="cms-form-label">Genesis Paragraph 1</label>
+                      <label class="cms-form-label">Legacy Card Heading</label>
+                      <input type="text" id="ab_legacy_card_heading" class="cms-form-control"
+                        value="<?= htmlspecialchars($ab_leg['card_heading'] ?? 'A Legacy Built on Educational Philanthropy & Academic Vision') ?>">
+                    </div>
+                    <div class="cms-form-group">
+                      <label class="cms-form-label">Legacy Paragraph 1</label>
                       <textarea id="ab_legacy_desc_1" class="cms-form-control"
-                        rows="2"><?= htmlspecialchars($about_data['genesis']['desc_1'] ?? '') ?></textarea>
+                        rows="2"><?= htmlspecialchars($ab_leg['p1'] ?? ($ab_leg['desc_1'] ?? '')) ?></textarea>
                     </div>
                     <div class="cms-form-group">
-                      <label class="cms-form-label">Genesis Paragraph 2</label>
+                      <label class="cms-form-label">Legacy Paragraph 2</label>
                       <textarea id="ab_legacy_desc_2" class="cms-form-control"
-                        rows="2"><?= htmlspecialchars($about_data['genesis']['desc_2'] ?? '') ?></textarea>
+                        rows="2"><?= htmlspecialchars($ab_leg['p2'] ?? ($ab_leg['desc_2'] ?? '')) ?></textarea>
                     </div>
-                    <?php cms_render_image_field('Genesis Campus Image', 'ab_legacy_img', $about_data['genesis']['image'] ?? 'assets/images/campus-front.jpg'); ?>
+                    <div class="cms-form-group">
+                      <label class="cms-form-label">Legacy Paragraph 3</label>
+                      <textarea id="ab_legacy_desc_3" class="cms-form-control"
+                        rows="2"><?= htmlspecialchars($ab_leg['p3'] ?? '') ?></textarea>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1668,7 +1782,7 @@ if (!function_exists('cms_render_image_field')) {
                   <div class="cms-form-group">
                     <label class="cms-form-label">Address / Message to Students</label>
                     <textarea id="ab_princ_msg" class="cms-form-control"
-                      rows="4"><?= htmlspecialchars($about_data['principal_address']['message'] ?? '') ?></textarea>
+                      rows="4"><?= htmlspecialchars($about_data['principal_address']['quote'] ?? ($about_data['principal_address']['message'] ?? '')) ?></textarea>
                   </div>
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem;">
                     <div class="cms-form-group">
@@ -1702,42 +1816,65 @@ if (!function_exists('cms_render_image_field')) {
                   </div>
                 </div>
                 <div class="cms-panel-body">
+                  <?php
+                  $sis_data = $about_data['sister_institutions'] ?? [];
+                  $sis_raw_list = $sis_data['list'] ?? ($sis_data['institutions'] ?? []);
+                  $sis_lines = [];
+                  foreach ($sis_raw_list as $sis_item) {
+                    if (is_array($sis_item)) {
+                      $sis_lines[] = ($sis_item['name'] ?? '') . ' | ' . ($sis_item['location'] ?? '') . ' | ' . ($sis_item['url'] ?? '');
+                    } else {
+                      $sis_lines[] = (string)$sis_item;
+                    }
+                  }
+                  $ab_cta = $about_data['cta_banner'] ?? ($about_data['bottom_cta'] ?? []);
+                  ?>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Sister Institutions Heading</label>
                     <input type="text" id="ab_sister_title" class="cms-form-control"
-                      value="<?= htmlspecialchars($about_data['sister_institutions']['title'] ?? 'Sister Institutions of Vels Group') ?>">
+                      value="<?= htmlspecialchars($sis_data['title'] ?? 'Sister Institutions of Vels Group') ?>">
                   </div>
                   <div class="cms-form-group">
                     <label class="cms-form-label">Description</label>
                     <textarea id="ab_sister_desc" class="cms-form-control"
-                      rows="2"><?= htmlspecialchars($about_data['sister_institutions']['desc'] ?? 'A comprehensive educational ecosystem founded by Dr. Ishari K. Ganesh:') ?></textarea>
+                      rows="2"><?= htmlspecialchars($sis_data['description'] ?? ($sis_data['desc'] ?? 'A comprehensive educational ecosystem founded by Dr. Ishari K. Ganesh:')) ?></textarea>
                   </div>
                   <div class="cms-form-group">
-                    <label class="cms-form-label">Institutions List (One per line)</label>
+                    <label class="cms-form-label">Institutions List (One per line: Name | Location | URL)</label>
                     <textarea id="ab_sister_list" class="cms-form-control"
-                      rows="6"><?= htmlspecialchars(implode("\n", $about_data['sister_institutions']['institutions'] ?? [])) ?></textarea>
+                      rows="6"><?= htmlspecialchars(implode("\n", $sis_lines)) ?></textarea>
                   </div>
                   <div style="border-top: 1px dashed #E2E8F0; padding-top: 1rem; margin-top: 1rem;">
                     <div class="cms-form-group">
                       <label class="cms-form-label">Bottom CTA Banner Title</label>
                       <input type="text" id="ab_cta_title" class="cms-form-control"
-                        value="<?= htmlspecialchars($about_data['bottom_cta']['title'] ?? 'Experience Educational Excellence at VEL Pharmacy College') ?>">
+                        value="<?= htmlspecialchars($ab_cta['title'] ?? 'Join an Institution of Proven Academic Excellence') ?>">
                     </div>
                     <div class="cms-form-group">
                       <label class="cms-form-label">CTA Description</label>
                       <textarea id="ab_cta_desc" class="cms-form-control"
-                        rows="2"><?= htmlspecialchars($about_data['bottom_cta']['desc'] ?? 'Connect with our admissions desk to schedule a personalized campus tour.') ?></textarea>
+                        rows="2"><?= htmlspecialchars($ab_cta['subtitle'] ?? ($ab_cta['desc'] ?? 'Connect with our admissions desk to schedule a personalized campus tour.')) ?></textarea>
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                       <div class="cms-form-group">
-                        <label class="cms-form-label">Button Text</label>
+                        <label class="cms-form-label">Button 1 Text</label>
                         <input type="text" id="ab_cta_btn_text" class="cms-form-control"
-                          value="<?= htmlspecialchars($about_data['bottom_cta']['btn_text'] ?? 'Apply for B.Pharm 2027–2028') ?>">
+                          value="<?= htmlspecialchars($ab_cta['btn1_text'] ?? ($ab_cta['btn_text'] ?? 'Online Enquiry Form')) ?>">
                       </div>
                       <div class="cms-form-group">
-                        <label class="cms-form-label">Button Link</label>
+                        <label class="cms-form-label">Button 1 Link</label>
                         <input type="text" id="ab_cta_btn_link" class="cms-form-control"
-                          value="<?= htmlspecialchars($about_data['bottom_cta']['btn_link'] ?? 'enquiry') ?>">
+                          value="<?= htmlspecialchars($ab_cta['btn1_link'] ?? ($ab_cta['btn_link'] ?? 'enquiry')) ?>">
+                      </div>
+                      <div class="cms-form-group">
+                        <label class="cms-form-label">Button 2 Text</label>
+                        <input type="text" id="ab_cta_btn2_text" class="cms-form-control"
+                          value="<?= htmlspecialchars($ab_cta['btn2_text'] ?? 'View B.Pharm Syllabus') ?>">
+                      </div>
+                      <div class="cms-form-group">
+                        <label class="cms-form-label">Button 2 Link</label>
+                        <input type="text" id="ab_cta_btn2_link" class="cms-form-control"
+                          value="<?= htmlspecialchars($ab_cta['btn2_link'] ?? 'courses') ?>">
                       </div>
                     </div>
                   </div>
@@ -1803,21 +1940,20 @@ if (!function_exists('cms_render_image_field')) {
               </div>
             </div>
 
-            <!-- 8 Leadership Profiles Grid -->
+            <?php $leaders_list = $leadership_data['leaders'] ?? []; ?>
+            <!-- All Leadership Profiles Grid -->
             <h3
               style="font-family: var(--cms-font-heading); font-size: 1.15rem; color: var(--cms-primary-dark); margin: 1.5rem 0 1rem;">
-              All 8 University &amp; Collegiate Leaders</h3>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              All <?= count($leaders_list) ?> University &amp; Collegiate Leaders</h3>
+            <div id="cmsLeadersGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
               <?php
-              $leaders_list = $leadership_data['leaders'] ?? [];
-              for ($i = 0; $i < 8; $i++):
-                $ldr = $leaders_list[$i] ?? [];
+              foreach ($leaders_list as $i => $ldr):
                 $badges_str = is_array($ldr['badges'] ?? null) ? implode(', ', $ldr['badges']) : ($ldr['badges'] ?? '');
                 ?>
-                <div class="cms-panel" style="margin-bottom: 0;">
+                <div class="cms-panel cms-leader-card" data-leader-idx="<?= $i ?>" style="margin-bottom: 0;">
                   <div class="cms-panel-header">
                     <div class="cms-panel-title">
-                      <h4 style="font-size: 0.95rem; margin: 0; color: #FFFFFF;">Leader #<?= $i + 1 ?>:
+                      <h4 style="font-size: 0.95rem; margin: 0; color: var(--cms-primary-dark); font-weight: 700;">Leader #<?= $i + 1 ?>:
                         <?= htmlspecialchars($ldr['tag'] ?? 'Leadership Member') ?></h4>
                     </div>
                   </div>
@@ -1853,7 +1989,7 @@ if (!function_exists('cms_render_image_field')) {
                     </div>
                   </div>
                 </div>
-              <?php endfor; ?>
+              <?php endforeach; ?>
             </div>
 
             <!-- Governance Philosophy & Admissions CTA -->
@@ -2216,7 +2352,7 @@ if (!function_exists('cms_render_image_field')) {
                         <span style="font-size: 0.8rem; color: #64748B; margin-left: 0.75rem;">(<?= count($courses) ?>
                           Course Modules)</span>
                       </div>
-                      <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
                         <span class="badge-tag" style="background: #FEF3C7; color: #B45309; font-weight: 700;">
                           <?= htmlspecialchars($sem['total_credits'] ?? '') ?>
                         </span>
@@ -2726,8 +2862,6 @@ if (!function_exists('cms_render_image_field')) {
               </div>
             </div>
           </div>
-      </div>
-  </div>
 
   <!-- ====================================================================
        SUBTAB 6: FACULTY PAGE BANNER & INTRO
@@ -3070,7 +3204,7 @@ if (!function_exists('cms_render_image_field')) {
             <input type="text" id="enq_banner_badge" class="cms-form-control"
               value="<?= htmlspecialchars($enquiry_data['banner']['badge'] ?? 'Batch 2027–2028 Open') ?>">
           </div>
-          <?php cms_render_image_field('Banner Image URL', 'enq_banner_image', $enquiry_data['banner']['image'] ?? 'assets/images/hero-pharmacy-showcase.jpg'); ?>
+          <?php cms_render_image_field('Banner Image URL', 'enq_banner_image', $enquiry_data['banner']['image'] ?? 'assets/images/pharmacy-lab-main.jpg'); ?>
           <div class="cms-form-group">
             <label class="cms-form-label">Form Section Badge Pill</label>
             <input type="text" id="enq_intro_badge" class="cms-form-control"
@@ -3796,7 +3930,7 @@ if (!function_exists('cms_render_image_field')) {
           <input type="hidden" id="facultyFormId" name="id" value="">
           <input type="hidden" id="facultyFormSno" name="sno" value="1">
 
-          <div style="display: flex; gap: 1.5rem; margin-bottom: 1.5rem; align-items: center;">
+          <div style="display: flex; gap: 1.5rem; margin-bottom: 1.5rem; align-items: center; flex-wrap: wrap;">
             <div
               style="width: 100px; height: 120px; border-radius: var(--radius-md); overflow: hidden; border: 2px solid var(--cms-border); flex-shrink: 0; background: #F8FAFC;">
               <img id="facultyImgPreview" src="assets/images/Faculty/Dr. G. Saravanan.jpg"

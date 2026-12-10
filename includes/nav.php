@@ -118,6 +118,15 @@ $nav_announcement = $home_cms_data['announcement_text'] ?? ($gen_contact['admiss
           </svg>
         </a>
 
+        <a href="https://erp.vistas.ac.in/velsonline/" target="_blank" rel="noopener noreferrer" class="btn-nav-erp" title="VISTAS ERP Student & Faculty Login">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          <span>ERP Login</span>
+        </a>
+
         <!-- Mobile/Tablet Drawer Footer: Social Links + Phone & Email (Visible ONLY on phone/tab view) -->
         <div class="mobile-nav-contact-block" aria-label="Admissions Contact & Social">
           <div class="mobile-nav-social">

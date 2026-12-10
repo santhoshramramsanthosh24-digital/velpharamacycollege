@@ -64,7 +64,8 @@ $csrf_token = cms_csrf_token();
       justify-content: center;
       padding: 1.5rem;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .login-ambient-grid {

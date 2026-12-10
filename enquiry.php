@@ -64,7 +64,7 @@ include __DIR__ . '/includes/header.php';
       </div>
       <div class="page-banner-media">
         <div class="page-banner-img-frame">
-          <img src="<?= htmlspecialchars($enquiry_cms['banner']['image'] ?? 'assets/images/hero-pharmacy-showcase.jpg') ?>" alt="VEL Pharmacy College Admissions Enquiry" class="page-banner-img" loading="eager" width="480" height="250">
+          <img src="<?= htmlspecialchars($enquiry_cms['banner']['image'] ?? 'assets/images/pharmacy-lab-main.jpg') ?>" alt="VEL Pharmacy College Admissions Enquiry" class="page-banner-img" loading="eager" width="480" height="250">
         </div>
       </div>
     </div>

@@ -82,8 +82,26 @@ $cta = $lead_cms['cta_banner'] ?? [];
       <?php foreach ($leaders as $lIdx => $ldr): ?>
         <div class="principal-spotlight-card fade-up">
           <div class="principal-media">
-            <img src="<?= htmlspecialchars($ldr['image'] ?? 'assets/images/chancellor-ishari-ganesh-vistas.jpg') ?>"
-              alt="<?= htmlspecialchars($ldr['name'] ?? '') ?>" loading="lazy" width="450" height="520">
+            <?php if (!empty($ldr['image'])): ?>
+              <img src="<?= htmlspecialchars($ldr['image']) ?>"
+                alt="<?= htmlspecialchars($ldr['name'] ?? '') ?>" loading="lazy" width="450" height="520">
+            <?php else:
+              $ldr_clean = trim(preg_replace('/^(Prof\.|Dr\.|Mr\.|Mrs\.|Ms\.)\s+/i', '', trim($ldr['name'] ?? '')));
+              $ldr_parts = array_values(array_filter(explode(' ', $ldr_clean)));
+              $ldr_init = '';
+              foreach ($ldr_parts as $p) {
+                $ldr_init .= strtoupper($p[0]);
+              }
+              $ldr_init = substr($ldr_init, 0, 2) ?: 'VP';
+            ?>
+              <div style="width: 100%; height: 100%; min-height: 280px; background: linear-gradient(135deg, #1E6A4D 0%, #0D2E21 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #D6B56D; padding: 2rem; text-align: center;">
+                <div style="width: 110px; height: 110px; border-radius: 50%; border: 3px solid #D6B56D; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; background: rgba(255,255,255,0.08); margin-bottom: 1rem;">
+                  <?= htmlspecialchars($ldr_init) ?>
+                </div>
+                <div style="font-size: 0.95rem; font-weight: 700; color: #F5F7F4;"><?= htmlspecialchars($ldr['name'] ?? '') ?></div>
+                <div style="font-size: 0.78rem; color: #D6B56D; margin-top: 0.25rem;">VISTAS Executive Leadership</div>
+              </div>
+            <?php endif; ?>
           </div>
           <div class="principal-body">
             <?php if (!empty($ldr['tag'])): ?>

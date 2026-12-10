@@ -29,6 +29,50 @@ $action = $_GET['action'] ?? $_POST['action'] ?? '';
 
 switch ($action) {
     // -------------------------------------------------------------
+    // READ ENDPOINTS (GET / REST JSON)
+    // -------------------------------------------------------------
+    case 'get_content':
+        $all_content = cms_get_content();
+        $page_key = trim($_GET['page'] ?? '');
+        if (!empty($page_key)) {
+            if ($page_key === 'global') {
+                echo json_encode([
+                    'success' => true,
+                    'page' => 'global',
+                    'data' => [
+                        'general_settings' => $all_content['general_settings'] ?? [],
+                        'general_contact' => $all_content['general_contact'] ?? []
+                    ]
+                ]);
+            } else {
+                echo json_encode([
+                    'success' => true,
+                    'page' => $page_key,
+                    'data' => $all_content[$page_key] ?? []
+                ]);
+            }
+        } else {
+            echo json_encode(['success' => true, 'data' => $all_content]);
+        }
+        break;
+
+    case 'get_faculties':
+        echo json_encode(['success' => true, 'data' => cms_get_faculties()]);
+        break;
+
+    case 'get_media':
+        echo json_encode(['success' => true, 'data' => cms_list_media()]);
+        break;
+
+    case 'get_seo':
+        echo json_encode(['success' => true, 'data' => cms_get_seo()]);
+        break;
+
+    case 'health':
+        echo json_encode(['success' => true, 'status' => 'ok', 'writable' => is_writable(CMS_DATA_DIR)]);
+        break;
+
+    // -------------------------------------------------------------
     // FACULTY CRUD
     // -------------------------------------------------------------
     case 'save_faculty':
@@ -188,6 +232,14 @@ switch ($action) {
         }
 
         if ($page_key === 'home') {
+            if (isset($content['announcement_text'])) {
+                if (!isset($all_content['home_page']) || !is_array($all_content['home_page'])) {
+                    $all_content['home_page'] = [];
+                }
+                $all_content['home_page']['announcement_text'] = $content['announcement_text'];
+                $all_content['general_contact']['admission_status'] = $content['announcement_text'];
+                $all_content['general_settings']['admission_status'] = $content['announcement_text'];
+            }
             if (isset($content['events_highlights'])) {
                 if (!isset($all_content['home']['events_highlights'])) {
                     $all_content['home']['events_highlights'] = [];
@@ -209,29 +261,87 @@ switch ($action) {
                 $all_content['home']['pillars'] = $content['pillars'];
                 unset($content['pillars']);
             }
-            if (isset($content['facilities'])) {
-                $all_content['home']['facilities'] = $content['facilities'];
-                unset($content['facilities']);
+            if (isset($content['facilities_section']['cards'])) {
+                if (!isset($all_content['home']['facilities_section']) || !is_array($all_content['home']['facilities_section'])) {
+                    $all_content['home']['facilities_section'] = [];
+                }
+                $all_content['home']['facilities_section']['cards'] = $content['facilities_section']['cards'];
+                unset($content['facilities_section']['cards']);
             }
-            if (isset($content['why_choose'])) {
-                $all_content['home']['why_choose'] = $content['why_choose'];
-                unset($content['why_choose']);
+            if (isset($content['why_choose']['features'])) {
+                if (!isset($all_content['home']['why_choose']) || !is_array($all_content['home']['why_choose'])) {
+                    $all_content['home']['why_choose'] = [];
+                }
+                $all_content['home']['why_choose']['features'] = $content['why_choose']['features'];
+                unset($content['why_choose']['features']);
             }
-            if (isset($content['faqs'])) {
-                $all_content['home']['faqs'] = $content['faqs'];
+            if (isset($content['faqs']) && is_array($content['faqs'])) {
+                if (!isset($all_content['home']['faqs']) || !is_array($all_content['home']['faqs'])) {
+                    $all_content['home']['faqs'] = [];
+                }
+                foreach (['subtitle', 'title', 'description'] as $fKey) {
+                    if (isset($content['faqs'][$fKey])) {
+                        $all_content['home']['faqs'][$fKey] = $content['faqs'][$fKey];
+                    }
+                }
+                if (isset($content['faqs']['items']) && is_array($content['faqs']['items'])) {
+                    $all_content['home']['faqs']['items'] = $content['faqs']['items'];
+                }
                 unset($content['faqs']);
             }
         }
 
         if (!empty($page_key)) {
-            // For pages with dynamic arrays (leadership leaders, facilities amenities, etc.) replace cleanly
-            if (isset($content['leaders']) || isset($content['amenities']) || isset($content['specialized_labs']) || isset($content['items']) || isset($content['career_versatility'])) {
-                $all_content[$page_key] = array_merge($all_content[$page_key] ?? [], $content);
-            } elseif (isset($all_content[$page_key]) && is_array($all_content[$page_key]) && is_array($content)) {
-                $all_content[$page_key] = array_replace_recursive($all_content[$page_key], $content);
+            $existing = $all_content[$page_key] ?? [];
+            if (is_array($existing) && is_array($content)) {
+                $merged_page = array_replace_recursive($existing, $content);
             } else {
-                $all_content[$page_key] = $content;
+                $merged_page = $content;
             }
+
+            // Explicitly replace indexed arrays so shrinking/reordering removes stale entries
+            if (isset($content['leaders']) && is_array($content['leaders'])) {
+                $merged_page['leaders'] = $content['leaders'];
+            }
+            if (isset($content['governance_philosophy']['cards']) && is_array($content['governance_philosophy']['cards'])) {
+                $merged_page['governance_philosophy']['cards'] = $content['governance_philosophy']['cards'];
+            }
+            if (isset($content['amenities']) && is_array($content['amenities'])) {
+                $merged_page['amenities'] = $content['amenities'];
+            }
+            if (isset($content['specialized_labs']) && is_array($content['specialized_labs'])) {
+                $merged_page['specialized_labs'] = $content['specialized_labs'];
+            }
+            if (isset($content['items']) && is_array($content['items'])) {
+                $merged_page['items'] = $content['items'];
+            }
+            if (isset($content['career_versatility']['items']) && is_array($content['career_versatility']['items'])) {
+                $merged_page['career_versatility']['items'] = $content['career_versatility']['items'];
+            }
+            if (isset($content['sister_institutions']['list']) && is_array($content['sister_institutions']['list'])) {
+                $merged_page['sister_institutions']['list'] = $content['sister_institutions']['list'];
+            }
+            if (isset($content['policy']['consequences']) && is_array($content['policy']['consequences'])) {
+                $merged_page['policy']['consequences'] = $content['policy']['consequences'];
+            }
+            if (isset($content['cells']) && is_array($content['cells'])) {
+                $default_colors = ['#DC2626', '#1E6A4D', '#D97706'];
+                foreach ($content['cells'] as $cIdx => &$cellItem) {
+                    if (empty($cellItem['color'])) {
+                        $cellItem['color'] = $existing['cells'][$cIdx]['color'] ?? ($default_colors[$cIdx] ?? '#1E6A4D');
+                    }
+                }
+                unset($cellItem);
+                $merged_page['cells'] = $content['cells'];
+            }
+            if (isset($content['commute']['cards']) && is_array($content['commute']['cards'])) {
+                $merged_page['commute']['cards'] = $content['commute']['cards'];
+            }
+            if (isset($content['why_apply']['items']) && is_array($content['why_apply']['items'])) {
+                $merged_page['why_apply']['items'] = $content['why_apply']['items'];
+            }
+
+            $all_content[$page_key] = $merged_page;
             cms_save_content($all_content);
             $page_name = ucwords(str_replace('_', ' ', $page_key));
             cms_audit_log('content_update', "Updated content & banners for {$page_name} page", 'info');

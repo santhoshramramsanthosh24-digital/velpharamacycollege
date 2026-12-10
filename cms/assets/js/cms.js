@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
       facultyForm.reset();
       document.getElementById('facultyFormId').value = '';
       document.getElementById('facultyModalTitle').textContent = 'Add New Faculty Member';
-      document.getElementById('facultyImgPreview').src = 'assets/images/Faculty/Dr. G. Saravanan.png';
+      document.getElementById('facultyImgPreview').src = '/assets/images/Faculty/Dr. G. Saravanan.jpg';
       facultyModal.classList.add('open');
     });
   }
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('facultyFormSubjects').value = (data.subjects || []).join('\n');
       document.getElementById('facultyFormAchieve').value = (data.achievements || []).join('\n');
 
-      document.getElementById('facultyImgPreview').src = data.image ? '/' + data.image : '/assets/images/Faculty/Dr. G. Saravanan.png';
+      document.getElementById('facultyImgPreview').src = data.image ? '/' + data.image.replace(/^\//, '') : '/assets/images/Faculty/Dr. G. Saravanan.jpg';
       document.getElementById('facultyModalTitle').textContent = 'Edit Profile: ' + data.name;
       facultyModal.classList.add('open');
     }
@@ -459,9 +459,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <label class="cms-form-label">Highlight Photo</label>
         <div class="cms-image-field-wrap">
           <img src="/assets/images/campus-front.jpg" id="${uniqueId}_preview" class="cms-img-thumb" alt="Preview">
-          <div style="flex-grow: 1;">
-            <div style="display: flex; gap: 0.5rem; align-items: center;">
-              <input type="text" id="${uniqueId}" class="cms-form-control cms-img-input hl-img" value="assets/images/campus-front.jpg" oninput="document.getElementById('${uniqueId}_preview').src = this.value ? ('/' + this.value.replace(/^\\//, '')) : '/assets/images/campus-front.jpg';">
+          <div style="flex-grow: 1; min-width: 0;">
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <input type="text" id="${uniqueId}" class="cms-form-control cms-img-input hl-img" style="flex: 1 1 180px; min-width: 140px;" value="assets/images/campus-front.jpg" oninput="document.getElementById('${uniqueId}_preview').src = this.value ? ('/' + this.value.replace(/^\\//, '')) : '/assets/images/campus-front.jpg';">
               <button type="button" class="cms-btn cms-btn-secondary cms-btn-sm cms-open-media-picker" data-target="${uniqueId}" title="Select from Media Assets">
                 📁 Choose
               </button>
@@ -550,9 +550,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <label class="cms-form-label">Notice Document / Facility Photo</label>
         <div class="cms-image-field-wrap">
           <img src="/assets/images/campus-front.jpg" id="${uniqueId}_preview" class="cms-img-thumb" alt="Preview">
-          <div style="flex-grow: 1;">
-            <div style="display: flex; gap: 0.5rem; align-items: center;">
-              <input type="text" id="${uniqueId}" class="cms-form-control cms-img-input hl-it-img" value="assets/images/campus-front.jpg" oninput="document.getElementById('${uniqueId}_preview').src = this.value ? ('/' + this.value.replace(/^\\//, '')) : '/assets/images/campus-front.jpg';">
+          <div style="flex-grow: 1; min-width: 0;">
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <input type="text" id="${uniqueId}" class="cms-form-control cms-img-input hl-it-img" style="flex: 1 1 180px; min-width: 140px;" value="assets/images/campus-front.jpg" oninput="document.getElementById('${uniqueId}_preview').src = this.value ? ('/' + this.value.replace(/^\\//, '')) : '/assets/images/campus-front.jpg';">
               <button type="button" class="cms-btn cms-btn-secondary cms-btn-sm cms-open-media-picker" data-target="${uniqueId}" title="Select from Media Assets">
                 📁 Choose
               </button>
@@ -793,24 +793,44 @@ document.addEventListener('DOMContentLoaded', () => {
         general_settings: {
           college_name: val('gs_college_name'),
           logo_img: val('gs_logo_img'),
+          logo_image: val('gs_logo_img'),
           preloader_video: val('gs_preloader_video'),
           contact_phone: val('gs_phone_primary'),
-          contact_email: val('gs_email_admissions'),
+          phone_primary: val('gs_phone_primary'),
+          phone_secondary: val('gs_phone_secondary'),
+          contact_email: val('gs_email_primary'),
+          email_primary: val('gs_email_primary'),
+          email_admissions: val('gs_email_admissions'),
           admissions_cta_url: val('gs_header_cta_url'),
+          nav_apply_link: val('gs_header_cta_url'),
           admissions_cta_text: val('gs_header_cta_text'),
+          nav_apply_text: val('gs_header_cta_text'),
           toll_free: val('gs_toll_free'),
+          anti_ragging_tollfree: val('gs_toll_free'),
           short_address: val('gs_address_short'),
+          campus_address: val('gs_address_full'),
           naac_badge: val('gs_badge_naac'),
+          footer_badge_1: val('gs_badge_naac'),
           pci_badge: val('gs_badge_pci'),
+          footer_badge_2: val('gs_badge_pci'),
           copyright: val('gs_copyright_text'),
-          footer_about: val('gs_footer_about')
+          footer_copyright: val('gs_copyright_text'),
+          footer_about: val('gs_footer_about'),
+          footer_about_text: val('gs_footer_about'),
+          social_facebook: val('gs_social_fb'),
+          social_instagram: val('gs_social_ig'),
+          social_youtube: val('gs_social_yt'),
+          social_linkedin: val('gs_social_li'),
+          social_twitter: val('gs_social_tw')
         },
         general_contact: {
           phone_primary: val('gs_phone_primary'),
           phone_secondary: val('gs_phone_secondary'),
           email_primary: val('gs_email_primary'),
           email_admissions: val('gs_email_admissions'),
+          anti_ragging_tollfree: val('gs_toll_free'),
           address_full: val('gs_address_full'),
+          campus_address: val('gs_address_full'),
           social_links: {
             facebook: val('gs_social_fb'),
             instagram: val('gs_social_ig'),
@@ -824,8 +844,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const pillars = [];
       for (let i = 0; i < 4; i++) {
         pillars.push({
+          tag: val(`h_pillar_${i}_tag`),
+          stat_num: val(`h_pillar_${i}_stat_num`),
+          stat_txt: val(`h_pillar_${i}_stat_txt`),
           title: val(`h_pillar_${i}_title`),
           desc: val(`h_pillar_${i}_desc`),
+          bullet_1: val(`h_pillar_${i}_b1`),
+          bullet_2: val(`h_pillar_${i}_b2`),
           image: val(`h_pillar_${i}_img`)
         });
       }
@@ -962,15 +987,28 @@ document.addEventListener('DOMContentLoaded', () => {
         welcome: {
           subtitle: val('h_welcome_subtitle'),
           title: val('h_welcome_title'),
-          description_1: val('h_welcome_desc_1'),
-          description_2: val('h_welcome_desc_2'),
-          image: val('h_welcome_image')
+          description: val('h_welcome_desc_1'),
+          founder_bio_p1: val('h_welcome_desc_2'),
+          image: val('h_welcome_image'),
+          founder_quote: val('h_quote_text'),
+          founder_name: val('h_quote_speaker_name'),
+          founder_role: val('h_quote_speaker_title'),
+          founder_image: val('h_quote_speaker_img'),
+          vision_title: val('h_vision_title'),
+          vision_text: val('h_vision_desc'),
+          mission_title: val('h_mission_title'),
+          mission_text: val('h_mission_desc')
         },
         founder_quote: {
           quote: val('h_quote_text'),
           speaker_name: val('h_quote_speaker_name'),
           speaker_title: val('h_quote_speaker_title'),
           speaker_img: val('h_quote_speaker_img')
+        },
+        pillars_header: {
+          eyebrow: val('h_pillars_eyebrow'),
+          title: val('h_pillars_title'),
+          subtitle: val('h_pillars_subtitle')
         },
         pillars: pillars,
         events_highlights: {
@@ -984,35 +1022,41 @@ document.addEventListener('DOMContentLoaded', () => {
           events: eventsList,
           highlights: highlightsList
         },
-        vision: {
-          title: val('h_vision_title'),
-          description: val('h_vision_desc')
-        },
-        mission: {
-          title: val('h_mission_title'),
-          description: val('h_mission_desc')
-        },
         course_spotlight: {
           badge: val('h_cs_badge'),
+          pill: val('h_cs_pill'),
           subtitle: val('h_cs_subtitle'),
           title: val('h_cs_title'),
+          heading: val('h_cs_title'),
           description: val('h_cs_desc'),
+          desc: val('h_cs_desc'),
           image: val('h_cs_image')
         },
-        facilities: facilities,
-        why_choose: whyChoose,
-        placements: {
-          heading: val('h_place_heading'),
-          desc: val('h_place_desc'),
-          placement_support: val('h_place_support'),
-          companies_count: val('h_place_count'),
-          highest_package: val('h_place_highest'),
-          average_package: val('h_place_avg')
+        facilities_section: {
+          cards: facilities
         },
-        faqs: faqs,
-        bottom_cta: {
+        why_choose: {
+          features: whyChoose
+        },
+        placements: {
+          subtitle: val('h_place_subtitle'),
+          title: val('h_place_heading'),
+          desc_p1: val('h_place_desc'),
+          desc_p2: val('h_place_desc2'),
+          stat_1_num: val('h_place_support'),
+          stat_2_num: val('h_place_count'),
+          stat_3_num: val('h_place_highest'),
+          stat_4_num: val('h_place_avg')
+        },
+        faqs: {
+          subtitle: val('h_faq_subtitle'),
+          title: val('h_faq_title'),
+          description: val('h_faq_desc'),
+          items: faqs
+        },
+        cta_banner: {
           title: val('h_cta_title'),
-          desc: val('h_cta_desc'),
+          subtitle: val('h_cta_desc'),
           btn_text: val('h_cta_btn_text'),
           btn_link: val('h_cta_btn_link')
         }
@@ -1021,12 +1065,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const versatilityItems = [];
       for (let i = 0; i < 5; i++) {
         versatilityItems.push({
-          title: val(`ab_vers_${i}_title`),
+          tag: val(`ab_vers_${i}_title`),
           text: val(`ab_vers_${i}_text`)
         });
       }
 
       const sisterLines = val('ab_sister_list').split('\n').map(s => s.trim()).filter(Boolean);
+      const sisterList = sisterLines.map((line, idx) => {
+        const parts = line.split('|').map(p => p.trim());
+        return {
+          sno: String(idx + 1).padStart(2, '0'),
+          name: parts[0] || '',
+          location: parts[1] || '',
+          url: parts[2] || '#'
+        };
+      });
 
       payload = {
         banner: {
@@ -1040,28 +1093,24 @@ document.addEventListener('DOMContentLoaded', () => {
           title: val('ab_welcome_title'),
           paragraph_1: val('ab_welcome_p1'),
           paragraph_2: val('ab_welcome_p2'),
+          paragraph_3: val('ab_welcome_p3'),
           image: val('ab_welcome_img')
         },
         career_versatility: {
-          cards: versatilityItems
+          heading: val('ab_vers_heading'),
+          items: versatilityItems
         },
-        versatility_items: versatilityItems,
         legacy: {
           title: val('ab_legacy_title'),
-          description_1: val('ab_legacy_desc_1'),
-          description_2: val('ab_legacy_desc_2'),
-          image: val('ab_legacy_img')
-        },
-        genesis: {
-          title: val('ab_legacy_title'),
-          description_1: val('ab_legacy_desc_1'),
-          description_2: val('ab_legacy_desc_2'),
-          image: val('ab_legacy_img')
+          card_heading: val('ab_legacy_card_heading'),
+          p1: val('ab_legacy_desc_1'),
+          p2: val('ab_legacy_desc_2'),
+          p3: val('ab_legacy_desc_3')
         },
         principal_address: {
           name: val('ab_princ_name'),
           designation: val('ab_princ_desig'),
-          message: val('ab_princ_msg'),
+          quote: val('ab_princ_msg'),
           image: val('ab_princ_img')
         },
         vision: {
@@ -1075,32 +1124,32 @@ document.addEventListener('DOMContentLoaded', () => {
         sister_institutions: {
           title: val('ab_sister_title'),
           description: val('ab_sister_desc'),
-          institutions: sisterLines
+          list: sisterList
         },
         cta_banner: {
           title: val('ab_cta_title'),
           subtitle: val('ab_cta_desc'),
-          btn_text: val('ab_cta_btn_text'),
-          btn_link: val('ab_cta_btn_link')
-        },
-        bottom_cta: {
-          title: val('ab_cta_title'),
-          desc: val('ab_cta_desc'),
-          btn_text: val('ab_cta_btn_text'),
-          btn_link: val('ab_cta_btn_link')
+          btn1_text: val('ab_cta_btn_text'),
+          btn1_link: val('ab_cta_btn_link'),
+          btn2_text: val('ab_cta_btn2_text'),
+          btn2_link: val('ab_cta_btn2_link')
         }
       };
     } else if (pageKey === 'leadership') {
       const leaders = [];
-      for (let i = 0; i < 8; i++) {
-        const rawBadges = val(`lead_ldr_${i}_badges`);
+      const leaderCards = document.querySelectorAll('#cmsLeadersGrid .cms-leader-card');
+      const leaderCount = leaderCards.length > 0 ? leaderCards.length : 9;
+      for (let i = 0; i < leaderCount; i++) {
+        const cardEl = leaderCards[i];
+        const idx = cardEl ? (cardEl.getAttribute('data-leader-idx') ?? i) : i;
+        const rawBadges = val(`lead_ldr_${idx}_badges`);
         const badgesArr = rawBadges ? rawBadges.split(',').map(b => b.trim()).filter(Boolean) : [];
         leaders.push({
-          name: val(`lead_ldr_${i}_name`),
-          tag: val(`lead_ldr_${i}_tag`),
-          title: val(`lead_ldr_${i}_title`),
-          image: val(`lead_ldr_${i}_img`),
-          quote: val(`lead_ldr_${i}_quote`),
+          name: val(`lead_ldr_${idx}_name`),
+          tag: val(`lead_ldr_${idx}_tag`),
+          title: val(`lead_ldr_${idx}_title`),
+          image: val(`lead_ldr_${idx}_img`),
+          quote: val(`lead_ldr_${idx}_quote`),
           badges: badgesArr
         });
       }
@@ -1366,7 +1415,7 @@ document.addEventListener('DOMContentLoaded', () => {
           badge: val(`ar_cell_${i}_badge`),
           title: val(`ar_cell_${i}_title`),
           desc: val(`ar_cell_${i}_desc`),
-          pdf_link: val(`ar_cell_${i}_link`)
+          doc_link: val(`ar_cell_${i}_link`)
         });
       }
 
@@ -1377,19 +1426,19 @@ document.addEventListener('DOMContentLoaded', () => {
           badge: val('ar_banner_badge'),
           image: val('ar_banner_image')
         },
-        helplines: {
-          national_toll_free: val('ar_tollfree'),
+        helpline: {
+          national_tollfree: val('ar_tollfree'),
           national_portal: val('ar_portal'),
-          campus_cell_phone: val('ar_campus_cell'),
-          campus_cell_email: val('ar_email')
+          campus_cell: val('ar_campus_cell'),
+          email: val('ar_email')
         },
-        policy_statement: {
+        policy: {
           title: val('ar_pol_title'),
           quote: val('ar_pol_quote'),
-          paragraph_1: val('ar_pol_p1'),
-          consequences: val('ar_pol_consequences')
+          p1: val('ar_pol_p1'),
+          consequences: val('ar_pol_consequences').split('\n').map(s => s.trim()).filter(Boolean)
         },
-        statutory_protection_cells: statutoryCells
+        cells: statutoryCells
       };
     } else if (pageKey === 'contact_us') {
       const commuteModes = [];
@@ -1408,29 +1457,29 @@ document.addEventListener('DOMContentLoaded', () => {
           badge: val('ct_banner_badge'),
           image: val('ct_banner_image')
         },
-        cards: {
-          campus_address: {
-            title: val('ct_card_loc_title'),
-            address: val('ct_card_loc_addr')
-          },
-          phone_lines: {
-            number: val('ct_card_phone_num'),
-            hours: val('ct_card_phone_hrs')
-          },
-          email_desks: {
-            email: val('ct_card_email_val')
-          },
-          campus_hours: {
-            weekdays: val('ct_card_hrs_wd'),
-            saturdays: val('ct_card_hrs_sat')
-          }
+        address_card: {
+          title: val('ct_card_loc_title'),
+          address: val('ct_card_loc_addr')
         },
-        location_map: {
+        phone_card: {
+          phone: val('ct_card_phone_num'),
+          hours: val('ct_card_phone_hrs')
+        },
+        email_card: {
+          email: val('ct_card_email_val')
+        },
+        hours_card: {
+          weekday: val('ct_card_hrs_wd'),
+          saturday: val('ct_card_hrs_sat')
+        },
+        map: {
           embed_url: val('ct_map_url'),
-          gps_coordinates: val('ct_map_gps'),
-          directions_url: val('ct_map_dir')
+          gps: val('ct_map_gps'),
+          direction_link: val('ct_map_dir')
         },
-        commute_modes: commuteModes
+        commute: {
+          cards: commuteModes
+        }
       };
     } else if (pageKey === 'enquiry') {
       const whyApply = [];
@@ -1449,18 +1498,18 @@ document.addEventListener('DOMContentLoaded', () => {
           image: val('enq_banner_image')
         },
         intro: {
-          badge: val('enq_intro_badge'),
+          badge_pill: val('enq_intro_badge'),
           title: val('enq_intro_title'),
-          desc: val('enq_intro_desc')
+          description: val('enq_intro_desc')
         },
         helpdesk: {
-          counseling_phone: val('enq_help_phone'),
-          counseling_email: val('enq_help_email'),
-          counseling_hours: val('enq_help_hours')
+          phone: val('enq_help_phone'),
+          email: val('enq_help_email'),
+          hours: val('enq_help_hours')
         },
         why_apply: {
           title: val('enq_why_title'),
-          points: whyApply
+          items: whyApply
         }
       };
     }

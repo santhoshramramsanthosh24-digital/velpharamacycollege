@@ -774,15 +774,15 @@
     },
     {
         "sno": 22,
-        "id": "sherni-prithiba-jhansi-rani-s",
-        "name": "Dr. Sherni Prithiba Jhansi Rani S",
+        "id": "sherin-prathiba",
+        "name": "Dr. Sherin Prathiba",
         "qualification": "Pharm. D",
         "designation": "Assistant Professor",
         "department": "Pharmacy Practice",
         "dept_slug": "practice",
         "dept_color": "#0891B2",
         "experience": "1 Year",
-        "image": "assets/images/Faculty/Dr. Sherni Prithiba Jhansi Rani S.jpg",
+        "image": "assets/images/Faculty/Dr. Sherin Prathiba.jpg",
         "featured": false,
         "is_doctorate": true,
         "badge": "Clinical Pharmacy Specialist",
@@ -807,6 +807,133 @@
             "Book Chapters: 01 in patient care",
             "Paper presentations: 02 | Career courses completed: 01",
             "Active clinical preceptor at VMCH Medical College Hospital"
+        ]
+    },
+    {
+        "sno": 23,
+        "id": "ananthakumar-ramalingam",
+        "name": "Dr. Ananthakumar Ramalingam",
+        "qualification": "M. Pharm., Ph.D.",
+        "designation": "Professor",
+        "department": "Pharmaceutics",
+        "dept_slug": "pharmaceutics",
+        "dept_color": "#4338CA",
+        "experience": "18.5 Years",
+        "image": "assets/images/Faculty/Dr. Ananthakumar Ramalingam.jpg",
+        "featured": false,
+        "is_doctorate": true,
+        "badge": "Doctorate / Ph.D.",
+        "cadre": "Professor & Research Mentor",
+        "email": "",
+        "office": "Department of Pharmaceutics (Block A, Room 105)",
+        "description": "Dr. Ananthakumar Ramalingam serves as a Professor in the Department of Pharmaceutics at VEL Pharmacy College, VISTAS, with 18.5 years of teaching experience. His research specialization focuses on Novel Drug Delivery Systems (NDDS) and advanced dosage form design.",
+        "specializations": [
+            "Novel Drug Delivery System"
+        ],
+        "subjects": [
+            "Pharmaceutics",
+            "Novel Drug Delivery Systems",
+            "Physical Pharmaceutics"
+        ],
+        "achievements": [
+            "18.5 Years of academic and teaching experience in Pharmaceutics",
+            "Research specialization in Novel Drug Delivery System"
+        ]
+    },
+    {
+        "sno": 24,
+        "id": "gopinathan-n",
+        "name": "Dr. N. Gopinathan",
+        "qualification": "M. Pharm., Ph.D.",
+        "designation": "Professor",
+        "department": "Pharmaceutical Chemistry",
+        "dept_slug": "chemistry",
+        "dept_color": "#1E6A4D",
+        "experience": "22 Years",
+        "image": "assets/images/Faculty/Dr. N. Gopinathan.jpg",
+        "featured": false,
+        "is_doctorate": true,
+        "badge": "Doctorate / Ph.D.",
+        "cadre": "Professor & Research Mentor",
+        "email": "",
+        "office": "Department of Pharmaceutical Chemistry (Block A, Room 104)",
+        "description": "Dr. N. Gopinathan serves as a Professor in the Department of Pharmaceutical Chemistry at VEL Pharmacy College, VISTAS, with 22 years of teaching experience. His research specialization focuses on molecular docking and computer-aided drug discovery.",
+        "specializations": [
+            "Molecular Docking"
+        ],
+        "subjects": [
+            "Pharmaceutical Chemistry",
+            "Medicinal Chemistry",
+            "Pharmaceutical Organic Chemistry"
+        ],
+        "achievements": [
+            "22 Years of academic and teaching experience in Pharmaceutical Chemistry",
+            "Research specialization in Molecular Docking"
+        ]
+    },
+    {
+        "sno": 25,
+        "id": "premkumar-b",
+        "name": "Dr. B. Premkumar",
+        "qualification": "M. Pharm., Ph.D.",
+        "designation": "Professor",
+        "department": "Pharmacology",
+        "dept_slug": "pharmacology",
+        "dept_color": "#D6B56D",
+        "experience": "18.5 Years",
+        "image": "assets/images/Faculty/Dr. B. Premkumar.jpg",
+        "featured": false,
+        "is_doctorate": true,
+        "badge": "Doctorate / Ph.D.",
+        "cadre": "Professor & Research Mentor",
+        "email": "",
+        "office": "Department of Pharmacology (Block A, Room 208)",
+        "description": "Dr. B. Premkumar serves as a Professor in the Department of Pharmacology at VEL Pharmacy College, VISTAS, with 18.5 years of teaching experience. His research specialization includes molecular pharmacology, toxicology, and pre-clinical research.",
+        "specializations": [
+            "Molecular Pharmacology",
+            "Toxicology",
+            "Pre-Clinical Research"
+        ],
+        "subjects": [
+            "Pharmacology",
+            "Toxicology",
+            "Experimental Pharmacology"
+        ],
+        "achievements": [
+            "18.5 Years of academic and teaching experience in Pharmacology",
+            "Specializes in Molecular Pharmacology, Toxicology, and Pre-Clinical Research"
+        ]
+    },
+    {
+        "sno": 26,
+        "id": "anu-princy-p",
+        "name": "Mrs. P. Anu Princy",
+        "qualification": "M. Pharm.",
+        "designation": "Assistant Professor",
+        "department": "Pharmaceutical Analysis",
+        "dept_slug": "analysis",
+        "dept_color": "#B45309",
+        "experience": "8.5 Years",
+        "image": "assets/images/Faculty/Mrs. P. Anu Princy.jpg",
+        "featured": false,
+        "is_doctorate": false,
+        "badge": "Analytical Specialist",
+        "cadre": "Assistant Professor",
+        "email": "",
+        "office": "Department of Pharmaceutical Analysis (Block A, Room 102)",
+        "description": "Mrs. P. Anu Princy serves as an Assistant Professor in the Department of Pharmaceutical Analysis at VEL Pharmacy College, VISTAS, with 8.5 years of teaching experience. Her research specialization focuses on method development and validation as well as analytical instruments handling.",
+        "specializations": [
+            "Method Development and Validation",
+            "Analytical Instruments Handling"
+        ],
+        "subjects": [
+            "Pharmaceutical Analysis",
+            "Instrumental Methods of Analysis",
+            "Quality Assurance"
+        ],
+        "achievements": [
+            "8.5 Years of academic and teaching experience in Pharmaceutical Analysis",
+            "Specializes in Method Development and Validation & Analytical Instruments Handling"
         ]
     }
 ]
