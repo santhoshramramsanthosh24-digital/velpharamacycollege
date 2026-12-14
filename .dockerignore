@@ -20,3 +20,11 @@ Dockerfile*
 .DS_Store
 Thumbs.db
 data/security_log.json
+
+.env
+**/.env
+**/.env.*
+password.txt
+frontend/dist
+frontend/.astro
+cms-strapi/dist

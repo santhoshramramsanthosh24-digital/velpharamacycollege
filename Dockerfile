@@ -1,10 +1,14 @@
-FROM dunglas/frankenphp:latest
+FROM node:22-alpine
 
-WORKDIR /app
+WORKDIR /app/frontend
 
-COPY . /app
+COPY frontend/package*.json ./
+RUN npm ci
 
-ENV SERVER_NAME=":${PORT:-80}"
-ENV CADDY_GLOBAL_OPTIONS="admin off"
+COPY frontend/ ./
+RUN npm run build
 
-CMD ["frankenphp", "run", "--config", "/app/Caddyfile"]
+ENV HOST=0.0.0.0
+EXPOSE 4321
+
+CMD ["sh", "-c", "PORT=${PORT:-4321} node ./dist/server/entry.mjs"]
