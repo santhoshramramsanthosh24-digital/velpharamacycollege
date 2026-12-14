@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_vpc_pillar_cards",
+  "info": {
+    "displayName": "Pillar Card",
+    "icon": "star"
+  },
+  "attributes": {
+    "tag": {
+      "type": "string"
+    },
+    "stat_num": {
+      "type": "string"
+    },
+    "stat_txt": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "desc": {
+      "type": "text"
+    },
+    "image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "image": {
+      "type": "string"
+    },
+    "bullet_1": {
+      "type": "string"
+    },
+    "bullet_2": {
+      "type": "string"
+    }
+  }
+}

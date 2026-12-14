@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_vpc_live_events",
+  "info": {
+    "displayName": "Live Event / Webinar",
+    "icon": "calendar"
+  },
+  "attributes": {
+    "day": {
+      "type": "string"
+    },
+    "month_year": {
+      "type": "string"
+    },
+    "badge": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "time": {
+      "type": "string"
+    },
+    "speaker_or_venue": {
+      "type": "string"
+    },
+    "platform_or_participants": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "btn_text": {
+      "type": "string"
+    },
+    "btn_link": {
+      "type": "string"
+    }
+  }
+}

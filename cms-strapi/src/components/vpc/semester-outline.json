@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_vpc_semester_outlines",
+  "info": {
+    "displayName": "Semester Outline",
+    "icon": "book"
+  },
+  "attributes": {
+    "semester_number": {
+      "type": "integer",
+      "required": true
+    },
+    "semester_label": {
+      "type": "string",
+      "required": true
+    },
+    "total_credits": {
+      "type": "integer",
+      "required": true
+    },
+    "theory_subjects": {
+      "type": "text"
+    },
+    "practical_focus": {
+      "type": "text"
+    }
+  }
+}

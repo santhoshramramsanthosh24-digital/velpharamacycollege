@@ -1,0 +1,180 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_pages",
+  "info": {
+    "singularName": "about-page",
+    "pluralName": "about-pages",
+    "displayName": "About Us Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "welcome_subtitle": {
+      "type": "string"
+    },
+    "welcome_title": {
+      "type": "string"
+    },
+    "welcome_paragraph_1": {
+      "type": "text"
+    },
+    "welcome_paragraph_2": {
+      "type": "text"
+    },
+    "welcome_paragraph_3": {
+      "type": "text"
+    },
+    "versatility_heading": {
+      "type": "string"
+    },
+    "versatility_items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.tag-text"
+    },
+    "legacy_subtitle": {
+      "type": "string"
+    },
+    "legacy_title": {
+      "type": "string"
+    },
+    "legacy_description": {
+      "type": "text"
+    },
+    "legacy_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "legacy_image": {
+      "type": "string"
+    },
+    "legacy_card_heading": {
+      "type": "string"
+    },
+    "legacy_p1": {
+      "type": "text"
+    },
+    "legacy_p2": {
+      "type": "text"
+    },
+    "legacy_p3": {
+      "type": "text"
+    },
+    "vision_title": {
+      "type": "string"
+    },
+    "vision_description": {
+      "type": "text"
+    },
+    "mission_title": {
+      "type": "string"
+    },
+    "mission_description": {
+      "type": "text"
+    },
+    "principal_subtitle": {
+      "type": "string"
+    },
+    "principal_title": {
+      "type": "string"
+    },
+    "principal_description": {
+      "type": "text"
+    },
+    "principal_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "principal_image": {
+      "type": "string"
+    },
+    "principal_name": {
+      "type": "string"
+    },
+    "principal_qualification": {
+      "type": "string"
+    },
+    "principal_designation": {
+      "type": "string"
+    },
+    "principal_department": {
+      "type": "string"
+    },
+    "principal_experience": {
+      "type": "string"
+    },
+    "principal_quote": {
+      "type": "text"
+    },
+    "sisters_subtitle": {
+      "type": "string"
+    },
+    "sisters_title": {
+      "type": "string"
+    },
+    "sisters_description": {
+      "type": "text"
+    },
+    "sister_institutions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.sister-institution"
+    },
+    "vistas_schools": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.vistas-school"
+    },
+    "cta_title": {
+      "type": "string"
+    },
+    "cta_subtitle": {
+      "type": "text"
+    },
+    "cta_btn1_text": {
+      "type": "string"
+    },
+    "cta_btn1_link": {
+      "type": "string"
+    },
+    "cta_btn2_text": {
+      "type": "string"
+    },
+    "cta_btn2_link": {
+      "type": "string"
+    }
+  }
+}

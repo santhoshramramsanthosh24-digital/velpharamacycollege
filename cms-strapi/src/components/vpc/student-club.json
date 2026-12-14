@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_vpc_student_clubs",
+  "info": {
+    "displayName": "Student Club",
+    "icon": "users"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "key_activity": {
+      "type": "text"
+    }
+  }
+}

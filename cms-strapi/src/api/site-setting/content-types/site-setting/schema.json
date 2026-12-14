@@ -1,0 +1,123 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Setting"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "college_name": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "logo_image": {
+      "type": "string"
+    },
+    "preloader_video": {
+      "type": "string"
+    },
+    "phone_primary": {
+      "type": "string"
+    },
+    "phone_secondary": {
+      "type": "string"
+    },
+    "email_primary": {
+      "type": "string"
+    },
+    "email_admissions": {
+      "type": "string"
+    },
+    "anti_ragging_tollfree": {
+      "type": "string"
+    },
+    "campus_address": {
+      "type": "text"
+    },
+    "working_hours": {
+      "type": "text"
+    },
+    "admission_status": {
+      "type": "text"
+    },
+    "announcement_text": {
+      "type": "text"
+    },
+    "nav_apply_text": {
+      "type": "string"
+    },
+    "nav_apply_link": {
+      "type": "string"
+    },
+    "footer_about_text": {
+      "type": "text"
+    },
+    "footer_badge_1": {
+      "type": "string"
+    },
+    "footer_badge_2": {
+      "type": "string"
+    },
+    "footer_copyright": {
+      "type": "text"
+    },
+    "social_facebook": {
+      "type": "string"
+    },
+    "social_instagram": {
+      "type": "string"
+    },
+    "social_youtube": {
+      "type": "string"
+    },
+    "social_linkedin": {
+      "type": "string"
+    },
+    "social_twitter": {
+      "type": "string"
+    },
+    "logo_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "preloader_video_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "footer_logo_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "favicon_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

@@ -1,0 +1,266 @@
+---
+import HeaderNav from '../components/HeaderNav.astro';
+import Footer from '../components/Footer.astro';
+import { assetUrl, getSeoConfig, getSiteSettings, getContactSettings, getPageContent } from '../lib/strapi';
+
+export interface Props {
+  currentPage?: string;
+  pageTitle?: string;
+  pageDescription?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  disablePreloader?: boolean;
+  customSchema?: Record<string, any> | null;
+}
+
+const {
+  currentPage = 'home',
+  pageTitle: propTitle,
+  pageDescription: propDesc,
+  canonicalUrl: propCanonical,
+  ogImage: propOgImage,
+  disablePreloader = false,
+  customSchema = null,
+} = Astro.props;
+
+const baseUrl = 'https://velpharmacycollege.com';
+
+const [seoCfg, genSettings, genContact, homePageData] = await Promise.all([
+  getSeoConfig(),
+  getSiteSettings(),
+  getContactSettings(),
+  getPageContent('home_page'),
+]);
+
+const pageCfg = seoCfg?.pages?.[currentPage] || null;
+const globalCfg = seoCfg?.global_seo || {};
+
+const pageTitle =
+  propTitle ||
+  pageCfg?.title ||
+  globalCfg.default_title ||
+  'VEL Pharmacy College | B.Pharm Admissions 2027-2028 | Approved by PCI';
+
+const pageDescription =
+  propDesc ||
+  pageCfg?.description ||
+  globalCfg.default_description ||
+  'VEL Pharmacy College, an off-campus center of VISTAS Deemed University located at VMCH Campus, Manjankaranai, Tiruvallur. Offering 4-year B.Pharm degree approved by Pharmacy Council of India.';
+
+const pageKeywords =
+  pageCfg?.keywords ||
+  globalCfg.default_keywords ||
+  'VEL Pharmacy College, B.Pharm admission, PCI approved pharmacy college, VISTAS deemed university, Manjankaranai, Tiruvallur';
+
+const canonicalUrl =
+  propCanonical ||
+  pageCfg?.canonical ||
+  `${baseUrl}/${currentPage === 'home' ? '' : currentPage.replace('_', '-')}`;
+
+const ogImagePath = propOgImage || pageCfg?.og_image || globalCfg.og_image || 'assets/images/campus-front.jpg';
+const ogImage = ogImagePath.startsWith('http') ? ogImagePath : `${baseUrl}/${ogImagePath.replace(/^\/+/, '')}`;
+
+const preloaderVideo = assetUrl(genSettings.preloader_video || 'assets/videos/vel-pharmacy-logo-animation.mp4');
+const faviconUrl = assetUrl(genSettings.favicon || 'assets/images/logo-icon.png');
+const showSitePreloader = !disablePreloader && Astro.url.searchParams.get('no_preloader') !== '1';
+
+const collegeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollegeOrUniversity',
+  name: 'VEL Pharmacy College',
+  alternateName: ['Vels Pharmacy College', 'VPC Manjankaranai'],
+  url: 'https://velpharmacycollege.com',
+  logo: 'https://velpharmacycollege.com/assets/images/VPC NEW LOGO.png',
+  image: 'https://velpharmacycollege.com/assets/images/campus-front.jpg',
+  description:
+    'VEL Pharmacy College is an off-campus center of Vels Institute of Science, Technology & Advanced Studies (VISTAS) located at VMCH Campus, Manjankaranai, Tiruvallur, offering PCI-approved B.Pharm degree program.',
+  telephone: '+918122613300',
+  email: 'vels@vistas.ac.in',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'VMCH Campus, No.12/123, Periyapalayam Road, Velan Nagar, Manjankaranai Village, Uthukottai Taluk',
+    addressLocality: 'Tiruvallur District',
+    addressRegion: 'Tamil Nadu',
+    postalCode: '601102',
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 13.3158,
+    longitude: 79.9882,
+  },
+  sameAs: [
+    'https://vistas.ac.in',
+    'https://www.facebook.com/VelsUniversityOfficial/',
+    'https://www.instagram.com/velsuniversity/',
+    'https://en.wikipedia.org/wiki/Vels_Institute_of_Science,_Technology_%26_Advanced_Studies',
+  ],
+  parentOrganization: {
+    '@type': 'EducationalOrganization',
+    name: 'VELS INSTITUTE OF SCIENCE TECHNOLOGY AND ADVANCED STUDIES (VISTAS)',
+    url: 'https://vistas.ac.in',
+  },
+};
+
+const qnas = seoCfg?.aeo_engine?.featured_qna_snippets || [];
+const faqSchema =
+  qnas.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: qnas.map((q: any) => ({
+          '@type': 'Question',
+          name: q.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: q.direct_answer,
+          },
+        })),
+      }
+    : null;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <!-- Primary SEO Tags -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="keywords" content={pageKeywords} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="VEL Pharmacy College" />
+
+    <!-- GEO Location Tags -->
+    <meta name="geo.region" content="IN-TN" />
+    <meta name="geo.placename" content="Manjankaranai, Tiruvallur District, Tamil Nadu" />
+    <meta name="geo.position" content="13.3158;79.9882" />
+    <meta name="ICBM" content="13.3158, 79.9882" />
+
+    <!-- AI Generative Engine Directives (GEO) -->
+    <meta name="ai-search-bot" content="all" />
+    <meta name="google-site-verification" content="VPC-PCI-2026-VISTAS-VERIFY" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="VEL Pharmacy College" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:site" content="@VelsUniversity" />
+
+    <!-- Preconnect & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Core CSS Stylesheet -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+
+    {showSitePreloader && <link rel="preload" href={preloaderVideo} as="video" type="video/mp4" />}
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href={faviconUrl} />
+    <link rel="apple-touch-icon" href={faviconUrl} />
+
+    <!-- GEO & Knowledge Graph Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(collegeSchema)} />
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+    {customSchema && <script type="application/ld+json" set:html={JSON.stringify(customSchema)} />}
+
+    {showSitePreloader && (
+      <script is:inline>
+        (function () {
+          var isReload = false;
+          try {
+            var navEntries = performance.getEntriesByType('navigation');
+            if (navEntries && navEntries.length > 0) {
+              isReload = navEntries[0].type === 'reload';
+            } else if (window.performance && window.performance.navigation) {
+              isReload = window.performance.navigation.type === 1;
+            }
+          } catch (e) {}
+
+          var isFirstEntry = false;
+          try {
+            if (!sessionStorage.getItem('vpc_site_entered')) {
+              isFirstEntry = true;
+            }
+          } catch (e) {
+            isFirstEntry = true;
+          }
+
+          if (isReload || isFirstEntry) {
+            document.documentElement.classList.add('show-preloader');
+            try {
+              sessionStorage.setItem('vpc_site_entered', 'true');
+            } catch (e) {}
+          } else {
+            document.documentElement.classList.remove('show-preloader');
+          }
+        })();
+      </script>
+    )}
+  </head>
+
+  <body>
+    {showSitePreloader && (
+      <Fragment>
+        <div
+          id="sitePreloader"
+          class="site-preloader"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Loading VEL Pharmacy College"
+          style="background-color: #FFFFFF;"
+        >
+          <div class="preloader-content">
+            <div class="preloader-video-wrapper" style="background: #FFFFFF;">
+              <video id="preloaderVideo" class="preloader-video" playsinline muted autoplay preload="auto">
+                <source src={preloaderVideo} type="video/mp4" />
+              </video>
+            </div>
+          </div>
+          <button type="button" class="preloader-skip-btn" id="preloaderSkip" aria-label="Skip intro animation">
+            <span>Skip</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4" />
+              <line x1="19" y1="5" x2="19" y2="19" />
+            </svg>
+          </button>
+        </div>
+        <noscript>
+          <style>
+            .site-preloader { display: none !important; }
+            body.preloader-active { overflow: auto !important; }
+          </style>
+        </noscript>
+      </Fragment>
+    )}
+
+    <HeaderNav currentPage={currentPage} genSettings={genSettings} genContact={genContact} homePageData={homePageData} />
+
+    <main id="mainContent">
+      <slot />
+    </main>
+
+    <Footer genSettings={genSettings} genContact={genContact} />
+
+    <script src="/assets/js/main.js" is:inline></script>
+  </body>
+</html>

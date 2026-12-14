@@ -1,0 +1,872 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { assetUrl, getAllPagesContent, getContactSettings, getEvents, getHomePageData } from '../lib/strapi';
+
+const [allCms, contactCfg, strapiHome, strapiEvents] = await Promise.all([
+  getAllPagesContent(),
+  getContactSettings(),
+  getHomePageData(),
+  getEvents(),
+]);
+const homeFallback = allCms.home || allCms.home_hero || {};
+const homeCms = { ...homeFallback, ...strapiHome };
+
+const phonePrimary = contactCfg.phone_primary || '+91 812 261 3300';
+const heroBadge = homeCms.pill_badge || 'ADMISSIONS OPEN 2027–2028 | PCI Approved | VISTAS University';
+const heroT1 = homeCms.title_main || 'Excellence in';
+const heroT2 = homeCms.title_highlight || 'Pharmaceutical Sciences';
+const heroDesc =
+  homeCms.description ||
+  '4-Year Bachelor of Pharmacy (B.Pharm) Degree Program at Vels Medical College & Hospital Campus (VMCH), Tiruvallur. World-class research laboratories with hands-on hospital clinical training.';
+const heroCta1Txt = homeCms.cta_primary_text || 'Apply for Admissions 2027–2028';
+const heroCta1Lnk = homeCms.cta_primary_link || '/enquiry';
+const heroCta2Txt = homeCms.cta_secondary_text || 'Explore Curriculum';
+const heroCta2Lnk = homeCms.cta_secondary_link || '/courses';
+const heroHelplineLbl = homeCms.helpline_label || 'Admissions Helpline';
+const heroHelplineNum = homeCms.helpline_number || phonePrimary;
+const heroHelplineClean = String(heroHelplineNum).replace(/[^0-9+]/g, '');
+const heroImg = assetUrl(homeCms.hero_image || homeCms.hero_video_poster || 'assets/images/campus-front.jpg');
+const heroVideo = assetUrl(homeCms.video_mp4 || homeCms.hero_video || 'assets/videos/vmch-campus-hero.mp4');
+const heroEmblem = assetUrl(homeCms.hero_emblem || 'assets/images/college-logo-circle.png');
+const syllabusPdfUrl = assetUrl('assets/docs/B.Pharm_Syllabus_2026_NEP2020.pdf');
+
+const pillarsHeader = {
+  eyebrow: strapiHome.pillars_eyebrow || homeFallback.pillars_header?.eyebrow || 'Institutional Excellence & Trust',
+  title: strapiHome.pillars_title || homeFallback.pillars_header?.title || 'Pillars of Pharmaceutical Eminence',
+  subtitle:
+    strapiHome.pillars_subtitle ||
+    homeFallback.pillars_header?.subtitle ||
+    "Four defining cornerstones establishing VEL Pharmacy College as Tamil Nadu's benchmark destination for modern pharmacy education, clinical hospital mastery, and world-class scientific research.",
+};
+const pillars = Array.isArray(homeCms.pillars) ? homeCms.pillars : [];
+
+const eventsHighlights = {
+  ...(homeFallback.events_highlights || {}),
+  subtitle: strapiHome.events_section_subtitle || homeFallback.events_highlights?.subtitle,
+  title: strapiHome.events_section_title || homeFallback.events_highlights?.title,
+  description: strapiHome.events_section_description || homeFallback.events_highlights?.description,
+  events_title: strapiHome.events_col_title || homeFallback.events_highlights?.events_title,
+  highlights_title: strapiHome.highlights_col_title || homeFallback.events_highlights?.highlights_title,
+  highlights_badge: strapiHome.highlights_col_badge || homeFallback.events_highlights?.highlights_badge,
+  events: Array.isArray(strapiEvents) && strapiEvents.length > 0 ? strapiEvents : homeFallback.events_highlights?.events,
+};
+const courseSpotlight = {
+  ...(homeFallback.course_spotlight || {}),
+  subtitle: strapiHome.course_spotlight_subtitle || homeFallback.course_spotlight?.subtitle,
+  title: strapiHome.course_spotlight_title || homeFallback.course_spotlight?.title,
+  description: strapiHome.course_spotlight_description || homeFallback.course_spotlight?.description,
+  image: strapiHome.course_spotlight_image || homeFallback.course_spotlight?.image,
+  badge: strapiHome.course_spotlight_badge || homeFallback.course_spotlight?.badge,
+  pill: strapiHome.course_spotlight_pill || homeFallback.course_spotlight?.pill,
+  heading: strapiHome.course_spotlight_heading || homeFallback.course_spotlight?.heading,
+  desc: strapiHome.course_spotlight_desc || homeFallback.course_spotlight?.desc,
+};
+const placements = {
+  ...(homeFallback.placements || {}),
+  subtitle: strapiHome.placements_subtitle || homeFallback.placements?.subtitle,
+  title: strapiHome.placements_title || homeFallback.placements?.title,
+  desc_p1: strapiHome.placements_desc_p1 || homeFallback.placements?.desc_p1,
+  desc_p2: strapiHome.placements_desc_p2 || homeFallback.placements?.desc_p2,
+  stat_1_num: strapiHome.placements_stat_1_num || homeFallback.placements?.stat_1_num,
+  stat_1_label: strapiHome.placements_stat_1_label || homeFallback.placements?.stat_1_label,
+  stat_2_num: strapiHome.placements_stat_2_num || homeFallback.placements?.stat_2_num,
+  stat_2_label: strapiHome.placements_stat_2_label || homeFallback.placements?.stat_2_label,
+  stat_3_num: strapiHome.placements_stat_3_num || homeFallback.placements?.stat_3_num,
+  stat_3_label: strapiHome.placements_stat_3_label || homeFallback.placements?.stat_3_label,
+  stat_4_num: strapiHome.placements_stat_4_num || homeFallback.placements?.stat_4_num,
+  stat_4_label: strapiHome.placements_stat_4_label || homeFallback.placements?.stat_4_label,
+};
+const faqs = {
+  ...(homeFallback.faqs || {}),
+  subtitle: strapiHome.faqs_subtitle || homeFallback.faqs?.subtitle,
+  title: strapiHome.faqs_title || homeFallback.faqs?.title,
+  description: strapiHome.faqs_description || homeFallback.faqs?.description,
+  items: Array.isArray(strapiHome.faq_items) && strapiHome.faq_items.length > 0 ? strapiHome.faq_items : homeFallback.faqs?.items,
+};
+const ctaBanner = {
+  ...(homeFallback.cta_banner || {}),
+  title: strapiHome.cta_title || homeFallback.cta_banner?.title,
+  subtitle: strapiHome.cta_subtitle || homeFallback.cta_banner?.subtitle,
+  btn_text: strapiHome.cta_btn_text || homeFallback.cta_banner?.btn_text,
+  btn_link: strapiHome.cta_btn_link || homeFallback.cta_banner?.btn_link,
+};
+const researchLabs = Array.isArray(strapiHome.research_labs) && strapiHome.research_labs.length > 0 ? strapiHome.research_labs : null;
+
+function linkHref(url?: string, fallback = '/enquiry'): string {
+  if (!url) return fallback;
+  return url.startsWith('/') || url.startsWith('http') || url.startsWith('#') ? url : `/${url}`;
+}
+
+const rawEvents = Array.isArray(eventsHighlights.events) ? eventsHighlights.events : [];
+const todayYmd = new Date().toISOString().slice(0, 10);
+const activeUpcomingEvents: any[] = [];
+const pastEventsToHighlights: any[] = [];
+
+const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+for (const ev of rawEvents) {
+  let evDate = ev.date || '';
+  let month = ev.month || '';
+  let day = ev.day || '';
+  let year = ev.year || '';
+  if (evDate) {
+    const d = new Date(evDate);
+    if (!Number.isNaN(d.getTime())) {
+      if (!month) month = months[d.getUTCMonth()];
+      if (!day) day = String(d.getUTCDate()).padStart(2, '0');
+      if (!year) year = String(d.getUTCFullYear());
+    }
+  }
+  if (evDate && evDate < todayYmd) {
+    const d = new Date(evDate);
+    const formattedDate = !Number.isNaN(d.getTime())
+      ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+      : evDate;
+    pastEventsToHighlights.push({
+      tag: 'Concluded Event Highlight',
+      badge: `Concluded • ${formattedDate}`,
+      title: ev.title || '',
+      desc:
+        ev.description ||
+        `Successfully conducted at ${ev.venue || 'VEL Pharmacy College'} with high student engagement and research discussions.`,
+      link: ev.link || '/about-us',
+      is_transferred_event: true,
+    });
+  } else {
+    activeUpcomingEvents.push({ ...ev, month, day, year });
+  }
+}
+
+const baseHighlights = Array.isArray(eventsHighlights.highlights) ? eventsHighlights.highlights : [];
+const allHighlights = [...baseHighlights, ...pastEventsToHighlights];
+
+function resolveHighlightImg(hl: any): string {
+  const raw = hl.image || hl.notice_image || '';
+  if (raw) return assetUrl(raw);
+  const t = String(hl.title || '').toLowerCase();
+  if (t.includes('pci') || t.includes('approval')) return assetUrl('assets/images/campus-main-entrance.jpg');
+  if (t.includes('python') || t.includes('ai') || t.includes('nep') || t.includes('cadd')) return assetUrl('assets/images/computer-lab.jpg');
+  if (t.includes('hospital') || t.includes('clinical') || t.includes('vmch')) return assetUrl('assets/images/hospital-facility.jpg');
+  if (t.includes('lab') || t.includes('analytical') || t.includes('suite')) return assetUrl('assets/images/research-lab-modern.jpg');
+  if (t.includes('pharmacist') || t.includes('ceremony')) return assetUrl('assets/images/seminar-hall.jpg');
+  return assetUrl('assets/images/campus-main-entrance.jpg');
+}
+
+const faqBaseItems = Array.isArray(faqs.items) ? faqs.items : [];
+const defaultComparativeFaqs = [
+  {
+    category: 'Competitive Edge',
+    question: 'Why is VEL Pharmacy College better than other pharmacy colleges in Chennai and Tiruvallur?',
+    answer:
+      'Strategically located in the green VMCH Campus under VISTAS Deemed University, VEL Pharmacy College delivers a distinct clinical, technological, and research edge over standalone regional pharmacy colleges. Our students benefit from an on-campus 300-bed multispecialty teaching hospital for real bedside clinical rounds, advanced analytical instrumentation (HPLC and double-beam UV-Vis spectroscopy) directly accessible to undergraduates, in-silico computational drug discovery with molecular docking, over 45+ Scopus-indexed faculty research publications, and assured placements across the Vels network of 3,000+ annual recruiters.',
+  },
+  {
+    category: 'Hospital Immersion',
+    question: 'How does having an on-campus 300-bed teaching hospital (VMCH) benefit pharmacy students compared to other colleges?',
+    answer:
+      'Unlike standalone regional colleges that lack medical hospital infrastructure and only send students on distant, occasional observation visits, students at VEL Pharmacy College train inside our own on-campus 300-bed Velammal Medical College Hospital (VMCH). From Year 2 onwards, students participate in daily clinical bedside ward rounds, prescription auditing, inpatient case studies, adverse drug reaction (ADR) monitoring, and therapeutic drug management alongside medical specialists.',
+  },
+  {
+    category: 'Analytical Instrumentation',
+    question: 'What analytical instrumentation (HPLC & UV-Vis) access do undergraduate students receive?',
+    answer:
+      'Undergraduate B.Pharm students at VEL Pharmacy College receive direct, hands-on operating experience with High-Performance Liquid Chromatography (HPLC) isocratic/gradient systems with Photodiode Array (PDA) detectors, as well as double-beam UV-Visible spectrophotometers for active API assays, impurity profiling, and dissolution release kinetics. While most other regional colleges restrict such instrumentation to postgraduate researchers, our B.Pharm students run practical analyses independently.',
+  },
+  {
+    category: 'Computational Discovery',
+    question: 'How does the computational drug discovery and molecular docking lab give students an advantage?',
+    answer:
+      'VEL Pharmacy College houses a dedicated computer-aided drug design (CADD) facility equipped with AutoDock Vina, PyMOL 3D visualization, MarvinSketch, and quantitative QSAR toolkits. Under NEP 2020, we integrate Python programming and Machine Learning into the pharmacy syllabus, preparing graduates for high-growth careers in computational biology, clinical data science, and global pharmaceutical MNCs.',
+  },
+  {
+    category: 'Research & Patents',
+    question: 'What is the research, publication, and patent record of VEL Pharmacy College?',
+    answer:
+      'Our doctorate faculty have published over 45+ research articles in Scopus and Web of Science indexed international journals, with active patents in drug formulation and sponsored research grants. Students complete a mandatory 12-credit capstone dissertation with doctorate faculty mentorship, preparing them for higher studies and R&D careers.',
+  },
+  {
+    category: 'University Advantage',
+    question: 'How does being an off-campus center of VISTAS Deemed University benefit students over affiliated colleges?',
+    answer:
+      "Graduates receive an esteemed Deemed to be University degree from VISTAS (accredited with an 'A' grade and recognized globally by WES, US-FDA, and foreign licensure bodies) rather than an affiliated regional college certificate. Additionally, students leverage Vels Group's centralized placement ecosystem, connecting with over 3,000 corporate campus recruiters annually with verified packages.",
+  },
+  {
+    category: 'Campus Life & Sports',
+    question: 'What campus life, student clubs, and athletic sports facilities are available?',
+    answer:
+      'Our sprawling green campus features multi-acre athletic facilities including a full turf cricket pitch, FIFA-standard football field, floodlit volleyball and badminton courts, and a modern indoor gymnasium. Students actively lead professional and cultural societies including the Pharma Innovators Club, Pharmacovigilance Society, Cultural Arts Club, and Red Ribbon Community Health Outreach wing.',
+  },
+];
+
+const faqComparativeItems =
+  Array.isArray(strapiHome.comparative_faqs) && strapiHome.comparative_faqs.length > 0
+    ? strapiHome.comparative_faqs
+    : defaultComparativeFaqs;
+
+const customSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Course',
+      name: 'Bachelor of Pharmacy (B.Pharm)',
+      description:
+        'A comprehensive 4-year undergraduate degree in pharmaceutical sciences approved by the Pharmacy Council of India (PCI) and affiliated to VISTAS Deemed to be University. Features HPLC, UV-Vis instrumentation, computational drug discovery, and 300-bed hospital clinical immersion.',
+      provider: {
+        '@type': 'CollegeOrUniversity',
+        name: 'VEL Pharmacy College',
+        sameAs: 'https://velpharmacycollege.com',
+      },
+      timeRequired: 'P4Y',
+      educationalCredentialAwarded: 'Bachelor of Pharmacy (B.Pharm)',
+      hasCourseInstance: {
+        '@type': 'CourseInstance',
+        courseMode: 'Full-time',
+        courseWorkload: '8 Semesters (193 Credits)',
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqComparativeItems.map((q) => ({
+        '@type': 'Question',
+        name: q.question,
+        acceptedAnswer: { '@type': 'Answer', text: q.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  currentPage="home"
+  pageTitle="VEL Pharmacy College | B.Pharm Admissions 2027-2028 | Research Laboratories & Hospital Immersion"
+  pageDescription="VEL Pharmacy College (VISTAS Deemed University), VMCH Campus, Tiruvallur. PCI Approved 4-Year B.Pharm with hands-on HPLC, UV-Vis, molecular docking, formulation pilot plant, and on-campus 300-bed hospital clinical training."
+  canonicalUrl="https://velpharmacycollege.com/"
+  customSchema={customSchema}
+>
+  <!-- CINEMATIC COLLEGE VIDEO HERO -->
+  <section class="cinema-hero" id="heroSection" aria-label="VEL Pharmacy College Admissions 2027–2028">
+    <div class="cinema-hero-media">
+      <video class="cinema-video" id="collegeVideoPlayer" autoplay muted loop playsinline preload="metadata" poster={heroImg}>
+        <source src={heroVideo} type="video/mp4" />
+      </video>
+      <div class="cinema-overlay"></div>
+      <div class="cinema-ambient-glow" aria-hidden="true"></div>
+    </div>
+
+    <div class="cinema-round-focus-zone" id="cinemaRightZone" role="button" tabindex="0" aria-label="Enter video full view mode" title="Hover within circle for full view">
+      <div class="focus-circle-content">
+        <div class="focus-ring-pulse" aria-hidden="true"></div>
+        <div class="focus-lens-circle" aria-label="VEL Pharmacy College Emblem">
+          <img src={heroEmblem} alt="VEL Pharmacy College Logo" class="focus-college-logo" width="44" height="44" />
+        </div>
+      </div>
+    </div>
+
+    <div class="cinema-hero-container">
+      <div class="cinema-hero-wrap">
+        <div class="cinema-hero-content fade-up" id="cinemaHeroContent">
+          <div class="cinema-pill">
+            <span class="cinema-pill-dot" aria-hidden="true"></span>
+            <span class="cinema-pill-bold">{heroBadge}</span>
+          </div>
+
+          <h1 class="cinema-title">
+            {heroT1} <br />
+            <span class="cinema-title-accent">{heroT2}</span>
+          </h1>
+
+          <p class="cinema-lead">{heroDesc}</p>
+
+          <div class="cinema-actions">
+            <a href={linkHref(heroCta1Lnk, '/enquiry')} class="btn cinema-btn-primary">
+              <span>{heroCta1Txt}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+            <a href={linkHref(heroCta2Lnk, '/courses')} class="btn cinema-btn-outline">
+              <span>{heroCta2Txt}</span>
+            </a>
+            <a href={`tel:${heroHelplineClean}`} class="cinema-helpline-pill" aria-label={`${heroHelplineLbl}: ${heroHelplineNum}`}>
+              <div class="helpline-icon-pulse">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                </svg>
+              </div>
+              <div>
+                <span class="helpline-sub">{heroHelplineLbl}</span>
+                <span class="helpline-num">{heroHelplineNum}</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="cinema-video-controls">
+          <button type="button" class="cinema-video-toggle" id="cinemaVideoToggle" aria-label="Pause background video">
+            <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" /></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" style="display:none;"><path d="M8 5v14l11-7z" /></svg>
+            <span class="video-label">Campus Video</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTITUTIONAL PILLARS OF EXCELLENCE -->
+  <section class="pillars-showcase-section" id="institutionalPillars" aria-labelledby="pillarsSectionTitle">
+    <div class="container">
+      <div class="pillars-header fade-up">
+        <div class="pillars-eyebrow">
+          <span class="pillars-pulse-glow" aria-hidden="true"></span>
+          <span>{pillarsHeader.eyebrow || 'Institutional Excellence & Trust'}</span>
+        </div>
+        <h2 class="pillars-main-title" id="pillarsSectionTitle">{pillarsHeader.title || 'Pillars of Pharmaceutical Eminence'}</h2>
+        <p class="pillars-subtitle">{pillarsHeader.subtitle || ''}</p>
+      </div>
+
+      <div class="pillars-cards-grid">
+        {pillars.map((p: any) => (
+          <article class="pillar-card fade-up">
+            <div class="pillar-card-media">
+              <img src={assetUrl(p.image || 'assets/images/0001-768x403.jpg')} alt={p.title || ''} class="pillar-card-img" loading="lazy" />
+              <div class="pillar-media-gradient" aria-hidden="true"></div>
+              <span class="pillar-category-tag">{p.tag || 'Excellence'}</span>
+              <div class="pillar-stat-chip">
+                <span class="chip-num">{p.stat_num || ''}</span>
+                <span class="chip-txt">{p.stat_txt || ''}</span>
+              </div>
+            </div>
+            <div class="pillar-card-body">
+              <h3 class="pillar-card-title">{p.title || ''}</h3>
+              <p class="pillar-card-desc">{p.desc || ''}</p>
+              <div class="pillar-highlights-list">
+                {p.bullet_1 && (
+                  <div class="pillar-highlight-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>{p.bullet_1}</span>
+                  </div>
+                )}
+                {p.bullet_2 && (
+                  <div class="pillar-highlight-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>{p.bullet_2}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS & INSTITUTIONAL HIGHLIGHTS -->
+  <section class="section section-alt events-highlights-section" id="events-highlights" aria-labelledby="eventsHighlightsTitle">
+    <span id="announcements" class="anchor-target" aria-hidden="true" style="position: absolute; top: -80px;"></span>
+    <span id="highlights-anchor" class="anchor-target" aria-hidden="true" style="position: absolute; top: -80px;"></span>
+    <div class="container-wide">
+      <div class="section-header fade-up">
+        <span class="section-subtitle">{eventsHighlights.subtitle || 'Campus Life & Key Milestones'}</span>
+        <h2 class="section-title" id="eventsHighlightsTitle">{eventsHighlights.title || 'Upcoming Events & Institutional Highlights'}</h2>
+        <p class="section-description">
+          {eventsHighlights.description || 'Stay connected with upcoming academic conferences, hands-on clinical workshops, and premier institutional achievements shaping pharmaceutical education at VEL Pharmacy College.'}
+        </p>
+        <div style="margin-top: 1.25rem; width: 100%; display: flex; justify-content: center;">
+          <a href="/highlights" class="btn btn-primary" style="padding: 0.6rem 1.45rem; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.45rem;">
+            <span>View All Notifications &amp; Circulars</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="events-highlights-grid">
+        <!-- LEFT COLUMN: UPCOMING EVENTS -->
+        <div class="eh-col-box events-col motion-from-left">
+          <div class="eh-col-header">
+            <div class="eh-col-title-group">
+              <div class="eh-col-icon events-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="eh-col-title">{eventsHighlights.events_title || 'Upcoming Events'}</h3>
+              </div>
+            </div>
+
+            <div class="eh-scroll-controls">
+              <span class="eh-live-badge" title="Auto-scrolling list. Hover cursor to pause.">
+                <span class="eh-live-dot" aria-hidden="true"></span>
+                <span class="eh-live-text">Live Scroll</span>
+              </span>
+              <button type="button" class="eh-ctrl-btn" id="ehScrollPrevBtn" aria-label="Scroll to previous event" title="Previous event">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              </button>
+              <button type="button" class="eh-ctrl-btn" id="ehScrollNextBtn" aria-label="Scroll to next event" title="Next event">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <button type="button" class="eh-ctrl-btn" id="ehScrollPlayPauseBtn" aria-label="Pause or resume auto-scroll" title="Pause / Play auto-scroll">
+                <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="eh-events-scroll-viewport" id="ehEventsScrollViewport">
+            <div class="eh-events-list" id="ehEventsList">
+              {activeUpcomingEvents.map((ev: any) => (
+                <a href={linkHref(ev.link, '/enquiry')} class="eh-event-card" data-event-date={ev.date || ''} title={ev.title}>
+                  <div class="eh-date-badge">
+                    <span class="eh-date-month">{ev.month}</span>
+                    <span class="eh-date-day">{ev.day}</span>
+                    <span class="eh-date-year">{ev.year}</span>
+                  </div>
+                  <div class="eh-event-body">
+                    <span class={`eh-tag-pill ${ev.category_color || 'blue'}`}>{ev.category}</span>
+                    <h4 class="eh-event-title">{ev.title}</h4>
+                    <div class="eh-event-meta">
+                      <span class="eh-meta-item">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        {ev.time}
+                      </span>
+                      <span class="eh-meta-item">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        {ev.venue}
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: HIGHLIGHTS -->
+        <div class="eh-col-box highlights-col motion-from-right delay-1" id="highlights">
+          <div class="eh-col-header">
+            <div class="eh-col-title-group">
+              <div class="eh-col-icon highlights-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <h3 class="eh-col-title">{eventsHighlights.highlights_title || 'College Highlights'}</h3>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+              <span class="eh-col-badge badge-gold">{eventsHighlights.highlights_badge || 'Institutional Prestige'}</span>
+            </div>
+          </div>
+
+          <div class="eh-highlights-scroll-viewport eh-scroll-styled" id="ehHighlightsScrollViewport">
+            <div class="eh-highlights-list" id="ehHighlightsList">
+              {allHighlights.map((hl: any) => (
+                <a
+                  href={`/highlights#${hl.slug || ''}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`eh-highlight-card ${hl.is_transferred_event ? 'transferred-event-card' : ''}`}
+                  title={hl.title}
+                >
+                  <div class={`eh-hl-image-wrap ${hl.is_transferred_event ? 'img-transferred' : ''}`}>
+                    <img src={resolveHighlightImg(hl)} alt={hl.title} class="eh-hl-thumb-img" loading="lazy" width="76" height="76" />
+                  </div>
+                  <div class="eh-hl-body">
+                    <div class="eh-hl-badge-row">
+                      <span class={`eh-hl-badge ${hl.is_transferred_event ? 'badge-concluded' : ''}`}>{hl.badge}</span>
+                      <span class="eh-hl-category">{hl.tag}</span>
+                    </div>
+                    <h4 class="eh-hl-title">{hl.title}</h4>
+                    <p class="eh-hl-desc">{hl.desc}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="eh-action-box">
+            <a href="/highlights" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: 0.5rem;" title="View Highlights">
+              <span>View Highlights &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANCED RESEARCH LABORATORIES & INSTRUMENTATION HUB -->
+  <section class="section research-showcase-section" id="researchHub" aria-labelledby="researchHubTitle">
+    <div class="container-wide">
+      <div class="section-header fade-up">
+        <span class="section-subtitle">{strapiHome.research_hub_subtitle || 'SCIENTIFIC INFRASTRUCTURE & CAPABILITIES'}</span>
+        <h2 class="section-title" id="researchHubTitle">{strapiHome.research_hub_title || 'Advanced Research Laboratories & Analytical Instrumentation Hub'}</h2>
+        <p class="section-description">
+          {strapiHome.research_hub_description || 'VEL Pharmacy College visibly showcases an advanced pharmaceutical research ecosystem. Explore our specialized laboratories, analytical instrumentation, pilot manufacturing equipment, and computational drug discovery suites:'}
+        </p>
+      </div>
+
+      <div class="research-grid">
+        {researchLabs ? (
+          researchLabs.map((lab: any) => (
+            <div class="research-card fade-up">
+              <div class="research-media">
+                <img src={assetUrl(lab.image || 'assets/images/research-lab-modern.jpg')} alt={lab.title || ''} loading="lazy" />
+                <span class="research-badge">{lab.badge || ''}</span>
+              </div>
+              <div class="research-body">
+                <h3 class="research-card-title">{lab.title || ''}</h3>
+                <p class="research-card-desc">{lab.desc || ''}</p>
+                <ul class="research-specs-list">
+                  {lab.spec_1_text && (
+                    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>{lab.spec_1_label || ''}</strong> {lab.spec_1_text}</span></li>
+                  )}
+                  {lab.spec_2_text && (
+                    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>{lab.spec_2_label || ''}</strong> {lab.spec_2_text}</span></li>
+                  )}
+                </ul>
+                <div class="research-footer-tag"><span>{lab.footer_left || ''}</span><span style="color: #D6B56D;">{lab.footer_right || ''}</span></div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <Fragment>
+        <div class="research-card fade-up">
+          <div class="research-media">
+            <img src="/assets/images/analysis-lab.jpg" alt="HPLC and UV-Visible Spectroscopy Laboratory" loading="lazy" />
+            <span class="research-badge">Analytical Instrumentation</span>
+          </div>
+          <div class="research-body">
+            <h3 class="research-card-title">HPLC &amp; UV-Visible Spectroscopy Suite</h3>
+            <p class="research-card-desc">Equipped with state-of-the-art analytical instrumentation for quantitative drug estimation, stability testing, and purity profiling conforming to ICH and Indian Pharmacopoeia standards.</p>
+            <ul class="research-specs-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>HPLC:</strong> Isocratic &amp; binary gradient pumps, Photodiode Array (PDA) detector, automated sample injector.</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>UV-Vis Spectroscopy:</strong> Double-beam spectrophotometer (190–1100 nm) for dissolution absorbance kinetics.</span></li>
+            </ul>
+            <div class="research-footer-tag"><span>PCI &amp; ICH Compliant</span><span style="color: #D6B56D;">Direct Student Hands-on</span></div>
+          </div>
+        </div>
+
+        <div class="research-card fade-up">
+          <div class="research-media">
+            <img src="/assets/images/machine-room.jpg" alt="Pharmaceutical Formulation Laboratories & Machine Room" loading="lazy" />
+            <span class="research-badge">Formulation &amp; Pilot Plant</span>
+          </div>
+          <div class="research-body">
+            <h3 class="research-card-title">Pharmaceutical Formulation Laboratories</h3>
+            <p class="research-card-desc">Industrial pilot-scale machine room simulating modern cGMP manufacturing of solid, semi-solid, and liquid dosage forms from powder blending to finished tablets.</p>
+            <ul class="research-specs-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Machine Room:</strong> 10-station rotary tablet compression press, fluid bed processor, granulators, and coating pans.</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Formulation Testing:</strong> USP Type I &amp; II multi-basket dissolution stations, friability, and hardness testers.</span></li>
+            </ul>
+            <div class="research-footer-tag"><span>cGMP Simulation Facility</span><span style="color: #D6B56D;">Pilot Manufacturing</span></div>
+          </div>
+        </div>
+
+        <div class="research-card fade-up">
+          <div class="research-media">
+            <img src="/assets/images/research-lab-modern.jpg" alt="Pharmacology & Pre-Clinical Testing Laboratories" loading="lazy" />
+            <span class="research-badge">Pharmacology &amp; Pre-Clinical</span>
+          </div>
+          <div class="research-body">
+            <h3 class="research-card-title">Pharmacology &amp; Pre-Clinical Laboratories</h3>
+            <p class="research-card-desc">Advanced facilities for evaluating experimental therapeutics, biological screening, receptor binding mechanisms, and behavioral pharmacology using ethical simulated models.</p>
+            <ul class="research-specs-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Apparatus:</strong> Computer-assisted simulation pharmacology suites, isolated organ bath setups, and student kymographs.</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Screening:</strong> Hemodynamic monitoring, analgesiometers, behavioral rotarod and maze test apparatus.</span></li>
+            </ul>
+            <div class="research-footer-tag"><span>Ethical Computer-Assisted Models</span><span style="color: #D6B56D;">Pre-Clinical Testing</span></div>
+          </div>
+        </div>
+
+        <div class="research-card fade-up">
+          <div class="research-media">
+            <img src="/assets/images/pharmacognosy-lab.jpg" alt="Pharmacognosy & Phytochemical Research Laboratory" loading="lazy" />
+            <span class="research-badge">Phytochemistry &amp; Botanicals</span>
+          </div>
+          <div class="research-body">
+            <h3 class="research-card-title">Pharmacognosy &amp; Phytochemical Research</h3>
+            <p class="research-card-desc">Dedicated laboratory for botanical drug standardization, Soxhlet extraction of medicinal plants, isolation of bioactive metabolites, and herbal formulation quality assurance.</p>
+            <ul class="research-specs-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Extraction:</strong> Continuous Soxhlet extraction batteries, rotary vacuum evaporators, and Clevenger essential oil stills.</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Histology:</strong> High-resolution compound research microscopes, camera lucida, and botanical section microtomes.</span></li>
+            </ul>
+            <div class="research-footer-tag"><span>Medicinal Plant Standardization</span><span style="color: #D6B56D;">Natural Products R&amp;D</span></div>
+          </div>
+        </div>
+
+        <div class="research-card fade-up">
+          <div class="research-media">
+            <img src="/assets/images/computer-lab.jpg" alt="Computational Drug Discovery and Molecular Docking Laboratory" loading="lazy" />
+            <span class="research-badge">CADD &amp; Molecular Docking</span>
+          </div>
+          <div class="research-body">
+            <h3 class="research-card-title">Computational Drug Discovery &amp; Docking</h3>
+            <p class="research-card-desc">High-speed workstation cluster dedicated to in-silico computer-aided drug design (CADD), target protein-ligand docking, pharmacophore mapping, and ADMET profiling.</p>
+            <ul class="research-specs-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Software:</strong> AutoDock Vina, PyMOL 3D visualization, MarvinSketch, and quantitative QSAR toolkits.</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Capabilities:</strong> High-throughput virtual screening, binding free energy calculation, and AI drug repurposing.</span></li>
+            </ul>
+            <div class="research-footer-tag"><span>In-Silico Bio-Computing</span><span style="color: #D6B56D;">NEP 2020 AI Skills</span></div>
+          </div>
+        </div>
+
+        <div class="research-card fade-up">
+          <div class="research-media">
+            <img src="/assets/images/lecture-hall.jpg" alt="Research Projects and Faculty Publications Record" loading="lazy" />
+            <span class="research-badge">Projects &amp; Publications</span>
+          </div>
+          <div class="research-body">
+            <h3 class="research-card-title">Research Projects &amp; Faculty Publications</h3>
+            <p class="research-card-desc">A rich culture of scientific inquiry evidenced by published research papers in prestigious peer-reviewed international journals and funded student innovation grants.</p>
+            <ul class="research-specs-list">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Publications:</strong> 45+ research articles published in Scopus and Web of Science indexed journals by doctorate professors.</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>Student Projects:</strong> Mandatory 12-credit capstone dissertation with faculty mentorship, patent filings, and national symposiums.</span></li>
+            </ul>
+            <div class="research-footer-tag"><span>Scopus / Web of Science</span><span style="color: #D6B56D;">Patent Filings &amp; Grants</span></div>
+          </div>
+        </div>
+          </Fragment>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED ACADEMIC PROGRAM -->
+  <section class="section section-alt" aria-labelledby="courseTitle">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-subtitle">{courseSpotlight.subtitle || 'PREMIER UNDERGRADUATE DEGREE'}</span>
+        <h2 class="section-title" id="courseTitle">{courseSpotlight.title || 'Bachelor of Pharmacy (B.Pharm)'}</h2>
+        <p class="section-description">
+          {courseSpotlight.description || 'PCI-Approved 4-Year professional degree program structured under the National Education Policy (NEP 2020). Integrating core pharmaceutical sciences with digital AI and clinical hospital immersion.'}
+        </p>
+      </div>
+
+      <div class="course-featured-card">
+        <div class="course-featured-media motion-from-left">
+          <img src={assetUrl(courseSpotlight.image || 'assets/images/pharmacy-lab-main.jpg')} alt="VEL Pharmacy College B.Pharm Laboratory" loading="lazy" width="600" height="420" />
+          <div class="course-media-badge">{courseSpotlight.badge || 'PCI Approved • NEP 2020'}</div>
+        </div>
+        <div class="course-featured-body motion-from-right">
+          <span class="course-pill">{courseSpotlight.pill || '4 Years • 8 Semesters • 193 Total Credits'}</span>
+          <h3 class="course-title">{courseSpotlight.heading || courseSpotlight.title || 'Bachelor of Pharmacy (B.Pharm)'}</h3>
+          <p class="course-desc">
+            {courseSpotlight.desc || 'Designed to develop practice-ready healthcare leaders. Students master medicinal chemistry, formulation technology, pharmacology, clinical AI, hospital practice at VMCH, and complete a 12-credit capstone thesis.'}
+          </p>
+
+          <div class="course-meta-grid">
+            <div class="meta-item"><strong>Duration</strong><span>4 Years (8 Semesters)</span></div>
+            <div class="meta-item"><strong>Total Credits</strong><span>193 Credits (CBCS)</span></div>
+            <div class="meta-item"><strong>Eligibility</strong><span>+2 with PCM or PCB (Merit)</span></div>
+            <div class="meta-item"><strong>Clinical Exposure</strong><span>300-Bed VMCH Hospital</span></div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem;">
+            <a href={syllabusPdfUrl} download="B.Pharm_Syllabus_2026_NEP2020.pdf" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+              <span>Download Syllabus (PDF)</span>
+            </a>
+            <a href="/courses" class="btn btn-outline-primary"><span>Explore Course Details</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACEMENTS & CAREER OUTCOMES -->
+  <section class="section" aria-labelledby="placementTitle">
+    <div class="container">
+      <div class="placements-banner">
+        <div class="motion-from-left">
+          <span class="section-subtitle">{placements.subtitle || 'Career Opportunities'}</span>
+          <h2 class="section-title" id="placementTitle" style="text-align: left; margin-bottom: 1rem;">
+            {placements.title || 'Placements @ VISTAS Network'}
+          </h2>
+          <p style="color: var(--color-text-muted); line-height: 1.7; margin-bottom: 1.5rem;">{placements.desc_p1 || ''}</p>
+          <p style="color: var(--color-text-muted); line-height: 1.7;">{placements.desc_p2 || ''}</p>
+        </div>
+
+        <div class="placement-stats-grid motion-from-right delay-1">
+          <div class="stat-box">
+            <div class="stat-number">{placements.stat_1_num || '90%'}</div>
+            <div class="stat-label">{placements.stat_1_label || 'Assured Placements'}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number count-up" data-target={Number(placements.stat_2_num || 3000)}>{placements.stat_2_num || '3000'}</div>
+            <div class="stat-label">{placements.stat_2_label || 'Students in Annual Placement'}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">{placements.stat_3_num || '8 LPA'}</div>
+            <div class="stat-label">{placements.stat_3_label || 'Highest Package'}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">{placements.stat_4_num || '5 LPA'}</div>
+            <div class="stat-label">{placements.stat_4_label || 'Standard / Average Package'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREQUENTLY ASKED QUESTIONS -->
+  <section class="section section-alt" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-subtitle">{faqs.subtitle || 'Got Questions?'}</span>
+        <h2 class="section-title" id="faqTitle">{faqs.title || 'Frequently Asked Questions'}</h2>
+        <p class="section-description">
+          {faqs.description || 'Direct answers to common questions about admissions, approvals, courses, facilities, and why VEL Pharmacy College leads in education.'}
+        </p>
+      </div>
+
+      <div class="faq-wrap fade-up">
+        {faqBaseItems.map((faqItem: any) => (
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>{faqItem.question || ''}</span>
+              <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">{faqItem.answer || ''}</div>
+            </div>
+          </div>
+        ))}
+
+        {faqComparativeItems.map((cFaq) => (
+          <div class="faq-item faq-item-more">
+            <button class="faq-question" aria-expanded="false">
+              <span>
+                <span class="badge-tag badge-tag-secondary" style="font-size: 0.74rem; font-weight: 800; color: #0D2E21 !important; background-color: #D6B56D !important; padding: 0.22rem 0.65rem; margin-right: 0.65rem; vertical-align: middle; border-radius: 99px; display: inline-block; letter-spacing: 0.4px;">{cFaq.category}</span>
+                {cFaq.question}
+              </span>
+              <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" /></svg></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">{cFaq.answer}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="faq-more-wrap text-center fade-up" style="margin-top: 2.25rem; text-align: center;">
+        <button type="button" class="btn btn-outline" id="btnToggleFaqMore" aria-expanded="false" style="border: 2px solid #D6B56D; color: #FFFFFF; font-weight: 700; padding: 0.85rem 2.25rem; border-radius: 30px; display: inline-flex; align-items: center; gap: 0.65rem; background: rgba(255,255,255,0.08); cursor: pointer; transition: all 0.3s ease;">
+          <span id="faqMoreBtnText">More Questions (Why VEL is Better)</span>
+          <svg id="faqMoreBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transition: transform 0.3s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION BANNER -->
+  <section class="section" style="padding-top: 0; padding-bottom: 5.5rem; background: #FFFFFF;">
+    <div class="container">
+      <div class="cta-banner fade-up">
+        <h2>{ctaBanner.title || 'Begin Your Journey in Pharmacy at VEL Pharmacy College'}</h2>
+        <p>{ctaBanner.subtitle || 'Admissions are open for the 2027–2028 academic batch. Connect with our admissions counselors today.'}</p>
+        <div class="cta-buttons">
+          <a href={linkHref(ctaBanner.btn_link, '/enquiry')} class="btn btn-primary" style="background: #D6B56D; color: #1E6A4D; font-weight: 700;">
+            <span>{ctaBanner.btn_text || 'Fill Online Enquiry Form'}</span>
+          </a>
+          <a href="/contact-us" class="btn btn-outline-white"><span>Contact Admissions Office</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Auto-scroll Upcoming Events
+      const viewport = document.getElementById('ehEventsScrollViewport');
+      const list = document.getElementById('ehEventsList');
+      if (viewport && list) {
+        const playPauseBtn = document.getElementById('ehScrollPlayPauseBtn');
+        const prevBtn = document.getElementById('ehScrollPrevBtn');
+        const nextBtn = document.getElementById('ehScrollNextBtn');
+        const iconPause = playPauseBtn ? playPauseBtn.querySelector('.icon-pause') : null;
+        const iconPlay = playPauseBtn ? playPauseBtn.querySelector('.icon-play') : null;
+        const liveBadge = document.querySelector('.eh-live-badge');
+
+        let isPaused = false;
+        const scrollSpeed = 0.65;
+        const cards = list.querySelectorAll('.eh-event-card');
+        if (cards.length >= 2) {
+          list.insertAdjacentHTML('beforeend', list.innerHTML);
+        }
+        function getHalfHeight() { return list.scrollHeight / 2; }
+        function autoScrollLoop() {
+          if (!isPaused) {
+            viewport.scrollTop += scrollSpeed;
+            const halfHeight = getHalfHeight();
+            if (halfHeight > 0 && viewport.scrollTop >= halfHeight) viewport.scrollTop = 0;
+          }
+          requestAnimationFrame(autoScrollLoop);
+        }
+        requestAnimationFrame(autoScrollLoop);
+
+        const eventsCol = document.querySelector('.eh-col-box.events-col');
+        if (eventsCol) {
+          eventsCol.addEventListener('mouseenter', function () { isPaused = true; if (liveBadge) liveBadge.style.opacity = '0.6'; });
+          eventsCol.addEventListener('mouseleave', function () {
+            if (!playPauseBtn || !playPauseBtn.classList.contains('manual-paused')) { isPaused = false; if (liveBadge) liveBadge.style.opacity = '1'; }
+          });
+          eventsCol.addEventListener('touchstart', function () { isPaused = true; }, { passive: true });
+          eventsCol.addEventListener('touchend', function () {
+            setTimeout(function () { if (!playPauseBtn || !playPauseBtn.classList.contains('manual-paused')) isPaused = false; }, 3000);
+          }, { passive: true });
+        }
+
+        if (playPauseBtn) {
+          playPauseBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (isPaused) {
+              isPaused = false; playPauseBtn.classList.remove('manual-paused');
+              if (iconPause) iconPause.style.display = 'block';
+              if (iconPlay) iconPlay.style.display = 'none';
+              if (liveBadge) liveBadge.style.opacity = '1';
+            } else {
+              isPaused = true; playPauseBtn.classList.add('manual-paused');
+              if (iconPause) iconPause.style.display = 'none';
+              if (iconPlay) iconPlay.style.display = 'block';
+              if (liveBadge) liveBadge.style.opacity = '0.5';
+            }
+          });
+        }
+        if (prevBtn) prevBtn.addEventListener('click', function (e) {
+          e.preventDefault(); viewport.scrollBy({ top: -110, behavior: 'smooth' });
+          if (viewport.scrollTop <= 0) viewport.scrollTop = getHalfHeight();
+        });
+        if (nextBtn) nextBtn.addEventListener('click', function (e) {
+          e.preventDefault(); viewport.scrollBy({ top: 110, behavior: 'smooth' });
+          if (viewport.scrollTop >= getHalfHeight()) viewport.scrollTop = 0;
+        });
+      }
+
+      // More Questions FAQ Toggle
+      const btnToggle = document.getElementById('btnToggleFaqMore');
+      if (btnToggle) {
+        btnToggle.addEventListener('click', function () {
+          const hiddenItems = document.querySelectorAll('.faq-item-more');
+          const isExpanded = btnToggle.getAttribute('aria-expanded') === 'true';
+          hiddenItems.forEach(function (item) {
+            if (isExpanded) {
+              item.classList.remove('is-visible', 'active');
+              const ans = item.querySelector('.faq-answer');
+              if (ans) ans.style.maxHeight = null;
+            } else {
+              item.classList.add('is-visible');
+            }
+          });
+          btnToggle.setAttribute('aria-expanded', String(!isExpanded));
+          const btnText = document.getElementById('faqMoreBtnText');
+          const btnIcon = document.getElementById('faqMoreBtnIcon');
+          if (btnText) btnText.textContent = isExpanded ? 'More Questions (Why VEL is Better)' : 'Show Fewer Questions';
+          if (btnIcon) btnIcon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      }
+    });
+  </script>
+</BaseLayout>

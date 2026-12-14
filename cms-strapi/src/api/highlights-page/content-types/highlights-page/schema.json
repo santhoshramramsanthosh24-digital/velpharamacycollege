@@ -1,0 +1,33 @@
+{
+  "kind": "singleType",
+  "collectionName": "highlights_pages",
+  "info": {
+    "singularName": "highlights-page",
+    "pluralName": "highlights-pages",
+    "displayName": "Highlights Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files", "videos"]
+    },
+    "intro_title": {
+      "type": "string"
+    },
+    "intro_subtitle": {
+      "type": "text"
+    }
+  }
+}

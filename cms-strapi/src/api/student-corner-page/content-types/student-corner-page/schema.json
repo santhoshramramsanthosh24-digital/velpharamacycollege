@@ -1,0 +1,122 @@
+{
+  "kind": "singleType",
+  "collectionName": "student_corner_pages",
+  "info": {
+    "singularName": "student-corner-page",
+    "pluralName": "student-corner-pages",
+    "displayName": "Student Corner Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "discussions_subtitle": {
+      "type": "string"
+    },
+    "discussions_title": {
+      "type": "string"
+    },
+    "discussions_description": {
+      "type": "text"
+    },
+    "discussion_threads": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.discussion-thread"
+    },
+    "live_events_subtitle": {
+      "type": "string"
+    },
+    "live_events_title": {
+      "type": "string"
+    },
+    "live_events_description": {
+      "type": "text"
+    },
+    "live_events": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.live-event"
+    },
+    "clubs_subtitle": {
+      "type": "string"
+    },
+    "clubs_title": {
+      "type": "string"
+    },
+    "clubs_description": {
+      "type": "text"
+    },
+    "clubs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.student-club"
+    },
+    "sports_subtitle": {
+      "type": "string"
+    },
+    "sports_title": {
+      "type": "string"
+    },
+    "sports_description": {
+      "type": "text"
+    },
+    "sports_facilities": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.sports-facility"
+    },
+    "gallery_subtitle": {
+      "type": "string"
+    },
+    "gallery_title": {
+      "type": "string"
+    },
+    "gallery_description": {
+      "type": "text"
+    },
+    "gallery_items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.gallery-item"
+    },
+    "cta_title": {
+      "type": "string"
+    },
+    "cta_subtitle": {
+      "type": "text"
+    },
+    "cta_btn1_text": {
+      "type": "string"
+    },
+    "cta_btn1_link": {
+      "type": "string"
+    },
+    "cta_btn2_text": {
+      "type": "string"
+    },
+    "cta_btn2_link": {
+      "type": "string"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    }
+  }
+}

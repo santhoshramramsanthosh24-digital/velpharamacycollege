@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_vpc_text_lines",
+  "info": {
+    "displayName": "Text Line",
+    "icon": "feather"
+  },
+  "attributes": {
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

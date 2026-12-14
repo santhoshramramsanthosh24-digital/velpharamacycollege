@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_vpc_proposed_courses",
+  "info": {
+    "displayName": "Proposed Course",
+    "icon": "graduationCap"
+  },
+  "attributes": {
+    "category": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "duration": {
+      "type": "string"
+    },
+    "desc": {
+      "type": "text"
+    }
+  }
+}

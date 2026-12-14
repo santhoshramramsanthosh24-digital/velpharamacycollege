@@ -1,0 +1,123 @@
+{
+  "kind": "singleType",
+  "collectionName": "contact_pages",
+  "info": {
+    "singularName": "contact-page",
+    "pluralName": "contact-pages",
+    "displayName": "Contact Us Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "header_subtitle": {
+      "type": "string"
+    },
+    "header_title": {
+      "type": "string"
+    },
+    "header_description": {
+      "type": "text"
+    },
+    "address_title": {
+      "type": "string"
+    },
+    "address_institution": {
+      "type": "string"
+    },
+    "address_text": {
+      "type": "text"
+    },
+    "address_badge": {
+      "type": "string"
+    },
+    "phone_title": {
+      "type": "string"
+    },
+    "phone_label": {
+      "type": "string"
+    },
+    "phone_number": {
+      "type": "string"
+    },
+    "phone_hours": {
+      "type": "text"
+    },
+    "phone_badge": {
+      "type": "string"
+    },
+    "email_title": {
+      "type": "string"
+    },
+    "email_website": {
+      "type": "string"
+    },
+    "email_badge": {
+      "type": "string"
+    },
+    "hours_title": {
+      "type": "string"
+    },
+    "hours_weekday": {
+      "type": "string"
+    },
+    "hours_saturday": {
+      "type": "string"
+    },
+    "hours_sunday": {
+      "type": "string"
+    },
+    "hours_badge": {
+      "type": "string"
+    },
+    "map_title": {
+      "type": "string"
+    },
+    "map_subtitle": {
+      "type": "text"
+    },
+    "map_embed_url": {
+      "type": "text"
+    },
+    "map_gps": {
+      "type": "string"
+    },
+    "map_direction_link": {
+      "type": "text"
+    },
+    "commute_subtitle": {
+      "type": "string"
+    },
+    "commute_title": {
+      "type": "string"
+    },
+    "commute_description": {
+      "type": "text"
+    },
+    "commute_cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.commute-card"
+    }
+  }
+}

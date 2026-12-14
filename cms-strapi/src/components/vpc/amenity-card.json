@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_vpc_amenity_cards",
+  "info": {
+    "displayName": "Amenity / Lab Card",
+    "icon": "apps"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "desc": {
+      "type": "text"
+    },
+    "image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "image": {
+      "type": "string"
+    }
+  }
+}

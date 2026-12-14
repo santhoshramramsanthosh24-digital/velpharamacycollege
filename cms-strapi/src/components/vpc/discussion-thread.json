@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_vpc_discussion_threads",
+  "info": {
+    "displayName": "Discussion Thread",
+    "icon": "discuss"
+  },
+  "attributes": {
+    "tag": {
+      "type": "string"
+    },
+    "status_label": {
+      "type": "string"
+    },
+    "answers_count": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "verified_by": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "singleType",
+  "collectionName": "faculties_pages",
+  "info": {
+    "singularName": "faculties-page",
+    "pluralName": "faculties-pages",
+    "displayName": "Faculties Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_badge": {
+      "type": "string"
+    },
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files", "videos"]
+    },
+    "intro_subtitle": {
+      "type": "string"
+    },
+    "intro_title": {
+      "type": "string"
+    },
+    "intro_description": {
+      "type": "text"
+    }
+  }
+}

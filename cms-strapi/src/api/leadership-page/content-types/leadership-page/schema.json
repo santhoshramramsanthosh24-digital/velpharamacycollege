@@ -1,0 +1,80 @@
+{
+  "kind": "singleType",
+  "collectionName": "leadership_pages",
+  "info": {
+    "singularName": "leadership-page",
+    "pluralName": "leadership-pages",
+    "displayName": "Leadership Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "header_subtitle": {
+      "type": "string"
+    },
+    "header_title": {
+      "type": "string"
+    },
+    "header_description": {
+      "type": "text"
+    },
+    "leaders": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.leader-card"
+    },
+    "gov_subtitle": {
+      "type": "string"
+    },
+    "gov_title": {
+      "type": "string"
+    },
+    "gov_description": {
+      "type": "text"
+    },
+    "gov_cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.title-desc-card"
+    },
+    "cta_title": {
+      "type": "string"
+    },
+    "cta_subtitle": {
+      "type": "text"
+    },
+    "cta_btn1_text": {
+      "type": "string"
+    },
+    "cta_btn1_link": {
+      "type": "string"
+    },
+    "cta_btn2_text": {
+      "type": "string"
+    },
+    "cta_btn2_link": {
+      "type": "string"
+    }
+  }
+}

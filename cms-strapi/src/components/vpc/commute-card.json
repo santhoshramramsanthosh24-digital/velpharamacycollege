@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_vpc_commute_cards",
+  "info": {
+    "displayName": "Commute Card",
+    "icon": "car"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "desc": {
+      "type": "text"
+    },
+    "chip": {
+      "type": "string"
+    }
+  }
+}

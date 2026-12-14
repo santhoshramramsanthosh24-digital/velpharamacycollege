@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_vpc_page_sections",
+  "info": {
+    "displayName": "Page Section",
+    "description": "Heading-wise editable section for a page"
+  },
+  "options": {},
+  "attributes": {
+    "section_heading": {
+      "type": "string"
+    },
+    "section_key": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primary_button_text": {
+      "type": "string"
+    },
+    "primary_button_link": {
+      "type": "string"
+    },
+    "secondary_button_text": {
+      "type": "string"
+    },
+    "secondary_button_link": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files", "videos"]
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.section-item"
+    }
+  }
+}

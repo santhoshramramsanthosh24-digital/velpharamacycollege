@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_vpc_sister_institutions",
+  "info": {
+    "displayName": "Sister Institution",
+    "icon": "globe"
+  },
+  "attributes": {
+    "sno": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "location": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

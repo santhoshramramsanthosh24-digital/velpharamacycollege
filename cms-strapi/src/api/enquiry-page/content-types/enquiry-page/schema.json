@@ -1,0 +1,57 @@
+{
+  "kind": "singleType",
+  "collectionName": "enquiry_pages",
+  "info": {
+    "singularName": "enquiry-page",
+    "pluralName": "enquiry-pages",
+    "displayName": "Enquiry Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "intro_badge_pill": {
+      "type": "string"
+    },
+    "intro_title": {
+      "type": "string"
+    },
+    "intro_description": {
+      "type": "text"
+    },
+    "helpdesk_phone": {
+      "type": "string"
+    },
+    "helpdesk_hours": {
+      "type": "text"
+    },
+    "why_apply_title": {
+      "type": "string"
+    },
+    "why_apply_items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.title-desc-card"
+    }
+  }
+}

@@ -71,3 +71,13 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+
+# Astro & Strapi Build / Cache Artifacts
+dist/
+.astro/
+.strapi/
+.tmp/
+**/.env
+**/.env.*
+!**/.env.example
+password.txt

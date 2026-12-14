@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_vpc_title_desc_cards",
+  "info": {
+    "displayName": "Title & Description Card",
+    "icon": "layer"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "desc": {
+      "type": "text"
+    }
+  }
+}

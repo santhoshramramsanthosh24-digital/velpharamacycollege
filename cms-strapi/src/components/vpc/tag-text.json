@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_vpc_tag_texts",
+  "info": {
+    "displayName": "Tag & Text Item",
+    "icon": "bulletList"
+  },
+  "attributes": {
+    "tag": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    }
+  }
+}

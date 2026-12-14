@@ -1,0 +1,226 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "pill_badge": {
+      "type": "string"
+    },
+    "title_main": {
+      "type": "string"
+    },
+    "title_highlight": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "cta_primary_text": {
+      "type": "string"
+    },
+    "cta_primary_link": {
+      "type": "string"
+    },
+    "cta_secondary_text": {
+      "type": "string"
+    },
+    "cta_secondary_link": {
+      "type": "string"
+    },
+    "helpline_label": {
+      "type": "string"
+    },
+    "helpline_number": {
+      "type": "string"
+    },
+    "hero_image": {
+      "type": "string"
+    },
+    "video_mp4": {
+      "type": "string"
+    },
+    "pillars_eyebrow": {
+      "type": "string"
+    },
+    "pillars_title": {
+      "type": "string"
+    },
+    "pillars_subtitle": {
+      "type": "text"
+    },
+    "pillars": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.pillar-card"
+    },
+    "events_section_subtitle": {
+      "type": "string"
+    },
+    "events_section_title": {
+      "type": "string"
+    },
+    "events_section_description": {
+      "type": "text"
+    },
+    "events_col_title": {
+      "type": "string"
+    },
+    "highlights_col_title": {
+      "type": "string"
+    },
+    "highlights_col_badge": {
+      "type": "string"
+    },
+    "research_hub_subtitle": {
+      "type": "string"
+    },
+    "research_hub_title": {
+      "type": "string"
+    },
+    "research_hub_description": {
+      "type": "text"
+    },
+    "research_labs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.research-lab"
+    },
+    "course_spotlight_subtitle": {
+      "type": "string"
+    },
+    "course_spotlight_title": {
+      "type": "string"
+    },
+    "course_spotlight_description": {
+      "type": "text"
+    },
+    "course_spotlight_image": {
+      "type": "string"
+    },
+    "course_spotlight_badge": {
+      "type": "string"
+    },
+    "course_spotlight_pill": {
+      "type": "string"
+    },
+    "course_spotlight_heading": {
+      "type": "string"
+    },
+    "course_spotlight_desc": {
+      "type": "text"
+    },
+    "placements_subtitle": {
+      "type": "string"
+    },
+    "placements_title": {
+      "type": "string"
+    },
+    "placements_desc_p1": {
+      "type": "text"
+    },
+    "placements_desc_p2": {
+      "type": "text"
+    },
+    "placements_stat_1_num": {
+      "type": "string"
+    },
+    "placements_stat_1_label": {
+      "type": "string"
+    },
+    "placements_stat_2_num": {
+      "type": "string"
+    },
+    "placements_stat_2_label": {
+      "type": "string"
+    },
+    "placements_stat_3_num": {
+      "type": "string"
+    },
+    "placements_stat_3_label": {
+      "type": "string"
+    },
+    "placements_stat_4_num": {
+      "type": "string"
+    },
+    "placements_stat_4_label": {
+      "type": "string"
+    },
+    "faqs_subtitle": {
+      "type": "string"
+    },
+    "faqs_title": {
+      "type": "string"
+    },
+    "faqs_description": {
+      "type": "text"
+    },
+    "faq_items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.faq-item"
+    },
+    "comparative_faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.faq-item"
+    },
+    "cta_title": {
+      "type": "string"
+    },
+    "cta_subtitle": {
+      "type": "text"
+    },
+    "cta_btn_text": {
+      "type": "string"
+    },
+    "cta_btn_link": {
+      "type": "string"
+    },
+    "hero_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "hero_video_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "course_spotlight_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "hero_emblem_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

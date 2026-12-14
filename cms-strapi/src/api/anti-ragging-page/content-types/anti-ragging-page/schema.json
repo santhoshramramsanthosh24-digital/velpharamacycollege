@@ -1,0 +1,77 @@
+{
+  "kind": "singleType",
+  "collectionName": "anti_ragging_pages",
+  "info": {
+    "singularName": "anti-ragging-page",
+    "pluralName": "anti-ragging-pages",
+    "displayName": "Anti-Ragging Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "national_tollfree": {
+      "type": "string"
+    },
+    "national_portal": {
+      "type": "string"
+    },
+    "campus_cell": {
+      "type": "string"
+    },
+    "policy_subtitle": {
+      "type": "string"
+    },
+    "policy_title": {
+      "type": "string"
+    },
+    "policy_quote": {
+      "type": "text"
+    },
+    "policy_p1": {
+      "type": "text"
+    },
+    "policy_p2": {
+      "type": "text"
+    },
+    "policy_consequences": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.text-line"
+    },
+    "cells": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.protection-cell"
+    },
+    "report_subtitle": {
+      "type": "string"
+    },
+    "report_title": {
+      "type": "string"
+    },
+    "report_description": {
+      "type": "text"
+    }
+  }
+}

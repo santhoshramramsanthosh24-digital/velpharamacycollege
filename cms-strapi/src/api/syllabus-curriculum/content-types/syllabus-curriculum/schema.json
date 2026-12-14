@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "syllabus_curriculums",
+  "info": {
+    "singularName": "syllabus-curriculum",
+    "pluralName": "syllabus-curriculums",
+    "displayName": "Syllabus Curriculum"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "data": {
+      "type": "json"
+    }
+  }
+}

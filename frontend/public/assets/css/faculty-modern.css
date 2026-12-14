@@ -1,0 +1,1119 @@
+/* ==========================================================================
+   VEL PHARMACY COLLEGE - MODERN FACULTY DIRECTORY & POP-CARD SYSTEM
+   A modern, state-of-the-art academic UI for faculty showcases.
+   ========================================================================== */
+
+/* Modern Faculty Hero */
+.faculty-hero-section {
+  position: relative;
+  background: #1E6A4D; border-bottom: 3px solid #D6B56D;
+  color: #F5F7F4;
+  padding: 4.5rem 0 3.5rem;
+  overflow: hidden;
+  border-bottom: 3px solid var(--color-gold);
+}
+
+.faculty-hero-bg-pattern { display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.faculty-hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.faculty-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(245, 247, 244, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 247, 244, 0.2);
+  color: #F5F7F4;
+  font-size: 0.825rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.faculty-badge-pill .pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #1E6A4D;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.faculty-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #F5F7F4;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.faculty-hero-title span {
+  background: none;
+  color: #D6B56D;
+  -webkit-text-fill-color: initial;
+}
+
+.faculty-hero-desc {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #D6B56D;
+  max-width: 820px;
+  margin-bottom: 2.5rem;
+}
+
+/* Stat Counter Strip */
+.faculty-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.faculty-stat-card {
+  background: rgba(245, 247, 244, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 247, 244, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.faculty-stat-card:hover {
+  transform: translateY(-3px);
+  background: rgba(245, 247, 244, 0.14);
+  border-color: rgba(253, 230, 138, 0.4);
+}
+
+.faculty-stat-num {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #D6B56D;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.faculty-stat-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #D6B56D;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   FACULTY CONTROL COMMAND BAR (Search & Department Filters)
+   ========================================================================== */
+.faculty-controls-section {
+  background: #FFFFFF;
+  border-bottom: 1px solid #D6B56D;
+  padding: 1.75rem 0;
+  position: sticky;
+  top: 72px;
+  z-index: 30;
+  box-shadow: 0 4px 20px -2px rgba(30, 106, 77, 0.06);
+}
+
+.faculty-controls-wrapper {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.faculty-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.faculty-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+  max-width: 580px;
+}
+
+.faculty-search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  border: 1.5px solid #D6B56D;
+  border-radius: var(--radius-full);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  background: #F5F7F4;
+  color: var(--color-text-main);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.faculty-search-input:focus {
+  border-color: var(--color-primary);
+  background: #F5F7F4;
+  box-shadow: 0 0 0 4px rgba(30, 106, 77, 0.12);
+}
+
+.faculty-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #D6B56D;
+  pointer-events: none;
+}
+
+.faculty-search-clear {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #D6B56D;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: none;
+}
+
+.faculty-search-clear:hover {
+  color: var(--color-text-main);
+}
+
+.faculty-result-meta {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.faculty-cadre-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #F5F7F4;
+  color: var(--color-text-main);
+  border: 1px solid #D6B56D;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.faculty-cadre-toggle:hover {
+  background: #D6B56D;
+  color: #1E6A4D !important;
+}
+
+.faculty-cadre-toggle.active {
+  background: #1E6A4D;
+  color: #F5F7F4;
+  border-color: #1E6A4D;
+}
+
+/* Alphabetical Filter Bar (A-Z) - Matching Academic Standards */
+.faculty-alphabet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.45rem 0.75rem;
+  background: #F5F7F4;
+  border: 1.5px solid #D6B56D;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px -1px rgba(30, 106, 77, 0.04);
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.faculty-alphabet-bar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.faculty-alpha-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1E6A4D;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.faculty-alpha-btn[data-letter="all"] {
+  padding: 0 1.15rem;
+  min-width: 52px;
+}
+
+.faculty-alpha-btn:hover:not(.active):not(.is-empty) {
+  background: #F5F7F4;
+  color: #1E6A4D;
+}
+
+.faculty-alpha-btn.active {
+  background: #1E6A4D;
+  color: #F5F7F4;
+  box-shadow: 0 2px 8px rgba(35, 45, 118, 0.32);
+}
+
+.faculty-alpha-btn:disabled,
+.faculty-alpha-btn.is-empty {
+  color: #D6B56D;
+  cursor: default;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Legacy Department Filter Tabs (Retained for fallbacks) */
+.faculty-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.25rem 0;
+}
+
+.faculty-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  background: #F5F7F4;
+  color: #1E6A4D;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faculty-tab-btn:hover {
+  background: #D6B56D;
+  color: #1E6A4D !important;
+}
+
+.faculty-tab-btn.active {
+  background: var(--color-primary);
+  color: #F5F7F4;
+  box-shadow: 0 4px 12px rgba(30, 106, 77, 0.28);
+  border-color: var(--color-primary-dark);
+}
+
+.faculty-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(30, 106, 77, 0.08);
+}
+
+.faculty-tab-btn.active .faculty-tab-count {
+  background: rgba(245, 247, 244, 0.25);
+  color: #F5F7F4;
+}
+
+/* ==========================================================================
+   FACULTY CARDS GRID ("NEW MODEL" CONTEMPORARY DESIGN)
+   ========================================================================== */
+.faculty-grid-section {
+  padding: 4rem 0 5rem;
+  background: #1E6A4D !important;
+}
+
+.faculty-grid-section .container-wide {
+  max-width: 1440px;
+}
+
+.faculty-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+  .faculty-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .faculty-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .faculty-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* Card Outer Shell */
+.modern-faculty-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid #D6B56D;
+  box-shadow: 0 6px 20px -4px rgba(30, 106, 77, 0.08), 0 2px 6px -1px rgba(30, 106, 77, 0.04);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+  cursor: default;
+}
+
+.modern-faculty-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 35px -8px rgba(30, 106, 77, 0.16), 0 4px 12px -2px rgba(30, 106, 77, 0.06);
+  border-color: rgba(30, 106, 77, 0.35);
+}
+
+/* Top Accent Bar per department */
+.modern-faculty-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--dept-accent, var(--color-primary));
+  z-index: 5;
+  transition: height 0.2s ease;
+}
+
+.modern-faculty-card:hover::before {
+  height: 6px;
+}
+
+/* Image Frame Container - Compact & Elegant Sizing */
+.faculty-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 270px;
+  background: #F5F7F4;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.faculty-card-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: scale(1);
+  transform-origin: center center;
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1), 
+              filter 0.35s ease, 
+              -webkit-filter 0.35s ease;
+  will-change: transform, filter;
+  display: block;
+}
+
+/* Mouse Hover: Black & White smoothly transforms into vibrant Full-Color photo */
+.faculty-card-media:hover .faculty-card-img,
+.modern-faculty-card:hover .faculty-card-img {
+  transform: scale(1.03);
+  filter: grayscale(0%) contrast(1.02);
+  -webkit-filter: grayscale(0%) contrast(1.02);
+}
+
+.faculty-card-media:hover .faculty-monogram-avatar {
+  transform: scale(1.08);
+}
+
+
+/* Monogram Avatar Fallback */
+.faculty-monogram-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #1E6A4D;
+  color: #F5F7F4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(30, 106, 77, 0.3);
+  border: 4px solid #F5F7F4;
+  transition: transform 0.3s ease;
+}
+
+.modern-faculty-card:hover .faculty-monogram-avatar {
+  transform: scale(1.08);
+}
+
+.faculty-monogram-initials {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.faculty-monogram-icon {
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+/* Floating Badges on Photo - Removed per user requirement */
+.faculty-ribbon-tag {
+  display: none !important;
+}
+
+.faculty-ribbon-tag.principal {
+  background: #D6B56D;
+  color: #1E6A4D;
+  border: 1px solid #1E6A4D;
+}
+
+.faculty-ribbon-tag.doctorate {
+  background: #1E6A4D;
+  color: #F5F7F4;
+}
+
+/* Experience Pill Badge on Photo - Removed per user requirement */
+.faculty-exp-badge {
+  display: none !important;
+}
+
+
+
+
+
+/* ==========================================================================
+   FACULTY CARD BODY
+   ========================================================================== */
+.faculty-card-body {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.faculty-dept-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.6rem;
+  align-self: flex-start;
+}
+
+.dept-badge-chemistry { background: #1E6A4D; color: #F5F7F4; }
+.dept-badge-pharmaceutics { background: #D6B56D; color: #1E6A4D; }
+.dept-badge-pharmacology { background: #1E6A4D; color: #F5F7F4; }
+.dept-badge-pharmacognosy { background: #D6B56D; color: #1E6A4D; }
+.dept-badge-analysis { background: #1E6A4D; color: #F5F7F4; }
+.dept-badge-practice { background: #D6B56D; color: #1E6A4D; }
+
+.faculty-card-name {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.modern-faculty-card:hover .faculty-card-name {
+  color: var(--color-primary);
+}
+
+.faculty-card-designation {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.faculty-card-qual {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.faculty-card-qual strong {
+  color: var(--color-text-main);
+}
+
+/* Card Specs Micro-chips */
+.faculty-specialty-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: auto;
+  margin-bottom: 1rem;
+}
+
+.faculty-tag-pill {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  background: #F5F7F4;
+  color: #1E6A4D;
+}
+
+/* Card Action Footer */
+.faculty-card-footer {
+  padding-top: 0.85rem;
+  border-top: 1px dashed #D6B56D;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-open-dossier {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  border: 1px solid rgba(30, 106, 77, 0.15);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-full);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-open-dossier:hover {
+  background: var(--color-primary);
+  color: #F5F7F4;
+  box-shadow: 0 4px 12px rgba(30, 106, 77, 0.25);
+}
+
+.btn-open-dossier svg {
+  transition: transform 0.2s ease;
+}
+
+.btn-open-dossier:hover svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   INTERACTIVE FULL-PROFILE POP-CARD MODAL (CLICK TRIGGER)
+   Comprehensive Dossier popup with animations
+   ========================================================================== */
+.faculty-popcard-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 106, 77, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.3s ease;
+  overflow-y: auto;
+}
+
+.faculty-popcard-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.faculty-modal-dossier {
+  position: relative;
+  background: #F5F7F4;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 60px -15px rgba(30, 106, 77, 0.4), 0 0 0 1px rgba(245, 247, 244, 0.8);
+  transform: scale(0.92) translateY(24px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faculty-popcard-backdrop.open .faculty-modal-dossier {
+  transform: scale(1) translateY(0);
+}
+
+/* Modal Header Bar */
+.faculty-modal-topbar {
+  background: #1E6A4D;
+  color: #F5F7F4;
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.modal-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #F5F7F4;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.modal-close-btn {
+  background: rgba(245, 247, 244, 0.15);
+  border: 1px solid rgba(245, 247, 244, 0.25);
+  color: #F5F7F4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background: #D6B56D;
+  border-color: #D6B56D;
+  transform: rotate(90deg);
+}
+
+/* Modal Scrollable Body */
+.faculty-modal-scroll {
+  overflow-y: auto;
+  padding: 2.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  scrollbar-width: thin;
+}
+
+.faculty-modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.faculty-modal-scroll::-webkit-scrollbar-thumb {
+  background: #D6B56D;
+  border-radius: 6px;
+}
+
+/* Modal Hero Grid */
+.modal-profile-header {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .modal-profile-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.modal-photo-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-photo-frame {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(30, 106, 77, 0.15);
+  border: 3px solid #F5F7F4;
+  background: #F5F7F4;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.modal-photo-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: none;
+  -webkit-filter: none;
+  display: block;
+}
+
+.modal-cadre-tag {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-dark);
+  border: 1px solid rgba(30, 106, 77, 0.2);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Profile Text Details */
+.modal-meta-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-dept-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.4rem;
+}
+
+.modal-faculty-name {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.modal-faculty-designation {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+}
+
+/* Quick Metrics Row */
+.modal-metric-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-chip {
+  background: #F5F7F4;
+  border: 1px solid #D6B56D;
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.modal-chip-icon {
+  color: var(--color-primary);
+}
+
+/* Detailed Bio / Description */
+.modal-section-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #F5F7F4;
+}
+
+.modal-bio-text {
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: #1E6A4D;
+  margin-bottom: 1.5rem;
+}
+
+/* Specializations & Courses Pills */
+.modal-specializations-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-spec-badge {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  border: 1px solid rgba(30, 106, 77, 0.2);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.modal-courses-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-course-item {
+  background: #F5F7F4;
+  border: 1px solid #D6B56D;
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.modal-course-item svg {
+  color: #1E6A4D;
+  flex-shrink: 0;
+}
+
+/* Contact & Office Strip */
+.modal-contact-strip {
+  background: #F5F7F4;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  color: var(--color-text-main);
+}
+
+.modal-contact-item svg {
+  color: var(--color-primary);
+}
+
+/* Modal Bottom Navigation Bar */
+.faculty-modal-footer {
+  background: #F5F7F4;
+  border-top: 1px solid var(--color-border);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.modal-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #D6B56D;
+  background: #F5F7F4;
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-nav-btn:hover {
+  background: var(--color-primary);
+  color: #F5F7F4;
+  border-color: var(--color-primary);
+}
+
+.modal-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* No Results State */
+.faculty-no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #F5F7F4;
+  border-radius: 20px;
+  border: 1.5px dashed #D6B56D;
+}
+
+.no-results-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  color: #D6B56D;
+}
+
+.no-results-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.5rem;
+}
+
+.no-results-text {
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .faculty-controls-section {
+    top: 60px;
+    padding: 1.25rem 0;
+  }
+  .faculty-modal-scroll {
+    padding: 1.5rem;
+  }
+  .faculty-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .faculty-card-media {
+    width: min(calc(100% - 2rem), 250px);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    max-height: 250px;
+    margin: 1rem auto 0;
+    border-radius: 12px;
+  }
+  .modal-photo-frame {
+    height: 270px;
+    min-height: 270px;
+    max-height: 270px;
+  }
+}
+
+
+@media (max-width: 420px) {
+  .faculty-controls-card {
+    padding: 1rem 0.85rem;
+  }
+  .alpha-filter-bar {
+    gap: 0.3rem;
+    justify-content: flex-start;
+  }
+  .faculty-card-media {
+    width: min(calc(100% - 1.5rem), 230px);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    max-height: 230px;
+    margin: 0.85rem auto 0;
+    border-radius: 12px;
+  }
+  .faculty-modal-dialog {
+    margin: 0.5rem;
+    border-radius: 16px;
+  }
+  .faculty-modal-scroll {
+    padding: 1rem;
+  }
+  .modal-photo-frame {
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: 300px;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_vpc_gallery_items",
+  "info": {
+    "displayName": "Gallery Item",
+    "icon": "picture"
+  },
+  "attributes": {
+    "image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "image": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "grievances",
+  "info": {
+    "singularName": "grievance",
+    "pluralName": "grievances",
+    "displayName": "Grievance"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "student_name": {
+      "type": "string"
+    },
+    "student_contact": {
+      "type": "string"
+    },
+    "incident_type": {
+      "type": "string",
+      "required": true
+    },
+    "incident_location": {
+      "type": "string"
+    },
+    "incident_details": {
+      "type": "text",
+      "required": true
+    },
+    "pqc_encrypted_payload": {
+      "type": "json"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "received",
+        "under_review",
+        "resolved"
+      ],
+      "default": "received"
+    }
+  }
+}

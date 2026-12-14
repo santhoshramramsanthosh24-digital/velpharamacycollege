@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "highlights",
+  "info": {
+    "singularName": "highlight",
+    "pluralName": "highlights",
+    "displayName": "Highlight & Circular"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "string",
+      "unique": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "pci",
+        "curriculum",
+        "infrastructure",
+        "concluded"
+      ],
+      "default": "pci"
+    },
+    "category_name": {
+      "type": "string"
+    },
+    "badge": {
+      "type": "string"
+    },
+    "circular_no": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "notice_image": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "primary_btn_text": {
+      "type": "string"
+    },
+    "primary_btn_link": {
+      "type": "string"
+    },
+    "notice_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    }
+  }
+}

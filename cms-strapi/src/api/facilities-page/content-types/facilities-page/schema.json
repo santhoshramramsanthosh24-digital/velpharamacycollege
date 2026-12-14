@@ -1,0 +1,132 @@
+{
+  "kind": "singleType",
+  "collectionName": "facilities_pages",
+  "info": {
+    "singularName": "facilities-page",
+    "pluralName": "facilities-pages",
+    "displayName": "Facilities Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "overview_subtitle": {
+      "type": "string"
+    },
+    "overview_title": {
+      "type": "string"
+    },
+    "overview_description_1": {
+      "type": "text"
+    },
+    "overview_description_2": {
+      "type": "text"
+    },
+    "overview_lab_count": {
+      "type": "string"
+    },
+    "overview_hospital_info": {
+      "type": "string"
+    },
+    "overview_campus_front_img_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "overview_campus_front_img": {
+      "type": "string"
+    },
+    "overview_location_tag": {
+      "type": "string"
+    },
+    "overview_location_sub": {
+      "type": "string"
+    },
+    "amenities_subtitle": {
+      "type": "string"
+    },
+    "amenities_title": {
+      "type": "string"
+    },
+    "amenities_description": {
+      "type": "text"
+    },
+    "amenities": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.amenity-card"
+    },
+    "specialized_labs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.amenity-card"
+    },
+    "placements_badge": {
+      "type": "string"
+    },
+    "placements_title": {
+      "type": "string"
+    },
+    "placements_description_1": {
+      "type": "text"
+    },
+    "placements_stat_1_val": {
+      "type": "string"
+    },
+    "placements_stat_1_lbl": {
+      "type": "string"
+    },
+    "placements_stat_2_val": {
+      "type": "string"
+    },
+    "placements_stat_2_lbl": {
+      "type": "string"
+    },
+    "placements_stat_3_val": {
+      "type": "string"
+    },
+    "placements_stat_3_lbl": {
+      "type": "string"
+    },
+    "placements_stat_4_val": {
+      "type": "string"
+    },
+    "placements_stat_4_lbl": {
+      "type": "string"
+    },
+    "placements_description_2": {
+      "type": "text"
+    },
+    "placements_btn_text": {
+      "type": "string"
+    },
+    "placements_btn_link": {
+      "type": "string"
+    }
+  }
+}

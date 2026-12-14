@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_vpc_leader_cards",
+  "info": {
+    "displayName": "Leader Profile",
+    "icon": "user"
+  },
+  "attributes": {
+    "tag": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string"
+    },
+    "quote": {
+      "type": "text"
+    },
+    "image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "image": {
+      "type": "string"
+    },
+    "badges_csv": {
+      "type": "string"
+    }
+  }
+}

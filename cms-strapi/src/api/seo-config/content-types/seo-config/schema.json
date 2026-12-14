@@ -1,0 +1,27 @@
+{
+  "kind": "singleType",
+  "collectionName": "seo_configs",
+  "info": {
+    "singularName": "seo-config",
+    "pluralName": "seo-configs",
+    "displayName": "SEO Config"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "global_seo": {
+      "type": "json"
+    },
+    "pages": {
+      "type": "json"
+    },
+    "geo_engine": {
+      "type": "json"
+    },
+    "aeo_engine": {
+      "type": "json"
+    }
+  }
+}

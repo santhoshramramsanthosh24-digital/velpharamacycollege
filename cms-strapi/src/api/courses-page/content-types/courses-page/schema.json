@@ -1,0 +1,147 @@
+{
+  "kind": "singleType",
+  "collectionName": "courses_pages",
+  "info": {
+    "singularName": "courses-page",
+    "pluralName": "courses-pages",
+    "displayName": "Courses Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "banner_badge": {
+      "type": "string"
+    },
+    "banner_title": {
+      "type": "string"
+    },
+    "banner_subtitle": {
+      "type": "text"
+    },
+    "banner_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "banner_image": {
+      "type": "string"
+    },
+    "syllabus_pdf": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "cta_collage_images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "highlight_level": {
+      "type": "string"
+    },
+    "highlight_duration": {
+      "type": "string"
+    },
+    "highlight_credits": {
+      "type": "string"
+    },
+    "highlight_approval": {
+      "type": "string"
+    },
+    "highlight_curriculum": {
+      "type": "string"
+    },
+    "highlight_medium": {
+      "type": "string"
+    },
+    "overview_subtitle": {
+      "type": "string"
+    },
+    "overview_title": {
+      "type": "string"
+    },
+    "overview_desc_p1": {
+      "type": "text"
+    },
+    "overview_desc_p2": {
+      "type": "text"
+    },
+    "overview_image_media": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "overview_image": {
+      "type": "string"
+    },
+    "overview_badge": {
+      "type": "string"
+    },
+    "overview_pill": {
+      "type": "string"
+    },
+    "proposed_courses": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.proposed-course"
+    },
+    "semester_outline": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.semester-outline"
+    },
+    "eligibility_subtitle": {
+      "type": "string"
+    },
+    "eligibility_title": {
+      "type": "string"
+    },
+    "eligibility_hsc_requirement": {
+      "type": "text"
+    },
+    "eligibility_lateral_entry": {
+      "type": "text"
+    },
+    "cta_badge": {
+      "type": "string"
+    },
+    "cta_title": {
+      "type": "string"
+    },
+    "cta_subtitle": {
+      "type": "text"
+    },
+    "cta_btn1_text": {
+      "type": "string"
+    },
+    "cta_btn1_link": {
+      "type": "string"
+    },
+    "cta_btn2_text": {
+      "type": "string"
+    },
+    "cta_btn2_link": {
+      "type": "string"
+    }
+  }
+}

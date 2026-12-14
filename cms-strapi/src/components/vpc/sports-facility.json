@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_vpc_sports_facilities",
+  "info": {
+    "displayName": "Sports Facility",
+    "icon": "award"
+  },
+  "attributes": {
+    "category": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "highlight_label": {
+      "type": "string"
+    },
+    "highlight_text": {
+      "type": "text"
+    }
+  }
+}

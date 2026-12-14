@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_vpc_vistas_schools",
+  "info": {
+    "displayName": "VISTAS School",
+    "icon": "book"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

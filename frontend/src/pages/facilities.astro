@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { assetUrl, getPageContent } from '../lib/strapi';
+
+const facilitiesCms = await getPageContent('facilities');
+const fOv = facilitiesCms.overview || {};
+const fAmHdr = facilitiesCms.amenities_header || {};
+const fAmenities = Array.isArray(facilitiesCms.amenities) ? facilitiesCms.amenities : [];
+const fLabs = Array.isArray(facilitiesCms.specialized_labs) ? facilitiesCms.specialized_labs : [];
+const fPlace = facilitiesCms.placements || {};
+
+const customSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://velpharmacycollege.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Facilities', item: 'https://velpharmacycollege.com/facilities' },
+  ],
+};
+
+function linkHref(url?: string, fallback = '/'): string {
+  if (!url) return fallback;
+  return url.startsWith('/') || url.startsWith('http') ? url : `/${url}`;
+}
+---
+
+<BaseLayout
+  currentPage="facilities"
+  pageTitle="Campus & Infrastructure Facilities | VEL Pharmacy College"
+  pageDescription="Explore the cutting-edge facilities at VEL Pharmacy College, Manjankaranai: advanced pharmaceutical laboratories, 1500+ books library, VMCH Hospital clinical exposure, hostels, and sports."
+  canonicalUrl="https://velpharmacycollege.com/facilities"
+  customSchema={customSchema}
+>
+  <!-- PAGE BANNER -->
+  <section class="page-banner" aria-label="Page Title Banner">
+    <div class="container-wide">
+      <div class="page-banner-box">
+        <div class="page-banner-content">
+          <nav class="breadcrumb" aria-label="Breadcrumbs">
+            <a href="/">Home</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" aria-current="page">Facilities</span>
+          </nav>
+          <h1 class="page-title">{facilitiesCms.banner?.title || 'Campus & Facilities'}</h1>
+          <p class="page-subtitle">
+            {facilitiesCms.banner?.subtitle || 'An exclusive, tranquil, pollution-free campus housing cutting-edge research laboratories, digital lecture halls, extensive libraries, and direct clinical hospital training at VMCH.'}
+          </p>
+        </div>
+        <div class="page-banner-media">
+          <div class="page-banner-img-frame">
+            <img
+              src={assetUrl(facilitiesCms.banner?.image || 'assets/images/library-main.jpg')}
+              alt="VEL Pharmacy College Campus Facilities & Laboratories"
+              class="page-banner-img"
+              loading="eager"
+              width="480"
+              height="250"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: OVERVIEW HERO -->
+  <section class="section" aria-labelledby="facilitiesOverviewTitle">
+    <div class="container">
+      <div class="facilities-hero-grid">
+        <div class="facilities-hero-content fade-up">
+          <span class="section-subtitle">{fOv.subtitle || 'Infrastructure That Inspires Learning'}</span>
+          <h2 class="section-title" id="facilitiesOverviewTitle" style="text-align: left; margin-bottom: 1.25rem;">
+            {fOv.title || 'Modern Infrastructure In a Serene Green Campus'}
+          </h2>
+          <p style="font-size: 1.05rem; line-height: 1.8; color: var(--color-text-main); margin-bottom: 1.25rem;">
+            {fOv.description_1 || 'There is an exclusive building with modern and spacious infrastructure. Located in a tranquil atmosphere, there are spacious lecture halls, well-equipped laboratories, a central library, an air-conditioned computer lab with internet facilities, an auditorium, student hostels with dining, indoor & outdoor sports playgrounds, and comprehensive transportation facilities for students and staff.'}
+          </p>
+          <p style="line-height: 1.75; color: var(--color-text-muted); margin-bottom: 1.5rem;">
+            {fOv.description_2 || 'Situated in the VMCH Campus at Manjankaranai Village, Tiruvallur District, our campus balances academic rigor with peaceful natural surroundings, promoting concentration, mental well-being, and scientific innovation.'}
+          </p>
+
+          <div class="facilities-stats-dual">
+            <div style="background: var(--color-bg-alt); padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--color-primary);">
+              <div style="font-weight: 700; color: var(--color-primary-dark); font-size: 1.1rem;">{fOv.lab_count || '15+ Laboratories'}</div>
+              <div style="font-size: 0.85rem; color: var(--color-text-light);">Fully PCI Compliant</div>
+            </div>
+            <div id="hospital" style="background: var(--color-bg-alt); padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--color-secondary);">
+              <div style="font-weight: 700; color: var(--color-secondary); font-size: 1.1rem;">{fOv.hospital_info || 'VMCH Hospital'}</div>
+              <div style="font-size: 0.85rem; color: var(--color-text-light);">On-Campus Clinical Training</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="facilities-hero-card fade-up delay-2">
+          <div class="facilities-hero-img-wrap">
+            <img src={assetUrl(fOv.campus_front_img || 'assets/images/campus-front.jpg')} alt="VEL Pharmacy College Campus Front" class="facilities-hero-img" />
+            <div class="facilities-hero-floating-badge">
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--color-primary); text-transform: uppercase;">{fOv.location_tag || 'Campus Location'}</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-main);">{fOv.location_sub || 'VMCH Campus, Manjankaranai'}</div>
+              </div>
+              <span class="badge-pill badge-gold">Tiruvallur Dist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CORE AMENITIES GRID -->
+  <section class="section section-alt" aria-labelledby="coreAmenitiesTitle">
+    <div class="container">
+      <div class="text-center" style="max-width: 760px; margin: 0 auto 3.5rem;">
+        <span class="section-subtitle">{fAmHdr.subtitle || 'Academic & Living Amenities'}</span>
+        <h2 class="section-title" id="coreAmenitiesTitle">{fAmHdr.title || 'Comprehensive Campus Amenities'}</h2>
+        <p class="section-description">
+          {fAmHdr.description || 'Every essential facility—from smart classrooms and high-speed digital labs to clinical hospital access and separate hostels—is meticulously maintained for student success.'}
+        </p>
+      </div>
+
+      <div class="facilities-amenities-grid">
+        {fAmenities.map((am: any, idx: number) => {
+          const delayClass = idx % 3 === 1 ? 'delay-1' : idx % 3 === 2 ? 'delay-2' : '';
+          return (
+            <div class={`fade-up ${delayClass}`} style="background: #FFFFFF; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); border: 1.5px solid #D6B56D;">
+              <div style="height: 220px; overflow: hidden;">
+                <img src={assetUrl(am.image || 'assets/images/lecture-hall.jpg')} alt={am.title || 'Facility'} style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" />
+              </div>
+              <div style="padding: 1.75rem;">
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--color-primary); background: var(--color-primary-subtle); padding: 0.25rem 0.65rem; border-radius: var(--radius-full); text-transform: uppercase;">
+                  Facility #{idx + 1}
+                </span>
+                <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--color-primary-dark); margin: 0.5rem 0 0.75rem;">
+                  {am.title || ''}
+                </h3>
+                <p style="font-size: 0.925rem; color: var(--color-text-muted); line-height: 1.7;">
+                  {am.desc || ''}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ADVANCED PHARMACEUTICAL LABORATORIES -->
+  <section class="section" id="labs" aria-labelledby="labsTitle">
+    <div class="container">
+      <div class="text-center" style="max-width: 800px; margin: 0 auto 3rem;">
+        <span class="section-subtitle">PCI-Mandated Research Infrastructure</span>
+        <h2 class="section-title" id="labsTitle">Specialized Pharmaceutical Laboratories</h2>
+        <p class="section-description">
+          Hands-on laboratory training is the cornerstone of pharmacy practice. Our laboratories are equipped with calibrated instruments, precision glassware, analytical reagents, and safety stations.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1.5rem;">
+        {fLabs.map((lab: any) => (
+          <div class="fade-up" style="background: #F5F7F4; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-tertiary-light); box-shadow: var(--shadow-sm);">
+            <img src={assetUrl(lab.image || 'assets/images/IMG_0113-1-scaled.jpg')} alt={lab.title || 'Laboratory'} style="width: 100%; height: 200px; object-fit: cover;" />
+            <div style="padding: 1.25rem;">
+              <h4 style="font-size: 1.1rem; color: var(--color-primary-dark); margin-bottom: 0.35rem;">{lab.title || ''}</h4>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted);">{lab.description || ''}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PLACEMENTS @ VISTAS -->
+  <section class="section" id="placements" aria-labelledby="placementsHeading" style="background: #FFFFFF; padding-bottom: 5.5rem;">
+    <div class="container">
+      <div class="facilities-placements-card">
+        <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+          <span style="display: inline-block; background: rgba(255,255,255,0.15); color: #D6B56D; font-size: 0.825rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 0.35rem 1rem; border-radius: var(--radius-full); margin-bottom: 1.25rem;">
+            {fPlace.badge || 'Career Growth & Industry Alignment'}
+          </span>
+          <h2 id="placementsHeading" style="font-family: var(--font-heading); font-size: clamp(1.65rem, 4.5vw, 2.5rem); color: #F5F7F4; margin-bottom: 1.25rem; line-height: 1.2;">
+            {fPlace.title || 'Placements @ VISTAS'}
+          </h2>
+          <p style="font-size: 1.05rem; line-height: 1.8; color: #F5F7F4; margin-bottom: 2rem;">
+            {fPlace.description_1 || 'Vels Institute of Science, Technology and Advanced Studies (VISTAS) is a representation of knowledge and possibilities. It is one of the prestigious, high-grade multidisciplinary Universities in Chennai, securing the highest number of placement offers in the region.'}
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+            <div style="background: rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid rgba(255,255,255,0.15);">
+              <div style="font-size: 2.25rem; font-weight: 800; color: #D6B56D; margin-bottom: 0.25rem;">
+                <span class="count-up" data-target="90">{fPlace.stat_1_val || '90%'}</span>
+              </div>
+              <div style="font-size: 0.9rem; color: #F5F7F4;">{fPlace.stat_1_lbl || 'Assured Placement Support'}</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid rgba(255,255,255,0.15);">
+              <div style="font-size: 2.25rem; font-weight: 800; color: #D6B56D; margin-bottom: 0.25rem;">
+                <span class="count-up" data-target="3000">{fPlace.stat_2_val || '3000+'}</span>
+              </div>
+              <div style="font-size: 0.9rem; color: #F5F7F4;">{fPlace.stat_2_lbl || 'Students Placed Annually'}</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid rgba(255,255,255,0.15);">
+              <div style="font-size: 2.25rem; font-weight: 800; color: #D6B56D; margin-bottom: 0.25rem;">
+                {fPlace.stat_3_val || '₹8.0 LPA'}
+              </div>
+              <div style="font-size: 0.9rem; color: #F5F7F4;">{fPlace.stat_3_lbl || 'Highest Salary Package'}</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid rgba(255,255,255,0.15);">
+              <div style="font-size: 2.25rem; font-weight: 800; color: #D6B56D; margin-bottom: 0.25rem;">
+                {fPlace.stat_4_val || '₹5.0 LPA'}
+              </div>
+              <div style="font-size: 0.9rem; color: #F5F7F4;">{fPlace.stat_4_lbl || 'Average Salary Standard'}</div>
+            </div>
+          </div>
+
+          <p style="font-size: 0.95rem; line-height: 1.7; color: #F5F7F4; margin-bottom: 2rem;">
+            {fPlace.description_2 || 'Being the top-ranked university in Chennai, VISTAS provides comprehensive placement coaching and essential soft-skills training to students.'}
+          </p>
+
+          <a href={linkHref(fPlace.btn_link, '/enquiry')} class="btn" style="background: #D6B56D; color: #1E6A4D; font-weight: 700; border: 1px solid #1E6A4D;">
+            <span>{fPlace.btn_text || 'Apply Now for B.Pharm 2027-28'}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
