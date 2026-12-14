@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { Core } from '@strapi/strapi';
 import { resolveMediaId, syncAssetsToMediaLibrary } from './seed-helpers';
 import { seedStructuredPageContents } from './seed-page-content';
+import { runSyncToFrontend, scheduleSyncToFrontend } from './sync-to-frontend';
 
 async function ensurePublicPermissions(strapi: Core.Strapi) {
   const publicRole = await strapi.db
@@ -641,6 +642,36 @@ export default {
       await ensurePublicPermissions(strapi);
       await ensureAstroApiToken(strapi);
       await seedAll(strapi);
+
+      // Auto-sync CMS content & media changes to frontend/ for Vercel showcase
+      const writeActions = new Set(['create', 'update', 'delete', 'publish', 'unpublish']);
+      strapi.documents.use(async (context, next) => {
+        const result = await next();
+        if (
+          writeActions.has(context.action) &&
+          context.uid.startsWith('api::') &&
+          context.uid !== 'api::enquiry.enquiry' &&
+          context.uid !== 'api::grievance.grievance'
+        ) {
+          scheduleSyncToFrontend(strapi);
+        }
+        return result;
+      });
+
+      strapi.db.lifecycles.subscribe({
+        models: ['plugin::upload.file'],
+        afterCreate() {
+          scheduleSyncToFrontend(strapi);
+        },
+        afterUpdate() {
+          scheduleSyncToFrontend(strapi);
+        },
+        afterDelete() {
+          scheduleSyncToFrontend(strapi);
+        },
+      });
+
+      await runSyncToFrontend(strapi);
     } catch (err) {
       strapi.log.error('Bootstrap seed/media error:', err);
     }

@@ -10,6 +10,7 @@ const STRAPI_API_TOKEN = import.meta.env.STRAPI_API_TOKEN || process.env.STRAPI_
 
 let cachedMediaMap: Map<string, string> | null = null;
 let cachedMediaExpires = 0;
+let strapiReachable = true;
 
 export async function getStrapiMediaMap(): Promise<Map<string, string>> {
   const now = Date.now();
@@ -41,7 +42,9 @@ export function assetUrl(input?: string | { url?: string } | null): string {
     path = 'assets/videos/vmch-campus-hero.mp4';
   }
   if (/^https?:\/\//i.test(path)) return path;
-  if (path.startsWith('/uploads/')) return `${STRAPI_PUBLIC_URL}${path}`;
+  if (path.startsWith('/uploads/')) {
+    return strapiReachable ? `${STRAPI_PUBLIC_URL}${path}` : `/assets${path}`;
+  }
 
   // If Strapi Media Map is cached, resolve any assets/... path to its Strapi /uploads/... URL
   if (cachedMediaMap) {
@@ -81,8 +84,10 @@ export async function strapiFetch<T>(endpoint: string, init?: RequestInit): Prom
     clearTimeout(timer);
 
     if (!res.ok) return null;
+    strapiReachable = true;
     return (await res.json()) as T;
   } catch {
+    strapiReachable = false;
     return null;
   }
 }
@@ -145,7 +150,7 @@ export async function getHomePageData(): Promise<Record<string, any>> {
         : undefined,
     };
   }
-  return {};
+  return (pagesFallback as any).home || {};
 }
 
 export async function getEvents(): Promise<any[]> {
@@ -181,7 +186,7 @@ export async function getStudentCornerPageData(): Promise<Record<string, any>> {
         : undefined,
     };
   }
-  return {};
+  return (pagesFallback as any).student_corner || {};
 }
 
 export async function getPageContent<T = Record<string, any>>(pageKey: string): Promise<T> {
