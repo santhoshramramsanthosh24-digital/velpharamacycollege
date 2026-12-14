@@ -187,6 +187,7 @@ export async function getStudentCornerPageData(): Promise<Record<string, any>> {
 export async function getPageContent<T = Record<string, any>>(pageKey: string): Promise<T> {
   await getStrapiMediaMap();
   const fb = ((pagesFallback as any)[pageKey] || {}) as any;
+  let result: Record<string, any> = fb;
 
   if (pageKey === 'about_us') {
     const res = await strapiFetch<{ data?: any }>(
@@ -194,7 +195,7 @@ export async function getPageContent<T = Record<string, any>>(pageKey: string): 
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: { title: d.banner_title, subtitle: d.banner_subtitle, image: d.banner_image_media?.url || d.banner_image },
         welcome: { subtitle: d.welcome_subtitle, title: d.welcome_title, paragraph_1: d.welcome_paragraph_1, paragraph_2: d.welcome_paragraph_2, paragraph_3: d.welcome_paragraph_3 },
@@ -205,17 +206,15 @@ export async function getPageContent<T = Record<string, any>>(pageKey: string): 
         principal_address: { subtitle: d.principal_subtitle, title: d.principal_title, description: d.principal_description, image: d.principal_image_media?.url || d.principal_image, name: d.principal_name, qualification: d.principal_qualification, designation: d.principal_designation, department: d.principal_department, experience: d.principal_experience, quote: d.principal_quote },
         sister_institutions: { subtitle: d.sisters_subtitle, title: d.sisters_title, description: d.sisters_description, list: d.sister_institutions || fb.sister_institutions?.list, vistas_schools: d.vistas_schools || fb.sister_institutions?.vistas_schools },
         cta_banner: { title: d.cta_title, subtitle: d.cta_subtitle, btn1_text: d.cta_btn1_text, btn1_link: d.cta_btn1_link, btn2_text: d.cta_btn2_text, btn2_link: d.cta_btn2_link },
-      } as T;
+      };
     }
-  }
-
-  if (pageKey === 'leadership') {
+  } else if (pageKey === 'leadership') {
     const res = await strapiFetch<{ data?: any }>(
       '/leadership-page?populate[banner_image_media]=true&populate[leaders][populate][image_media]=true&populate[gov_cards]=true'
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: { title: d.banner_title, subtitle: d.banner_subtitle, image: d.banner_image_media?.url || d.banner_image },
         section_header: { subtitle: d.header_subtitle, title: d.header_title, description: d.header_description },
@@ -229,18 +228,16 @@ export async function getPageContent<T = Record<string, any>>(pageKey: string): 
         })),
         governance_philosophy: { subtitle: d.gov_subtitle, title: d.gov_title, description: d.gov_description, cards: d.gov_cards || [] },
         cta_banner: { title: d.cta_title, subtitle: d.cta_subtitle, btn1_text: d.cta_btn1_text, btn1_link: d.cta_btn1_link, btn2_text: d.cta_btn2_text, btn2_link: d.cta_btn2_link },
-      } as T;
+      };
     }
-  }
-
-  if (pageKey === 'courses') {
+  } else if (pageKey === 'courses') {
     await getStrapiMediaMap();
     const res = await strapiFetch<{ data?: any }>(
       '/courses-page?populate[banner_image_media]=true&populate[overview_image_media]=true&populate[syllabus_pdf]=true&populate[cta_collage_images]=true&populate[proposed_courses]=true&populate[semester_outline]=true'
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: { badge: d.banner_badge, title: d.banner_title, subtitle: d.banner_subtitle, image: d.banner_image_media?.url || d.banner_image },
         syllabus_pdf_url: d.syllabus_pdf?.url ? assetUrl(d.syllabus_pdf.url) : assetUrl('assets/docs/B.Pharm_Syllabus_2026_NEP2020.pdf'),
@@ -251,17 +248,15 @@ export async function getPageContent<T = Record<string, any>>(pageKey: string): 
         semester_outline: d.semester_outline || [],
         eligibility: { subtitle: d.eligibility_subtitle, title: d.eligibility_title, hsc_requirement: d.eligibility_hsc_requirement, lateral_entry: d.eligibility_lateral_entry },
         cta_banner: { badge: d.cta_badge, title: d.cta_title, subtitle: d.cta_subtitle, btn1_text: d.cta_btn1_text, btn1_link: d.cta_btn1_link, btn2_text: d.cta_btn2_text, btn2_link: d.cta_btn2_link },
-      } as T;
+      };
     }
-  }
-
-  if (pageKey === 'facilities') {
+  } else if (pageKey === 'facilities') {
     const res = await strapiFetch<{ data?: any }>(
       '/facilities-page?populate[banner_image_media]=true&populate[overview_campus_front_img_media]=true&populate[amenities][populate][image_media]=true&populate[specialized_labs][populate][image_media]=true'
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: { title: d.banner_title, subtitle: d.banner_subtitle, image: d.banner_image_media?.url || d.banner_image },
         overview: { subtitle: d.overview_subtitle, title: d.overview_title, description_1: d.overview_description_1, description_2: d.overview_description_2, lab_count: d.overview_lab_count, hospital_info: d.overview_hospital_info, campus_front_img: d.overview_campus_front_img_media?.url || d.overview_campus_front_img, location_tag: d.overview_location_tag, location_sub: d.overview_location_sub },
@@ -269,34 +264,30 @@ export async function getPageContent<T = Record<string, any>>(pageKey: string): 
         amenities: (d.amenities || []).map((a: any) => ({ title: a.title, desc: a.desc, image: a.image_media?.url || a.image })),
         specialized_labs: (d.specialized_labs || []).map((l: any) => ({ title: l.title, description: l.desc, image: l.image_media?.url || l.image })),
         placements: { badge: d.placements_badge, title: d.placements_title, description_1: d.placements_description_1, stat_1_val: d.placements_stat_1_val, stat_1_lbl: d.placements_stat_1_lbl, stat_2_val: d.placements_stat_2_val, stat_2_lbl: d.placements_stat_2_lbl, stat_3_val: d.placements_stat_3_val, stat_3_lbl: d.placements_stat_3_lbl, stat_4_val: d.placements_stat_4_val, stat_4_lbl: d.placements_stat_4_lbl, description_2: d.placements_description_2, btn_text: d.placements_btn_text, btn_link: d.placements_btn_link },
-      } as T;
+      };
     }
-  }
-
-  if (pageKey === 'anti_ragging') {
+  } else if (pageKey === 'anti_ragging') {
     const res = await strapiFetch<{ data?: any }>(
       '/anti-ragging-page?populate[banner_image_media]=true&populate[policy_consequences]=true&populate[cells][populate][doc_pdf]=true'
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: { title: d.banner_title, subtitle: d.banner_subtitle, image: d.banner_image_media?.url || d.banner_image },
         helpline: { national_tollfree: d.national_tollfree, national_portal: d.national_portal, campus_cell: d.campus_cell },
         policy: { subtitle: d.policy_subtitle, title: d.policy_title, quote: d.policy_quote, p1: d.policy_p1, p2: d.policy_p2, consequences: (d.policy_consequences || []).map((c: any) => c.text) },
         cells: (d.cells || []).map((c: any) => ({ badge: c.badge, title: c.title, desc: c.desc, color: c.color, doc_link: c.doc_pdf?.url || c.doc_link })),
         report_section: { subtitle: d.report_subtitle, title: d.report_title, description: d.report_description },
-      } as T;
+      };
     }
-  }
-
-  if (pageKey === 'contact_us') {
+  } else if (pageKey === 'contact_us') {
     const res = await strapiFetch<{ data?: any }>(
       '/contact-page?populate[banner_image_media]=true&populate[commute_cards]=true'
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: { title: d.banner_title, subtitle: d.banner_subtitle, image: d.banner_image_media?.url || d.banner_image },
         section_header: { subtitle: d.header_subtitle, title: d.header_title, description: d.header_description },
@@ -306,41 +297,34 @@ export async function getPageContent<T = Record<string, any>>(pageKey: string): 
         hours_card: { title: d.hours_title, weekday: d.hours_weekday, saturday: d.hours_saturday, sunday: d.hours_sunday, badge: d.hours_badge },
         map: { title: d.map_title, subtitle: d.map_subtitle, embed_url: d.map_embed_url, gps: d.map_gps, direction_link: d.map_direction_link },
         commute: { subtitle: d.commute_subtitle, title: d.commute_title, description: d.commute_description, cards: d.commute_cards || [] },
-      } as T;
+      };
     }
-  }
-
-  if (pageKey === 'enquiry') {
+  } else if (pageKey === 'enquiry') {
     const res = await strapiFetch<{ data?: any }>(
       '/enquiry-page?populate[banner_image_media]=true&populate[why_apply_items]=true'
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: { title: d.banner_title, subtitle: d.banner_subtitle, image: d.banner_image_media?.url || d.banner_image },
         intro: { badge_pill: d.intro_badge_pill, title: d.intro_title, description: d.intro_description },
         helpdesk: { phone: d.helpdesk_phone, hours: d.helpdesk_hours },
         why_apply: { title: d.why_apply_title, items: d.why_apply_items || [] },
-      } as T;
+      };
     }
-  }
-
-  if (pageKey === 'home_page' || pageKey === 'home') {
+  } else if (pageKey === 'home_page' || pageKey === 'home') {
     const homeData = await getHomePageData();
     if (homeData && Object.keys(homeData).length > 0) {
-      return { ...fb, ...homeData } as T;
+      result = { ...fb, ...homeData };
     }
-    return fb as T;
-  }
-
-  if (pageKey === 'faculties_page') {
+  } else if (pageKey === 'faculties_page') {
     const res = await strapiFetch<{ data?: any }>(
       '/faculties-page?populate[banner_image_media]=true'
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: {
           badge: d.banner_badge || fb.banner?.badge,
@@ -353,17 +337,15 @@ export async function getPageContent<T = Record<string, any>>(pageKey: string): 
           title: d.intro_title || fb.intro?.title,
           description: d.intro_description || fb.intro?.description,
         },
-      } as T;
+      };
     }
-  }
-
-  if (pageKey === 'highlights') {
+  } else if (pageKey === 'highlights') {
     const res = await strapiFetch<{ data?: any }>(
       '/highlights-page?populate[banner_image_media]=true'
     );
     if (res?.data) {
       const d = res.data;
-      return {
+      result = {
         ...fb,
         banner: {
           title: d.banner_title || fb.banner?.title,
@@ -374,11 +356,11 @@ export async function getPageContent<T = Record<string, any>>(pageKey: string): 
           title: d.intro_title || fb.intro?.title,
           subtitle: d.intro_subtitle || fb.intro?.subtitle,
         },
-      } as T;
+      };
     }
   }
 
-  return applyPageContentSections(pageKey, fb) as Promise<T>;
+  return applyPageContentSections(pageKey, result) as Promise<T>;
 }
 
 async function applyPageContentSections(pageKey: string, base: Record<string, any>): Promise<Record<string, any>> {
@@ -398,6 +380,13 @@ async function applyPageContentSections(pageKey: string, base: Record<string, an
         ...(s.title ? { title: s.title } : {}),
         ...(s.subtitle ? { subtitle: s.subtitle } : {}),
         ...(s.image?.url ? { image: s.image.url } : {}),
+      };
+    } else if (k === 'legacy' || k === 'overview' || k === 'principal_address') {
+      out[k] = {
+        ...(out[k] || {}),
+        ...(s.subtitle ? { subtitle: s.subtitle } : {}),
+        ...(s.title ? { title: s.title } : {}),
+        ...(s.image?.url ? { image: s.image.url, campus_front_img: s.image.url } : {}),
       };
     } else if (k === 'intro' || k === 'vision' || k === 'mission') {
       out[k] = {
