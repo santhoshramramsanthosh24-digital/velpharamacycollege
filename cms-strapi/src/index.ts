@@ -630,7 +630,7 @@ async function seedAll(strapi: Core.Strapi) {
 export default {
   register() {
     process.on('uncaughtException', (err: NodeJS.ErrnoException) => {
-      if (err?.code === 'ECONNRESET' || err?.code === 'EPIPE') {
+      if (err?.code === 'ECONNRESET' || err?.code === 'EPIPE' || err?.code === 'ECONNABORTED') {
         return;
       }
       throw err;
