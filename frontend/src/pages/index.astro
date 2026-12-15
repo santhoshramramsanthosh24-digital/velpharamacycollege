@@ -627,36 +627,151 @@ const customSchema = {
     </div>
   </section>
 
-  <!-- PLACEMENTS & CAREER OUTCOMES -->
-  <section class="section" aria-labelledby="placementTitle">
+  <!-- PLACEMENTS & CAREER ADVANCEMENT CELL -->
+  <section class="section vpc-placements-showcase" aria-labelledby="placementTitle">
     <div class="container">
-      <div class="placements-banner">
-        <div class="motion-from-left">
-          <span class="section-subtitle">{placements.subtitle || 'Career Opportunities'}</span>
-          <h2 class="section-title" id="placementTitle" style="text-align: left; margin-bottom: 1rem;">
-            {placements.title || 'Placements @ VISTAS Network'}
-          </h2>
-          <p style="color: var(--color-text-muted); line-height: 1.7; margin-bottom: 1.5rem;">{placements.desc_p1 || ''}</p>
-          <p style="color: var(--color-text-muted); line-height: 1.7;">{placements.desc_p2 || ''}</p>
+      <!-- Header Row -->
+      <div class="vp-header-row">
+        <div class="vp-header-text">
+          <span class="vp-eyebrow">{placements.subtitle || 'CAREER ADVANCEMENT CELL'}</span>
+          <h2 class="vp-title" id="placementTitle">{placements.title || 'Placements'}</h2>
+          <p class="vp-subtitle">
+            {placements.desc_p1 || 'Records, recruiting partners, career pathways, and the clinical & industrial training that prepares B.Pharm graduates for top healthcare roles.'}
+          </p>
+        </div>
+        <a href="/facilities#placements" class="vp-btn-explore">
+          <span>Explore placements</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+        </a>
+      </div>
+
+      <!-- Sub-section 1: Placement Highlights (5-column metric row) -->
+      <div class="vp-block">
+        <h3 class="vp-subhead">Placement Highlights</h3>
+        <div class="vp-stats-row">
+          <div class="vp-stat-item">
+            <div class="vp-stat-val"><span class="count-up" data-target={Number(placements.stat_2_num || 3000)}>{placements.stat_2_num || '3,000+'}</span></div>
+            <div class="vp-stat-lbl">{placements.stat_2_label || 'Students in VISTAS placement network'}</div>
+          </div>
+          <div class="vp-stat-item">
+            <div class="vp-stat-val">{placements.stat_1_num || '90%+'}</div>
+            <div class="vp-stat-lbl">{placements.stat_1_label || 'Assured placement support'}</div>
+          </div>
+          <div class="vp-stat-item">
+            <div class="vp-stat-val">{placements.stat_3_num || '8 LPA'}</div>
+            <div class="vp-stat-lbl">{placements.stat_3_label || 'Highest package'}</div>
+          </div>
+          <div class="vp-stat-item">
+            <div class="vp-stat-val">{placements.stat_4_num || '5 LPA'}</div>
+            <div class="vp-stat-lbl">{placements.stat_4_label || 'Average package'}</div>
+          </div>
+          <div class="vp-stat-item">
+            <div class="vp-stat-val">50+</div>
+            <div class="vp-stat-lbl">Pharma &amp; hospital recruiters</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-section 2: Career & Placement Pathways (4-card row + arrows) -->
+      <div class="vp-block">
+        <h3 class="vp-subhead">Career &amp; Placement Pathways</h3>
+        <div class="vp-cards-track" id="vpCardsTrack">
+          <div class="vp-offer-card vp-offer-dark">
+            <div class="vp-offer-top">
+              <span class="vp-offer-tag">CLINICAL PHARMACY</span>
+              <span class="vp-offer-college">VEL PHARMACY COLLEGE</span>
+            </div>
+            <div class="vp-offer-body">
+              <h4>Hospital &amp; Clinical Pharmacist</h4>
+              <p>Direct bedside ward rounds, prescription audit &amp; therapeutic drug monitoring at 300+ bed VMCH Hospital.</p>
+            </div>
+            <div class="vp-offer-pkg">VMCH Teaching Hospital</div>
+          </div>
+
+          <div class="vp-offer-card vp-offer-cream">
+            <div class="vp-offer-top">
+              <span class="vp-offer-tag">R&amp;D &amp; FORMULATION</span>
+              <span class="vp-offer-college">VISTAS NETWORK</span>
+            </div>
+            <div class="vp-offer-body">
+              <h4>Formulation &amp; Quality Control</h4>
+              <p>Hands-on expertise in pilot tablet manufacturing, HPLC assay, dissolution &amp; GMP quality assurance.</p>
+            </div>
+            <div class="vp-offer-pkg">Up to ₹8 LPA</div>
+          </div>
+
+          <div class="vp-offer-card vp-offer-green">
+            <div class="vp-offer-top">
+              <span class="vp-offer-tag">PHARMACOVIGILANCE</span>
+              <span class="vp-offer-college">GLOBAL PHARMA</span>
+            </div>
+            <div class="vp-offer-body">
+              <h4>Regulatory &amp; Drug Safety</h4>
+              <p>Clinical trial data management, CDSCO/USFDA dossier preparation &amp; medical affairs roles.</p>
+            </div>
+            <div class="vp-offer-pkg">₹4.5 – 6.5 LPA</div>
+          </div>
+
+          <div class="vp-offer-card vp-offer-cream">
+            <div class="vp-offer-top">
+              <span class="vp-offer-tag">AI &amp; CADD</span>
+              <span class="vp-offer-college">IN-SILICO LAB</span>
+            </div>
+            <div class="vp-offer-body">
+              <h4>Computational Drug Design</h4>
+              <p>NEP 2020 Python, Machine Learning &amp; molecular docking specialization for biotech &amp; CRO firms.</p>
+            </div>
+            <div class="vp-offer-pkg">Industry-Ready Track</div>
+          </div>
         </div>
 
-        <div class="placement-stats-grid motion-from-right delay-1">
-          <div class="stat-box">
-            <div class="stat-number">{placements.stat_1_num || '90%'}</div>
-            <div class="stat-label">{placements.stat_1_label || 'Assured Placements'}</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-number count-up" data-target={Number(placements.stat_2_num || 3000)}>{placements.stat_2_num || '3000'}</div>
-            <div class="stat-label">{placements.stat_2_label || 'Students in Annual Placement'}</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-number">{placements.stat_3_num || '8 LPA'}</div>
-            <div class="stat-label">{placements.stat_3_label || 'Highest Package'}</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-number">{placements.stat_4_num || '5 LPA'}</div>
-            <div class="stat-label">{placements.stat_4_label || 'Standard / Average Package'}</div>
-          </div>
+        <div class="vp-track-arrows">
+          <button type="button" class="vp-arrow-btn" id="vpTrackPrev" aria-label="Scroll pathways left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <button type="button" class="vp-arrow-btn" id="vpTrackNext" aria-label="Scroll pathways right">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-section 3: Our Recruiting Partners -->
+      <div class="vp-block">
+        <h3 class="vp-subhead">Our Recruiting Partners</h3>
+        <div class="vp-partners-strip">
+          {[
+            'Sun Pharma',
+            'Cipla',
+            "Dr. Reddy's",
+            'Apollo Pharmacy',
+            'Biocon',
+            'Lupin',
+            'Zydus Lifesciences',
+            'Pfizer',
+            'Aurobindo Pharma',
+            'VMCH Hospital',
+          ].map((partner) => (
+            <div class="vp-partner-pill">{partner}</div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Sub-section 4: Student Achievers & Campus Training -->
+      <div class="vp-block" style="margin-bottom: 0;">
+        <h3 class="vp-subhead">Student Achievers &amp; Training</h3>
+        <div class="vp-achievers-grid">
+          <a href="/facilities#hospital" class="vp-achiever-card">
+            <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VMCH Hospital Clinical Immersion" loading="lazy" />
+            <div class="vp-achiever-cap">VMCH Hospital Immersion</div>
+          </a>
+          <a href="/facilities#labs" class="vp-achiever-card">
+            <img src={assetUrl('assets/images/research-lab-modern.jpg')} alt="Central Analytical & R&D Labs" loading="lazy" />
+            <div class="vp-achiever-cap">Analytical &amp; R&amp;D Labs</div>
+          </a>
+          <a href="/highlights" class="vp-achiever-card">
+            <img src={assetUrl('assets/images/seminar-hall.jpg')} alt="Industry Workshops & Placement Drives" loading="lazy" />
+            <div class="vp-achiever-cap">Placement &amp; Career Drives</div>
+          </a>
         </div>
       </div>
     </div>
@@ -762,6 +877,15 @@ const customSchema = {
             autoTimer = setInterval(() => showSlide(currentIdx + 1), 6000);
           }
         });
+      }
+
+      // Placements Pathways Horizontal Scroll Arrows
+      const vpTrack = document.getElementById('vpCardsTrack');
+      const vpPrev = document.getElementById('vpTrackPrev');
+      const vpNext = document.getElementById('vpTrackNext');
+      if (vpTrack) {
+        if (vpPrev) vpPrev.addEventListener('click', () => vpTrack.scrollBy({ left: -300, behavior: 'smooth' }));
+        if (vpNext) vpNext.addEventListener('click', () => vpTrack.scrollBy({ left: 300, behavior: 'smooth' }));
       }
 
       // More Questions FAQ Toggle
