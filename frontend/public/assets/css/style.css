@@ -8771,3 +8771,30 @@ iframe {
     justify-content: center;
   }
 }
+
+.vp-flyer-card {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #FFFFFF;
+  border: 1.5px solid #D6B56D;
+  box-shadow: 0 6px 18px rgba(30, 106, 77, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vp-flyer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(30, 106, 77, 0.14);
+}
+
+.vp-flyer-card img,
+.vp-achiever-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+.vp-achiever-card {
+  min-height: 200px;
+}
