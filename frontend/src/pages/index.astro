@@ -360,138 +360,88 @@ const customSchema = {
     </div>
   </section>
 
-  <!-- UPCOMING EVENTS & INSTITUTIONAL HIGHLIGHTS -->
-  <section class="section section-alt events-highlights-section" id="events-highlights" aria-labelledby="eventsHighlightsTitle">
+  <!-- CAMPUS PULSE: HIGHLIGHTS CAROUSEL & UPCOMING EVENTS -->
+  <section class="section campus-pulse-section" id="events-highlights" aria-labelledby="eventsHighlightsTitle">
     <span id="announcements" class="anchor-target" aria-hidden="true" style="position: absolute; top: -80px;"></span>
     <span id="highlights-anchor" class="anchor-target" aria-hidden="true" style="position: absolute; top: -80px;"></span>
-    <div class="container-wide">
-      <div class="section-header fade-up">
-        <span class="section-subtitle">{eventsHighlights.subtitle || 'Campus Life & Key Milestones'}</span>
-        <h2 class="section-title" id="eventsHighlightsTitle">{eventsHighlights.title || 'Upcoming Events & Institutional Highlights'}</h2>
-        <p class="section-description">
-          {eventsHighlights.description || 'Stay connected with upcoming academic conferences, hands-on clinical workshops, and premier institutional achievements shaping pharmaceutical education at VEL Pharmacy College.'}
-        </p>
-        <div style="margin-top: 1.25rem; width: 100%; display: flex; justify-content: center;">
-          <a href="/highlights" class="btn btn-primary" style="padding: 0.6rem 1.45rem; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.45rem;">
-            <span>View All Notifications &amp; Circulars</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6" /></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="events-highlights-grid">
-        <!-- LEFT COLUMN: UPCOMING EVENTS -->
-        <div class="eh-col-box events-col motion-from-left">
-          <div class="eh-col-header">
-            <div class="eh-col-title-group">
-              <div class="eh-col-icon events-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-              </div>
-              <div>
-                <h3 class="eh-col-title">{eventsHighlights.events_title || 'Upcoming Events'}</h3>
-              </div>
-            </div>
-
-            <div class="eh-scroll-controls">
-              <span class="eh-live-badge" title="Auto-scrolling list. Hover cursor to pause.">
-                <span class="eh-live-dot" aria-hidden="true"></span>
-                <span class="eh-live-text">Live Scroll</span>
-              </span>
-              <button type="button" class="eh-ctrl-btn" id="ehScrollPrevBtn" aria-label="Scroll to previous event" title="Previous event">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
-              </button>
-              <button type="button" class="eh-ctrl-btn" id="ehScrollNextBtn" aria-label="Scroll to next event" title="Next event">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-              <button type="button" class="eh-ctrl-btn" id="ehScrollPlayPauseBtn" aria-label="Pause or resume auto-scroll" title="Pause / Play auto-scroll">
-                <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </button>
-            </div>
+    <div class="container">
+      <div class="campus-pulse-grid">
+        <!-- LEFT COLUMN: HIGHLIGHTS CAROUSEL -->
+        <div class="cp-highlights-col">
+          <div class="cp-left-header">
+            <span class="cp-eyebrow-light">{eventsHighlights.subtitle || 'CAMPUS PULSE'}</span>
+            <h2 class="cp-heading-light" id="eventsHighlightsTitle">{eventsHighlights.highlights_title || 'VPC Highlights'}</h2>
+            <p class="cp-desc-light">
+              {eventsHighlights.description || 'Recently completed events, achievements, conferences, workshops, celebrations, and other significant activities across VEL Pharmacy College.'}
+            </p>
           </div>
 
-          <div class="eh-events-scroll-viewport" id="ehEventsScrollViewport">
-            <div class="eh-events-list" id="ehEventsList">
-              {activeUpcomingEvents.map((ev: any) => (
-                <a href={linkHref(ev.link, '/enquiry')} class="eh-event-card" data-event-date={ev.date || ''} title={ev.title}>
-                  <div class="eh-date-badge">
-                    <span class="eh-date-month">{ev.month}</span>
-                    <span class="eh-date-day">{ev.day}</span>
-                    <span class="eh-date-year">{ev.year}</span>
-                  </div>
-                  <div class="eh-event-body">
-                    <span class={`eh-tag-pill ${ev.category_color || 'blue'}`}>{ev.category}</span>
-                    <h4 class="eh-event-title">{ev.title}</h4>
-                    <div class="eh-event-meta">
-                      <span class="eh-meta-item">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                        {ev.time}
-                      </span>
-                      <span class="eh-meta-item">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                        {ev.venue}
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN: HIGHLIGHTS -->
-        <div class="eh-col-box highlights-col motion-from-right delay-1" id="highlights">
-          <div class="eh-col-header">
-            <div class="eh-col-title-group">
-              <div class="eh-col-icon highlights-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-              </div>
-              <div>
-                <h3 class="eh-col-title">{eventsHighlights.highlights_title || 'College Highlights'}</h3>
-              </div>
-            </div>
-            <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
-              <span class="eh-col-badge badge-gold">{eventsHighlights.highlights_badge || 'Institutional Prestige'}</span>
-            </div>
-          </div>
-
-          <div class="eh-highlights-scroll-viewport eh-scroll-styled" id="ehHighlightsScrollViewport">
-            <div class="eh-highlights-list" id="ehHighlightsList">
-              {allHighlights.map((hl: any) => (
+          <div class="cp-highlight-card" id="vpcHighlightsCarousel">
+            <div class="cp-hl-media">
+              {allHighlights.map((hl: any, hIdx: number) => (
                 <a
                   href={`/highlights#${hl.slug || ''}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class={`eh-highlight-card ${hl.is_transferred_event ? 'transferred-event-card' : ''}`}
-                  title={hl.title}
+                  class={`cp-hl-slide-img ${hIdx === 0 ? 'is-active' : ''}`}
+                  data-hl-index={hIdx}
+                  aria-hidden={hIdx !== 0 ? 'true' : 'false'}
                 >
-                  <div class={`eh-hl-image-wrap ${hl.is_transferred_event ? 'img-transferred' : ''}`}>
-                    <img src={resolveHighlightImg(hl)} alt={hl.title} class="eh-hl-thumb-img" loading="lazy" width="76" height="76" />
-                  </div>
-                  <div class="eh-hl-body">
-                    <div class="eh-hl-badge-row">
-                      <span class={`eh-hl-badge ${hl.is_transferred_event ? 'badge-concluded' : ''}`}>{hl.badge}</span>
-                      <span class="eh-hl-category">{hl.tag}</span>
-                    </div>
-                    <h4 class="eh-hl-title">{hl.title}</h4>
-                    <p class="eh-hl-desc">{hl.desc}</p>
-                  </div>
+                  <img src={resolveHighlightImg(hl)} alt={hl.title || 'Highlight'} loading={hIdx === 0 ? 'eager' : 'lazy'} />
                 </a>
               ))}
+              <div class="cp-hl-arrows">
+                <button type="button" class="cp-arrow-btn" id="vpcHlPrev" aria-label="Previous highlight">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+                </button>
+                <button type="button" class="cp-arrow-btn" id="vpcHlNext" aria-label="Next highlight">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="cp-hl-body">
+              {allHighlights.map((hl: any, hIdx: number) => (
+                <div class={`cp-hl-slide-text ${hIdx === 0 ? 'is-active' : ''}`} data-hl-index={hIdx}>
+                  <div class="cp-hl-date">{hl.badge || hl.tag || 'Institutional Highlight'}</div>
+                  <h3 class="cp-hl-title">
+                    <a href={`/highlights#${hl.slug || ''}`}>{hl.title || ''}</a>
+                  </h3>
+                  <p class="cp-hl-desc">{hl.desc || hl.summary || ''}</p>
+                </div>
+              ))}
+
+              <div class="cp-hl-footer">
+                <a href="/highlights" class="cp-btn-view-all">
+                  <span>View All Highlights</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                </a>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div class="eh-action-box">
-            <a href="/highlights" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: 0.5rem;" title="View Highlights">
-              <span>View Highlights &rarr;</span>
-            </a>
+        <!-- RIGHT COLUMN: UPCOMING EVENTS -->
+        <div class="cp-events-card">
+          <div class="cp-events-header">
+            <span class="cp-eyebrow-gold">UPCOMING EVENTS</span>
+            <h2 class="cp-heading-dark">{eventsHighlights.events_title || "What's Next at VEL Pharmacy College"}</h2>
+          </div>
+
+          <div class="cp-events-list">
+            {activeUpcomingEvents.slice(0, 5).map((ev: any) => (
+              <a href={linkHref(ev.link, '/enquiry')} class="cp-event-row" data-event-date={ev.date || ''} title={ev.title}>
+                <div class="cp-date-box">
+                  <span class="cp-date-day">{ev.day}</span>
+                  <span class="cp-date-mon">{ev.month}</span>
+                  <span class="cp-date-yr">{ev.year}</span>
+                </div>
+                <div class="cp-event-info">
+                  <h3 class="cp-event-title">{ev.title}</h3>
+                  <p class="cp-event-desc">
+                    {ev.description || [ev.category, ev.time, ev.venue].filter(Boolean).join(' • ')}
+                  </p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -779,69 +729,38 @@ const customSchema = {
 
   <script is:inline>
     document.addEventListener('DOMContentLoaded', function () {
-      // Auto-scroll Upcoming Events
-      const viewport = document.getElementById('ehEventsScrollViewport');
-      const list = document.getElementById('ehEventsList');
-      if (viewport && list) {
-        const playPauseBtn = document.getElementById('ehScrollPlayPauseBtn');
-        const prevBtn = document.getElementById('ehScrollPrevBtn');
-        const nextBtn = document.getElementById('ehScrollNextBtn');
-        const iconPause = playPauseBtn ? playPauseBtn.querySelector('.icon-pause') : null;
-        const iconPlay = playPauseBtn ? playPauseBtn.querySelector('.icon-play') : null;
-        const liveBadge = document.querySelector('.eh-live-badge');
+      // VPC Highlights Carousel
+      const hlCarousel = document.getElementById('vpcHighlightsCarousel');
+      if (hlCarousel) {
+        const imgSlides = hlCarousel.querySelectorAll('.cp-hl-slide-img');
+        const txtSlides = hlCarousel.querySelectorAll('.cp-hl-slide-text');
+        const prevBtn = document.getElementById('vpcHlPrev');
+        const nextBtn = document.getElementById('vpcHlNext');
+        let currentIdx = 0;
+        const total = imgSlides.length;
 
-        let isPaused = false;
-        const scrollSpeed = 0.65;
-        const cards = list.querySelectorAll('.eh-event-card');
-        if (cards.length >= 2) {
-          list.insertAdjacentHTML('beforeend', list.innerHTML);
+        function showSlide(idx) {
+          if (total <= 0) return;
+          currentIdx = (idx + total) % total;
+          imgSlides.forEach((el, i) => {
+            el.classList.toggle('is-active', i === currentIdx);
+            el.setAttribute('aria-hidden', i === currentIdx ? 'false' : 'true');
+          });
+          txtSlides.forEach((el, i) => {
+            el.classList.toggle('is-active', i === currentIdx);
+          });
         }
-        function getHalfHeight() { return list.scrollHeight / 2; }
-        function autoScrollLoop() {
-          if (!isPaused) {
-            viewport.scrollTop += scrollSpeed;
-            const halfHeight = getHalfHeight();
-            if (halfHeight > 0 && viewport.scrollTop >= halfHeight) viewport.scrollTop = 0;
+
+        if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentIdx - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentIdx + 1));
+
+        let autoTimer = total > 1 ? setInterval(() => showSlide(currentIdx + 1), 6000) : null;
+        hlCarousel.addEventListener('mouseenter', () => { if (autoTimer) clearInterval(autoTimer); });
+        hlCarousel.addEventListener('mouseleave', () => {
+          if (total > 1) {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => showSlide(currentIdx + 1), 6000);
           }
-          requestAnimationFrame(autoScrollLoop);
-        }
-        requestAnimationFrame(autoScrollLoop);
-
-        const eventsCol = document.querySelector('.eh-col-box.events-col');
-        if (eventsCol) {
-          eventsCol.addEventListener('mouseenter', function () { isPaused = true; if (liveBadge) liveBadge.style.opacity = '0.6'; });
-          eventsCol.addEventListener('mouseleave', function () {
-            if (!playPauseBtn || !playPauseBtn.classList.contains('manual-paused')) { isPaused = false; if (liveBadge) liveBadge.style.opacity = '1'; }
-          });
-          eventsCol.addEventListener('touchstart', function () { isPaused = true; }, { passive: true });
-          eventsCol.addEventListener('touchend', function () {
-            setTimeout(function () { if (!playPauseBtn || !playPauseBtn.classList.contains('manual-paused')) isPaused = false; }, 3000);
-          }, { passive: true });
-        }
-
-        if (playPauseBtn) {
-          playPauseBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (isPaused) {
-              isPaused = false; playPauseBtn.classList.remove('manual-paused');
-              if (iconPause) iconPause.style.display = 'block';
-              if (iconPlay) iconPlay.style.display = 'none';
-              if (liveBadge) liveBadge.style.opacity = '1';
-            } else {
-              isPaused = true; playPauseBtn.classList.add('manual-paused');
-              if (iconPause) iconPause.style.display = 'none';
-              if (iconPlay) iconPlay.style.display = 'block';
-              if (liveBadge) liveBadge.style.opacity = '0.5';
-            }
-          });
-        }
-        if (prevBtn) prevBtn.addEventListener('click', function (e) {
-          e.preventDefault(); viewport.scrollBy({ top: -110, behavior: 'smooth' });
-          if (viewport.scrollTop <= 0) viewport.scrollTop = getHalfHeight();
-        });
-        if (nextBtn) nextBtn.addEventListener('click', function (e) {
-          e.preventDefault(); viewport.scrollBy({ top: 110, behavior: 'smooth' });
-          if (viewport.scrollTop >= getHalfHeight()) viewport.scrollTop = 0;
         });
       }
 
