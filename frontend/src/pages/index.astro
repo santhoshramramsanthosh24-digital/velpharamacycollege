@@ -243,70 +243,101 @@ const customSchema = {
   canonicalUrl="https://velpharmacycollege.com/"
   customSchema={customSchema}
 >
-  <!-- CINEMATIC COLLEGE VIDEO HERO -->
-  <section class="cinema-hero" id="heroSection" aria-label="VEL Pharmacy College Admissions 2027–2028">
-    <div class="cinema-hero-media">
-      <video class="cinema-video" id="collegeVideoPlayer" autoplay muted loop playsinline preload="metadata" poster={heroImg}>
-        <source src={heroVideo} type="video/mp4" />
-      </video>
-      <div class="cinema-overlay"></div>
-      <div class="cinema-ambient-glow" aria-hidden="true"></div>
-    </div>
-
-    <div class="cinema-round-focus-zone" id="cinemaRightZone" role="button" tabindex="0" aria-label="Enter video full view mode" title="Hover within circle for full view">
-      <div class="focus-circle-content">
-        <div class="focus-ring-pulse" aria-hidden="true"></div>
-        <div class="focus-lens-circle" aria-label="VEL Pharmacy College Emblem">
-          <img src={heroEmblem} alt="VEL Pharmacy College Logo" class="focus-college-logo" width="44" height="44" />
-        </div>
-      </div>
-    </div>
-
-    <div class="cinema-hero-container">
-      <div class="cinema-hero-wrap">
-        <div class="cinema-hero-content fade-up" id="cinemaHeroContent">
-          <div class="cinema-pill">
+  <!-- BENTO HERO SECTION WITH HOVER-FULLSCREEN VIDEO -->
+  <section class="bento-hero" id="heroSection" aria-label="VEL Pharmacy College Admissions 2027–2028">
+    <div class="container-wide">
+      <div class="bento-hero-grid">
+        <!-- Left Column: Heading + Quick Action Pills -->
+        <div class="bento-hero-left">
+          <div class="bento-pill-eyebrow">
             <span class="cinema-pill-dot" aria-hidden="true"></span>
-            <span class="cinema-pill-bold">{heroBadge}</span>
+            <span>{heroBadge}</span>
           </div>
 
-          <h1 class="cinema-title">
-            {heroT1} <br />
-            <span class="cinema-title-accent">{heroT2}</span>
+          <h1 class="bento-hero-title">
+            {heroT1} <em class="bento-hero-accent">{heroT2}</em>
           </h1>
 
-          <p class="cinema-lead">{heroDesc}</p>
+          <p class="bento-hero-desc">{heroDesc}</p>
 
-          <div class="cinema-actions">
-            <a href={linkHref(heroCta1Lnk, '/enquiry')} class="btn cinema-btn-primary">
+          <div class="bento-quick-pills">
+            <a href={linkHref(heroCta1Lnk, '/enquiry')} class="bento-q-pill bento-q-primary">
+              <span class="bento-q-dot"></span>
               <span>{heroCta1Txt}</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
             </a>
-            <a href={linkHref(heroCta2Lnk, '/courses')} class="btn cinema-btn-outline">
+            <a href={linkHref(heroCta2Lnk, '/courses')} class="bento-q-pill">
+              <span class="bento-q-dot"></span>
               <span>{heroCta2Txt}</span>
             </a>
-            <a href={`tel:${heroHelplineClean}`} class="cinema-helpline-pill" aria-label={`${heroHelplineLbl}: ${heroHelplineNum}`}>
-              <div class="helpline-icon-pulse">
-                <svg viewBox="0 0 24 24">
-                  <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                </svg>
-              </div>
-              <div>
-                <span class="helpline-sub">{heroHelplineLbl}</span>
-                <span class="helpline-num">{heroHelplineNum}</span>
-              </div>
+            <a href="/facilities" class="bento-q-pill">
+              <span class="bento-q-dot"></span>
+              <span>Research Labs</span>
+            </a>
+            <a href="/facilities#hospital" class="bento-q-pill">
+              <span class="bento-q-dot"></span>
+              <span>300+ Bed Hospital</span>
+            </a>
+            <a href="/faculties" class="bento-q-pill">
+              <span class="bento-q-dot"></span>
+              <span>Faculty Mentors</span>
+            </a>
+            <a href={`tel:${heroHelplineClean}`} class="bento-q-pill">
+              <span class="bento-q-dot"></span>
+              <span>{heroHelplineNum}</span>
             </a>
           </div>
         </div>
 
-        <div class="cinema-video-controls">
-          <button type="button" class="cinema-video-toggle" id="cinemaVideoToggle" aria-label="Pause background video">
-            <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" /></svg>
-            <svg class="icon-play" viewBox="0 0 24 24" style="display:none;"><path d="M8 5v14l11-7z" /></svg>
-            <span class="video-label">Campus Video</span>
-          </button>
+        <!-- Right Column: Asymmetric Bento Collage (Big Video Box + Assets Images) -->
+        <div class="bento-collage">
+          <!-- Sub-col 1: Small + Tall + Small images -->
+          <div class="bento-col-left">
+            <div class="bento-tile bento-tile-sq">
+              <img src={assetUrl('assets/images/pharmacy-lab-main.jpg')} alt="Pharmacy Laboratory" />
+            </div>
+            <div class="bento-tile bento-tile-tall-card">
+              <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VMCH Teaching Hospital" />
+              <div class="bento-tile-cap">VMCH Teaching Hospital</div>
+            </div>
+            <div class="bento-tile bento-tile-sq">
+              <img src={assetUrl('assets/images/analysis-lab.jpg')} alt="Pharmaceutical Analysis Lab" />
+            </div>
+          </div>
+
+          <!-- Sub-col 2: BIG VIDEO BOX (Hover -> Fullscreen) + Green Accent Card -->
+          <div class="bento-col-center">
+            <div class="bento-video-box" id="heroVideoBox" title="Hover mouse to view campus video in full screen">
+              <video class="bento-video-el" id="collegeVideoPlayer" autoplay muted loop playsinline preload="metadata" poster={heroImg}>
+                <source src={heroVideo} type="video/mp4" />
+              </video>
+              <div class="bento-video-hint">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                <span>Hover for Full Screen</span>
+              </div>
+              <button type="button" class="bento-video-close" id="heroVideoCloseBtn" aria-label="Exit full screen video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+
+            <div class="bento-accent-green">
+              <div class="bento-accent-text">
+                <span class="bento-accent-kicker">PCI Approved • VISTAS</span>
+                <strong>4-Year B.Pharm Degree</strong>
+              </div>
+              <img src={heroEmblem} alt="VEL Pharmacy College Emblem" class="bento-accent-logo" />
+            </div>
+          </div>
+
+          <!-- Sub-col 3: Gold Highlight Card + Small Campus Image -->
+          <div class="bento-col-right">
+            <div class="bento-tile bento-tile-gold">
+              <img src={assetUrl('assets/images/research-lab-modern.jpg')} alt="Modern Research Lab" />
+              <div class="bento-gold-badge">NEP 2020 + AI</div>
+            </div>
+            <div class="bento-tile bento-tile-sq">
+              <img src={assetUrl('assets/images/campus-front.jpg')} alt="VEL Pharmacy College Campus" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -809,6 +840,45 @@ const customSchema = {
 
   <script is:inline>
     document.addEventListener('DOMContentLoaded', function () {
+      // Bento Hero Video Box: Hover-to-Fullscreen & Exit
+      const videoBox = document.getElementById('heroVideoBox');
+      const videoCloseBtn = document.getElementById('heroVideoCloseBtn');
+      if (videoBox) {
+        let hoverSupported = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        function enterFullVideo() {
+          videoBox.classList.add('is-fullscreen');
+          document.body.style.overflow = 'hidden';
+        }
+        function exitFullVideo() {
+          videoBox.classList.remove('is-fullscreen');
+          document.body.style.overflow = '';
+        }
+
+        if (hoverSupported) {
+          videoBox.addEventListener('mouseenter', enterFullVideo);
+          videoBox.addEventListener('mouseleave', exitFullVideo);
+        }
+
+        videoBox.addEventListener('click', function (e) {
+          if (e.target.closest('#heroVideoCloseBtn')) return;
+          if (!videoBox.classList.contains('is-fullscreen')) enterFullVideo();
+        });
+
+        if (videoCloseBtn) {
+          videoCloseBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            exitFullVideo();
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && videoBox.classList.contains('is-fullscreen')) {
+            exitFullVideo();
+          }
+        });
+      }
+
       // VPC Highlights Carousel
       const hlCarousel = document.getElementById('vpcHighlightsCarousel');
       if (hlCarousel) {

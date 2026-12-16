@@ -8798,3 +8798,311 @@ iframe {
 .vp-achiever-card {
   min-height: 200px;
 }
+
+
+/* ==========================================================================
+   BENTO HERO SECTION WITH HOVER-FULLSCREEN VIDEO
+   ========================================================================== */
+.bento-hero {
+  background: #F5F7F4;
+  padding: clamp(2.25rem, 4.5vw, 4rem) 0 clamp(2.5rem, 5vw, 4.25rem);
+  border-bottom: 1.5px solid rgba(214, 181, 109, 0.45);
+}
+
+.bento-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  align-items: center;
+}
+
+.bento-pill-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 1px solid #D6B56D;
+  color: #1E6A4D;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 2px 8px rgba(30, 106, 77, 0.06);
+}
+
+.bento-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  font-weight: 800;
+  color: #1E6A4D;
+  line-height: 1.12;
+  margin: 0 0 1rem;
+}
+
+.bento-hero-accent {
+  font-style: italic;
+  color: #B48A36;
+  font-weight: 700;
+}
+
+.bento-hero-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(30, 106, 77, 0.82);
+  margin: 0 0 1.5rem;
+  max-width: 520px;
+}
+
+.bento-quick-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-width: 470px;
+}
+
+.bento-q-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(30, 106, 77, 0.16);
+  color: #1E6A4D;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.68rem 0.9rem;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(30, 106, 77, 0.04);
+  transition: all 0.2s ease;
+}
+
+.bento-q-pill:hover {
+  border-color: #D6B56D;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(30, 106, 77, 0.1);
+}
+
+.bento-q-primary {
+  background: #1E6A4D;
+  color: #F5F7F4;
+  border-color: #1E6A4D;
+}
+
+.bento-q-primary:hover {
+  background: #D6B56D;
+  color: #1E6A4D;
+  border-color: #D6B56D;
+}
+
+.bento-q-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D6B56D;
+  flex-shrink: 0;
+}
+
+/* Right Bento Collage */
+.bento-collage {
+  display: grid;
+  grid-template-columns: 0.72fr 1.45fr 0.78fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.bento-col-left,
+.bento-col-center,
+.bento-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bento-tile {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(214, 181, 109, 0.65);
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(30, 106, 77, 0.08);
+}
+
+.bento-tile img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+.bento-tile-sq {
+  aspect-ratio: 1 / 1;
+}
+
+.bento-tile-tall-card {
+  aspect-ratio: 4 / 5;
+}
+
+.bento-tile-gold {
+  aspect-ratio: 4 / 5;
+  border-color: #D6B56D;
+}
+
+.bento-tile-cap,
+.bento-gold-badge {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.1rem 0.65rem 0.55rem;
+  background: linear-gradient(to top, rgba(16, 61, 43, 0.9), transparent);
+  color: #F5F7F4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bento-gold-badge {
+  background: linear-gradient(to top, rgba(214, 181, 109, 0.95), rgba(214, 181, 109, 0));
+  color: #1E6A4D;
+  font-weight: 800;
+}
+
+/* Big Center Video Box + Hover Fullscreen */
+.bento-video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #D6B56D;
+  background: #103D2B;
+  box-shadow: 0 16px 36px rgba(30, 106, 77, 0.18);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bento-video-hint {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(16, 61, 43, 0.84);
+  color: #F5F7F4;
+  border: 1px solid #D6B56D;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.bento-video-close {
+  display: none;
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10002;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #D6B56D;
+  background: rgba(16, 61, 43, 0.9);
+  color: #F5F7F4;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.bento-video-box.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+  border: none;
+  z-index: 10000;
+  background: #000000;
+}
+
+.bento-video-box.is-fullscreen .bento-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bento-video-box.is-fullscreen .bento-video-hint {
+  display: none;
+}
+
+.bento-video-box.is-fullscreen .bento-video-close {
+  display: inline-flex;
+}
+
+.bento-accent-green {
+  background: #1E6A4D;
+  border: 1.5px solid #D6B56D;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #F5F7F4;
+}
+
+.bento-accent-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #D6B56D;
+}
+
+.bento-accent-text strong {
+  font-size: 0.92rem;
+  color: #F5F7F4;
+}
+
+.bento-accent-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+  .bento-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .bento-quick-pills {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-quick-pills {
+    grid-template-columns: 1fr;
+  }
+  .bento-collage {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bento-col-center {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .bento-video-box {
+    aspect-ratio: 16 / 10;
+  }
+}
