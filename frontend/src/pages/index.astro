@@ -243,99 +243,99 @@ const customSchema = {
   canonicalUrl="https://velpharmacycollege.com/"
   customSchema={customSchema}
 >
-  <!-- BENTO HERO SECTION WITH HOVER-FULLSCREEN VIDEO -->
-  <section class="bento-hero" id="heroSection" aria-label="VEL Pharmacy College Admissions 2027–2028">
-    <div class="container-wide">
-      <div class="bento-hero-grid">
-        <!-- Left Column: Heading + Quick Action Pills -->
-        <div class="bento-hero-left">
-          <div class="bento-pill-eyebrow">
-            <span class="cinema-pill-dot" aria-hidden="true"></span>
-            <span>{heroBadge}</span>
-          </div>
+  <!-- HERO SECTION (PLAIN DEEP GREEN WITH PUZZLE VIDEO SHOWCASE) -->
+  <section class="vpc-split-hero" id="heroSection" aria-label="VEL Pharmacy College Admissions 2027–2028">
 
-          <h1 class="bento-hero-title">
-            {heroT1} <em class="bento-hero-accent">{heroT2}</em>
-          </h1>
+    <div class="vpc-split-hero__wrap">
+      <div class="vpc-split-hero__grid">
+        <!-- Left Editorial Column (Pinned to Side) -->
+        <div class="vpc-split-hero__left">
+          <h1 class="vpc-split-hero__title">VEL Pharmacy College</h1>
+          <p class="vpc-split-hero__sub">
+            Vels Institute of Science, Technology &amp; Advanced Studies (VISTAS)
+          </p>
+          <p class="vpc-split-hero__desc">{heroDesc}</p>
 
-          <p class="bento-hero-desc">{heroDesc}</p>
-
-          <div class="bento-quick-pills">
-            <a href={linkHref(heroCta1Lnk, '/enquiry')} class="bento-q-pill bento-q-primary">
-              <span class="bento-q-dot"></span>
+          <div class="vpc-split-hero__actions">
+            <a href={linkHref(heroCta2Lnk, '/courses')} class="vpc-split-hero__btn">
+              <span>Explore Programmes</span>
+            </a>
+            <a href={linkHref(heroCta1Lnk, '/enquiry')} class="vpc-split-hero__btn-gold">
               <span>{heroCta1Txt}</span>
             </a>
-            <a href={linkHref(heroCta2Lnk, '/courses')} class="bento-q-pill">
-              <span class="bento-q-dot"></span>
-              <span>{heroCta2Txt}</span>
-            </a>
-            <a href="/facilities" class="bento-q-pill">
-              <span class="bento-q-dot"></span>
-              <span>Research Labs</span>
-            </a>
-            <a href="/facilities#hospital" class="bento-q-pill">
-              <span class="bento-q-dot"></span>
-              <span>300+ Bed Hospital</span>
-            </a>
-            <a href="/faculties" class="bento-q-pill">
-              <span class="bento-q-dot"></span>
-              <span>Faculty Mentors</span>
-            </a>
-            <a href={`tel:${heroHelplineClean}`} class="bento-q-pill">
-              <span class="bento-q-dot"></span>
-              <span>{heroHelplineNum}</span>
-            </a>
           </div>
+
+          <dl class="vpc-split-hero__stats">
+            <div class="vpc-split-hero__stat">
+              <dt>90%+</dt>
+              <dd>PLACEMENT</dd>
+            </div>
+            <div class="vpc-split-hero__stat">
+              <dt>300+ Bed</dt>
+              <dd>VMCH HOSPITAL</dd>
+            </div>
+            <div class="vpc-split-hero__stat">
+              <dt>PCI Approved</dt>
+              <dd>193 CREDITS • NEP 2020</dd>
+            </div>
+          </dl>
         </div>
 
-        <!-- Right Column: Asymmetric Bento Collage (Big Video Box + Assets Images) -->
-        <div class="bento-collage">
-          <!-- Sub-col 1: Small + Tall + Small images -->
-          <div class="bento-col-left">
-            <div class="bento-tile bento-tile-sq">
-              <img src={assetUrl('assets/images/pharmacy-lab-main.jpg')} alt="Pharmacy Laboratory" />
-            </div>
-            <div class="bento-tile bento-tile-tall-card">
-              <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VMCH Teaching Hospital" />
-              <div class="bento-tile-cap">VMCH Teaching Hospital</div>
-            </div>
-            <div class="bento-tile bento-tile-sq">
-              <img src={assetUrl('assets/images/analysis-lab.jpg')} alt="Pharmaceutical Analysis Lab" />
-            </div>
-          </div>
+        <!-- Right Puzzle-Piece Video Showcase -->
+        <div class="vpc-split-hero__right">
+          <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+            <defs>
+              <clipPath id="vpcPuzzleClip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.14,0.08 L 0.42,0.08 C 0.43,0.04 0.39,0.00 0.50,0.00 C 0.61,0.00 0.57,0.04 0.58,0.08 L 0.86,0.08 Q 0.92,0.08 0.92,0.16 L 0.92,0.38 C 0.96,0.39 1.00,0.34 1.00,0.50 C 1.00,0.66 0.96,0.61 0.92,0.62 L 0.92,0.84 Q 0.92,0.92 0.86,0.92 L 0.58,0.92 C 0.57,0.88 0.61,0.82 0.50,0.82 C 0.39,0.82 0.43,0.88 0.42,0.92 L 0.14,0.92 Q 0.08,0.92 0.08,0.84 L 0.08,0.62 C 0.12,0.61 0.16,0.66 0.16,0.50 C 0.16,0.34 0.12,0.39 0.08,0.38 L 0.08,0.16 Q 0.08,0.08 0.14,0.08 Z" />
+              </clipPath>
+            </defs>
+          </svg>
 
-          <!-- Sub-col 2: BIG VIDEO BOX (Hover -> Fullscreen) + Green Accent Card -->
-          <div class="bento-col-center">
-            <div class="bento-video-box" id="heroVideoBox" title="Hover mouse to view campus video in full screen">
-              <video class="bento-video-el" id="collegeVideoPlayer" autoplay muted loop playsinline preload="metadata" poster={heroImg}>
+          <div class="vpc-puzzle-stage">
+            <div class="vpc-puzzle-shadow" aria-hidden="true"></div>
+
+            <div class="vpc-sculpted-video-box vpc-puzzle-box" id="heroVideoBox" title="Click Full Screen to view campus film">
+              <video
+                class="vpc-sculpted-video"
+                id="collegeVideoPlayer"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster={heroImg}
+                aria-label="VEL Pharmacy College campus film"
+              >
                 <source src={heroVideo} type="video/mp4" />
               </video>
-              <div class="bento-video-hint">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                <span>Hover for Full Screen</span>
-              </div>
-              <button type="button" class="bento-video-close" id="heroVideoCloseBtn" aria-label="Exit full screen video">
+
+              <button
+                class="vpc-hero-v3__fs-btn"
+                type="button"
+                id="heroFsBtn"
+                aria-label="Open campus video full screen"
+                title="Full Screen"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path fill="currentColor" d="M3 3h7v2H5v5H3V3zm11 0h7v7h-2V5h-5V3zM3 14h2v5h5v2H3v-7zm16 0h2v7h-7v-2h5v-5z" />
+                </svg>
+              </button>
+
+              <button
+                class="vpc-hero-v3__media-btn"
+                type="button"
+                id="heroMediaToggleBtn"
+                aria-pressed="false"
+                aria-label="Pause campus video"
+              >
+                <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span class="vpc-hero-v3__media-lbl">Pause</span>
+              </button>
+
+              <button type="button" class="bento-video-close" id="heroVideoCloseBtn" aria-label="Close full screen">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
               </button>
-            </div>
-
-            <div class="bento-accent-green">
-              <div class="bento-accent-text">
-                <span class="bento-accent-kicker">PCI Approved • VISTAS</span>
-                <strong>4-Year B.Pharm Degree</strong>
-              </div>
-              <img src={heroEmblem} alt="VEL Pharmacy College Emblem" class="bento-accent-logo" />
-            </div>
-          </div>
-
-          <!-- Sub-col 3: Gold Highlight Card + Small Campus Image -->
-          <div class="bento-col-right">
-            <div class="bento-tile bento-tile-gold">
-              <img src={assetUrl('assets/images/research-lab-modern.jpg')} alt="Modern Research Lab" />
-              <div class="bento-gold-badge">NEP 2020 + AI</div>
-            </div>
-            <div class="bento-tile bento-tile-sq">
-              <img src={assetUrl('assets/images/campus-front.jpg')} alt="VEL Pharmacy College Campus" />
             </div>
           </div>
         </div>
@@ -658,116 +658,138 @@ const customSchema = {
     </div>
   </section>
 
-  <!-- PLACEMENTS & CAREER ADVANCEMENT CELL -->
-  <section class="section vpc-placements-showcase" aria-labelledby="placementTitle">
-    <div class="container">
-      <!-- Header Row -->
-      <div class="vp-header-row">
-        <div class="vp-header-text">
-          <span class="vp-eyebrow">{placements.subtitle || 'CAREER ADVANCEMENT CELL'}</span>
-          <h2 class="vp-title" id="placementTitle">{placements.title || 'Placements'}</h2>
-          <p class="vp-subtitle">
+  <!-- PLACEMENTS & CAREER ADVANCEMENT CELL (EDITORIAL DASHBOARD + BENTO SHOWCASE) -->
+  <section class="section vpc-placements-dash" aria-labelledby="placementTitle">
+    <div class="container-wide">
+      <!-- Top Deep Green Dashboard Card: Header + 5-Stat Bento Matrix -->
+      <div class="vp-dash-hero">
+        <div class="vp-dash-intro">
+          <span class="vp-dash-eyebrow">{placements.subtitle || 'CAREER OPPORTUNITIES'}</span>
+          <h2 class="vp-dash-title" id="placementTitle">{placements.title || 'Placements @ VISTAS Network'}</h2>
+          <p class="vp-dash-desc">
             {placements.desc_p1 || 'Records, recruiting partners, career pathways, and the clinical & industrial training that prepares B.Pharm graduates for top healthcare roles.'}
           </p>
-        </div>
-        <a href="/facilities#placements" class="vp-btn-explore">
-          <span>Explore placements</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
-        </a>
-      </div>
-
-      <!-- Sub-section 1: Placement Highlights (5-column metric row) -->
-      <div class="vp-block">
-        <h3 class="vp-subhead">Placement Highlights</h3>
-        <div class="vp-stats-row">
-          <div class="vp-stat-item">
-            <div class="vp-stat-val"><span class="count-up" data-target={Number(placements.stat_2_num || 3000)}>{placements.stat_2_num || '3,000+'}</span></div>
-            <div class="vp-stat-lbl">{placements.stat_2_label || 'Students in VISTAS placement network'}</div>
-          </div>
-          <div class="vp-stat-item">
-            <div class="vp-stat-val">{placements.stat_1_num || '90%+'}</div>
-            <div class="vp-stat-lbl">{placements.stat_1_label || 'Assured placement support'}</div>
-          </div>
-          <div class="vp-stat-item">
-            <div class="vp-stat-val">{placements.stat_3_num || '8 LPA'}</div>
-            <div class="vp-stat-lbl">{placements.stat_3_label || 'Highest package'}</div>
-          </div>
-          <div class="vp-stat-item">
-            <div class="vp-stat-val">{placements.stat_4_num || '5 LPA'}</div>
-            <div class="vp-stat-lbl">{placements.stat_4_label || 'Average package'}</div>
-          </div>
-          <div class="vp-stat-item">
-            <div class="vp-stat-val">50+</div>
-            <div class="vp-stat-lbl">Pharma &amp; hospital recruiters</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sub-section 2: Placement (4-card image-only showcase + arrows) -->
-      <div class="vp-block">
-        <h3 class="vp-subhead">Placement</h3>
-        <div class="vp-cards-track" id="vpCardsTrack">
-          <div class="vp-flyer-card">
-            <img src={assetUrl('assets/images/campus-front.jpg')} alt="VEL Pharmacy College Placement Flyer 1" />
-          </div>
-          <div class="vp-flyer-card">
-            <img src={assetUrl('assets/images/pharmacy-lab-main.jpg')} alt="VEL Pharmacy College Placement Flyer 2" />
-          </div>
-          <div class="vp-flyer-card">
-            <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VEL Pharmacy College Placement Flyer 3" />
-          </div>
-          <div class="vp-flyer-card">
-            <img src={assetUrl('assets/images/Group_pic.jpg')} alt="VEL Pharmacy College Placement Flyer 4" />
-          </div>
-        </div>
-
-        <div class="vp-track-arrows">
-          <button type="button" class="vp-arrow-btn" id="vpTrackPrev" aria-label="Scroll pathways left">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
-          </button>
-          <button type="button" class="vp-arrow-btn" id="vpTrackNext" aria-label="Scroll pathways right">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Sub-section 3: Our Recruiting Partners -->
-      <div class="vp-block">
-        <h3 class="vp-subhead">Our Recruiting Partners</h3>
-        <div class="vp-partners-strip">
-          {[
-            'Sun Pharma',
-            'Cipla',
-            "Dr. Reddy's",
-            'Apollo Pharmacy',
-            'Biocon',
-            'Lupin',
-            'Zydus Lifesciences',
-            'Pfizer',
-            'Aurobindo Pharma',
-            'VMCH Hospital',
-          ].map((partner) => (
-            <div class="vp-partner-pill">{partner}</div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Sub-section 4: Student Achievers & Campus Training -->
-      <div class="vp-block" style="margin-bottom: 0;">
-        <h3 class="vp-subhead">Student Achievers &amp; Training</h3>
-        <div class="vp-achievers-grid">
-          <a href="/facilities#hospital" class="vp-achiever-card">
-            <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VMCH Hospital Clinical Immersion" />
-            <div class="vp-achiever-cap">VMCH Hospital Immersion</div>
+          <a href="/facilities#placements" class="vp-dash-cta">
+            <span>Explore placements</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
           </a>
-          <a href="/facilities#labs" class="vp-achiever-card">
-            <img src={assetUrl('assets/images/research-lab-modern.jpg')} alt="Central Analytical & R&D Labs" />
-            <div class="vp-achiever-cap">Analytical &amp; R&amp;D Labs</div>
-          </a>
-          <a href="/highlights" class="vp-achiever-card">
-            <img src={assetUrl('assets/images/seminar-hall.jpg')} alt="Industry Workshops & Placement Drives" />
-            <div class="vp-achiever-cap">Placement &amp; Career Drives</div>
-          </a>
+        </div>
+
+        <div class="vp-dash-stats-box">
+          <div class="vp-dash-stats-label">Placement Highlights</div>
+          <div class="vp-dash-stats-grid">
+            <div class="vp-dash-stat">
+              <div class="vp-dash-stat-val"><span class="count-up" data-target={Number(placements.stat_2_num || 3000)}>{placements.stat_2_num || '3,000+'}</span></div>
+              <div class="vp-dash-stat-lbl">{placements.stat_2_label || 'Students in Annual Placement'}</div>
+            </div>
+            <div class="vp-dash-stat">
+              <div class="vp-dash-stat-val">{placements.stat_1_num || '90%+'}</div>
+              <div class="vp-dash-stat-lbl">{placements.stat_1_label || 'Assured Placements'}</div>
+            </div>
+            <div class="vp-dash-stat">
+              <div class="vp-dash-stat-val">{placements.stat_3_num || '8 LPA'}</div>
+              <div class="vp-dash-stat-lbl">{placements.stat_3_label || 'Highest Package'}</div>
+            </div>
+            <div class="vp-dash-stat">
+              <div class="vp-dash-stat-val">{placements.stat_4_num || '5 LPA'}</div>
+              <div class="vp-dash-stat-lbl">{placements.stat_4_label || 'Standard / Average Package'}</div>
+            </div>
+            <div class="vp-dash-stat vp-dash-stat-wide">
+              <div class="vp-dash-stat-val">50+</div>
+              <div class="vp-dash-stat-lbl">Pharma &amp; hospital recruiters</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Asymmetric Split: Placement Gallery (Left) + Partners & Achievers (Right) -->
+      <div class="vp-dash-lower">
+        <!-- Left: Placement (4-card 2x2 Bento Grid) -->
+        <div class="vp-dash-panel">
+          <div class="vp-dash-panel-head">
+            <h3 class="vp-subhead" style="margin: 0;">Placement</h3>
+            <div class="vp-track-arrows" style="margin: 0;">
+              <button type="button" class="vp-arrow-btn" id="vpTrackPrev" aria-label="Scroll placement left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+              </button>
+              <button type="button" class="vp-arrow-btn" id="vpTrackNext" aria-label="Scroll placement right">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="vp-dash-flyers-grid" id="vpCardsTrack">
+            <div class="vp-flyer-card">
+              <img src={assetUrl('assets/images/campus-front.jpg')} alt="VEL Pharmacy College Placement 1" />
+            </div>
+            <div class="vp-flyer-card">
+              <img src={assetUrl('assets/images/pharmacy-lab-main.jpg')} alt="VEL Pharmacy College Placement 2" />
+            </div>
+            <div class="vp-flyer-card">
+              <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VEL Pharmacy College Placement 3" />
+            </div>
+            <div class="vp-flyer-card">
+              <img src={assetUrl('assets/images/Group_pic.jpg')} alt="VEL Pharmacy College Placement 4" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Recruiting Partners + Student Achievers & Training -->
+        <div class="vp-dash-side">
+          <div class="vp-dash-panel vp-dash-partners-panel">
+            <h3 class="vp-subhead" style="margin-bottom: 0.9rem;">Our Recruiting Partners</h3>
+            <div class="vp-partners-marquee" aria-label="Recruiting Partners Marquee">
+              <div class="vp-partners-track">
+                {[
+                  { name: 'Sun Pharma', code: 'SP' },
+                  { name: 'Cipla', code: 'CP' },
+                  { name: "Dr. Reddy's", code: 'DR' },
+                  { name: 'Apollo Pharmacy', code: 'AP' },
+                  { name: 'Biocon', code: 'BC' },
+                  { name: 'Lupin', code: 'LP' },
+                  { name: 'Zydus Lifesciences', code: 'ZL' },
+                  { name: 'Pfizer', code: 'PF' },
+                  { name: 'Aurobindo Pharma', code: 'AU' },
+                  { name: 'VMCH Hospital', code: 'VM' },
+                  { name: 'Sun Pharma', code: 'SP' },
+                  { name: 'Cipla', code: 'CP' },
+                  { name: "Dr. Reddy's", code: 'DR' },
+                  { name: 'Apollo Pharmacy', code: 'AP' },
+                  { name: 'Biocon', code: 'BC' },
+                  { name: 'Lupin', code: 'LP' },
+                  { name: 'Zydus Lifesciences', code: 'ZL' },
+                  { name: 'Pfizer', code: 'PF' },
+                  { name: 'Aurobindo Pharma', code: 'AU' },
+                  { name: 'VMCH Hospital', code: 'VM' },
+                ].map((partner) => (
+                  <div class="vp-partner-rect">
+                    <span class="vp-partner-mark">{partner.code}</span>
+                    <span class="vp-partner-name">{partner.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="vp-dash-panel">
+            <h3 class="vp-subhead" style="margin-bottom: 0.9rem;">Student Achievers &amp; Training</h3>
+            <div class="vp-dash-achievers-col">
+              <a href="/facilities#hospital" class="vp-achiever-card vp-achiever-wide">
+                <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VMCH Hospital Clinical Immersion" />
+                <div class="vp-achiever-cap">VMCH Hospital Immersion</div>
+              </a>
+              <div class="vp-dash-achievers-sub">
+                <a href="/facilities#labs" class="vp-achiever-card">
+                  <img src={assetUrl('assets/images/research-lab-modern.jpg')} alt="Central Analytical & R&D Labs" />
+                  <div class="vp-achiever-cap">Analytical &amp; R&amp;D Labs</div>
+                </a>
+                <a href="/highlights" class="vp-achiever-card">
+                  <img src={assetUrl('assets/images/seminar-hall.jpg')} alt="Industry Workshops & Placement Drives" />
+                  <div class="vp-achiever-cap">Placement &amp; Career Drives</div>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -840,30 +862,72 @@ const customSchema = {
 
   <script is:inline>
     document.addEventListener('DOMContentLoaded', function () {
-      // Bento Hero Video Box: Hover-to-Fullscreen & Exit
+      // Hero-V3 Controls: Fullscreen + Play/Pause + Hover Fullscreen
       const videoBox = document.getElementById('heroVideoBox');
+      const videoEl = document.getElementById('collegeVideoPlayer');
+      const fsBtn = document.getElementById('heroFsBtn');
+      const mediaToggleBtn = document.getElementById('heroMediaToggleBtn');
       const videoCloseBtn = document.getElementById('heroVideoCloseBtn');
+
       if (videoBox) {
-        let hoverSupported = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const puzzleStage = videoBox.closest('.vpc-puzzle-stage');
 
         function enterFullVideo() {
+          if (puzzleStage) puzzleStage.classList.add('has-fullscreen');
           videoBox.classList.add('is-fullscreen');
           document.body.style.overflow = 'hidden';
+          if (videoBox.requestFullscreen) {
+            videoBox.requestFullscreen().catch(() => {});
+          } else if (videoBox.webkitRequestFullscreen) {
+            videoBox.webkitRequestFullscreen();
+          }
         }
         function exitFullVideo() {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+          if (puzzleStage) puzzleStage.classList.remove('has-fullscreen');
           videoBox.classList.remove('is-fullscreen');
           document.body.style.overflow = '';
         }
 
-        if (hoverSupported) {
-          videoBox.addEventListener('mouseenter', enterFullVideo);
-          videoBox.addEventListener('mouseleave', exitFullVideo);
+        document.addEventListener('fullscreenchange', function () {
+          if (!document.fullscreenElement && videoBox.classList.contains('is-fullscreen')) {
+            if (puzzleStage) puzzleStage.classList.remove('has-fullscreen');
+            videoBox.classList.remove('is-fullscreen');
+            document.body.style.overflow = '';
+          }
+        });
+
+        if (fsBtn) {
+          fsBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (videoBox.classList.contains('is-fullscreen')) exitFullVideo();
+            else enterFullVideo();
+          });
         }
 
-        videoBox.addEventListener('click', function (e) {
-          if (e.target.closest('#heroVideoCloseBtn')) return;
-          if (!videoBox.classList.contains('is-fullscreen')) enterFullVideo();
-        });
+        if (mediaToggleBtn && videoEl) {
+          const iconPause = mediaToggleBtn.querySelector('.icon-pause');
+          const iconPlay = mediaToggleBtn.querySelector('.icon-play');
+          const lbl = mediaToggleBtn.querySelector('.vpc-hero-v3__media-lbl');
+          mediaToggleBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (videoEl.paused) {
+              videoEl.play();
+              mediaToggleBtn.setAttribute('aria-pressed', 'false');
+              if (iconPause) iconPause.style.display = 'block';
+              if (iconPlay) iconPlay.style.display = 'none';
+              if (lbl) lbl.textContent = 'Pause';
+            } else {
+              videoEl.pause();
+              mediaToggleBtn.setAttribute('aria-pressed', 'true');
+              if (iconPause) iconPause.style.display = 'none';
+              if (iconPlay) iconPlay.style.display = 'block';
+              if (lbl) lbl.textContent = 'Play';
+            }
+          });
+        }
 
         if (videoCloseBtn) {
           videoCloseBtn.addEventListener('click', function (e) {
