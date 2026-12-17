@@ -1,0 +1,815 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { assetUrl, getAllPagesContent, getContactSettings, getEvents, slugifyEvent } from '../../lib/strapi';
+
+const { slug } = Astro.params;
+
+const [allCms, contactCfg, strapiEvents] = await Promise.all([
+  getAllPagesContent(),
+  getContactSettings(),
+  getEvents(),
+]);
+
+const homeEvents = Array.isArray(allCms.home?.events_highlights?.events) ? allCms.home.events_highlights.events : [];
+const allEventsRaw = strapiEvents.length > 0 ? strapiEvents : homeEvents;
+
+const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+const normalizedEvents = allEventsRaw.map((ev: any) => {
+  let month = ev.month || '';
+  let day = ev.day || '';
+  let year = ev.year || '';
+  if (ev.date) {
+    const d = new Date(ev.date);
+    if (!Number.isNaN(d.getTime())) {
+      if (!month) month = months[d.getUTCMonth()];
+      if (!day) day = String(d.getUTCDate()).padStart(2, '0');
+      if (!year) year = String(d.getUTCFullYear());
+    }
+  }
+  const evSlug = slugifyEvent(ev);
+  return { ...ev, month, day, year, evSlug };
+});
+
+const event =
+  normalizedEvents.find((ev: any) => ev.evSlug === slug) ||
+  normalizedEvents.find((ev: any) => String(ev.documentId || ev.id || '') === slug) ||
+  normalizedEvents[0];
+
+if (!event) {
+  return Astro.redirect('/');
+}
+
+function getEventMediaSet(ev: any): { flyer: string; gallery: string[] } {
+  if (ev.flyer_url) {
+    const g = Array.isArray(ev.gallery_urls) && ev.gallery_urls.length > 0
+      ? ev.gallery_urls.map((u: string) => assetUrl(u))
+      : [
+          assetUrl('assets/images/campus-front.jpg'),
+          assetUrl('assets/images/seminar-hall.jpg'),
+          assetUrl('assets/images/research-lab-modern.jpg'),
+        ];
+    return { flyer: assetUrl(ev.flyer_url), gallery: g };
+  }
+
+  const text = `${ev.title || ''} ${ev.category || ''} ${ev.description || ''}`.toLowerCase();
+  if (text.includes('hospital') || text.includes('ward') || text.includes('clinical') || text.includes('vmch')) {
+    return {
+      flyer: assetUrl('assets/images/hospital-facility.jpg'),
+      gallery: [
+        assetUrl('assets/images/hospital-facility.jpg'),
+        assetUrl('assets/images/pharmacy-lab-main.jpg'),
+        assetUrl('assets/images/Group_pic.jpg'),
+      ],
+    };
+  }
+  if (text.includes('pharmacovigilance') || text.includes('symposium') || text.includes('adverse') || text.includes('conference')) {
+    return {
+      flyer: assetUrl('assets/images/seminar-hall.jpg'),
+      gallery: [
+        assetUrl('assets/images/seminar-hall.jpg'),
+        assetUrl('assets/images/analysis-lab.jpg'),
+        assetUrl('assets/images/lecture-hall.jpg'),
+      ],
+    };
+  }
+  if (text.includes('rural') || text.includes('camp') || text.includes('week') || text.includes('health')) {
+    return {
+      flyer: assetUrl('assets/images/Group_pic.jpg'),
+      gallery: [
+        assetUrl('assets/images/Group_pic.jpg'),
+        assetUrl('assets/images/campus-main-entrance.jpg'),
+        assetUrl('assets/images/hospital-facility.jpg'),
+      ],
+    };
+  }
+  return {
+    flyer: assetUrl('assets/images/research-lab-modern.jpg'),
+    gallery: [
+      assetUrl('assets/images/research-lab-modern.jpg'),
+      assetUrl('assets/images/instrumentation-lab.jpg'),
+      assetUrl('assets/images/campus-front.jpg'),
+    ],
+  };
+}
+
+const mediaSet = getEventMediaSet(event);
+const otherEvents = normalizedEvents.filter((ev: any) => ev.evSlug !== event.evSlug).slice(0, 4);
+const phonePrimary = contactCfg.phone_primary || '+91 812 261 3300';
+const emailPrimary = contactCfg.email_primary || 'principalvpc@vistas.ac.in';
+const eventCategory = event.category || 'Upcoming Academic Event';
+const eventVenue = event.venue || 'Vel Medical College & Hospital Campus (VMCH), Tiruvallur';
+const eventTime = event.time || '09:30 AM – 04:00 PM';
+---
+
+<BaseLayout
+  title={`${event.title} | Upcoming Events | VEL Pharmacy College`}
+  description={event.description || `${event.title} at VEL Pharmacy College, VISTAS.`}
+  currentPage="events"
+>
+  <!-- Event Hero Banner -->
+  <section class="ev-detail-hero">
+    <div class="container">
+      <nav class="ev-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/events">Upcoming Events</a>
+        <span aria-hidden="true">/</span>
+        <span>{event.title}</span>
+      </nav>
+
+      <div class="ev-hero-layout">
+        <div class="ev-hero-copy">
+          <span class="ev-cat-pill">{eventCategory}</span>
+          <h1 class="ev-hero-title">{event.title}</h1>
+          <p class="ev-hero-sub">
+            {event.description || 'Join faculty, clinical preceptors, and B.Pharm scholars for this academic and clinical enrichment session at VEL Pharmacy College.'}
+          </p>
+
+          <div class="ev-meta-chips">
+            <div class="ev-meta-chip">
+              <span class="ev-meta-lbl">Date</span>
+              <strong>{event.day} {event.month} {event.year}</strong>
+            </div>
+            <div class="ev-meta-chip">
+              <span class="ev-meta-lbl">Schedule</span>
+              <strong>{eventTime}</strong>
+            </div>
+            <div class="ev-meta-chip">
+              <span class="ev-meta-lbl">Venue</span>
+              <strong>{eventVenue}</strong>
+            </div>
+          </div>
+
+          <div class="ev-hero-actions">
+            <a href="/enquiry" class="ev-btn-gold">Register / Enquire Now &rarr;</a>
+            <a href="/#events-highlights" class="ev-btn-outline">&larr; Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flyer Design & Event Content Showcase -->
+  <section class="ev-showcase-section">
+    <div class="container">
+      <div class="ev-showcase-grid">
+        <!-- Designed Official Event Flyer Poster -->
+        <div class="ev-flyer-col">
+          <div class="ev-flyer-poster" id="evFlyerPoster" role="button" tabindex="0" aria-label="Open full-size event flyer">
+            <div class="ev-flyer-top-band">
+              <span class="ev-flyer-org">VEL PHARMACY COLLEGE &bull; VISTAS</span>
+              <span class="ev-flyer-tag">{eventCategory}</span>
+            </div>
+
+            <div class="ev-flyer-visual">
+              <img src={mediaSet.flyer} alt={`${event.title} official event flyer`} loading="eager" />
+              <div class="ev-flyer-date-stamp">
+                <span class="efd-day">{event.day}</span>
+                <span class="efd-mon">{event.month}</span>
+                <span class="efd-yr">{event.year}</span>
+              </div>
+              <span class="ev-flyer-zoom-hint">Click to View Flyer</span>
+            </div>
+
+            <div class="ev-flyer-footer-band">
+              <h2 class="ev-flyer-poster-title">{event.title}</h2>
+              <p class="ev-flyer-poster-meta">{eventTime} &bull; {eventVenue}</p>
+              <div class="ev-flyer-contact-strip">
+                <span>Admissions &amp; Events Desk: {phonePrimary}</span>
+                <span>{emailPrimary}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Content & Programme Details -->
+        <div class="ev-content-col">
+          <div class="ev-content-card">
+            <span class="ev-section-kicker">EVENT OVERVIEW &amp; PROGRAMME BRIEF</span>
+            <h2 class="ev-content-heading">About This Event</h2>
+            <p class="ev-content-lead">
+              {event.full_content || event.description || 'Designed to bridge classroom pharmaceutical science with real-world clinical and industrial practice at VEL Pharmacy College.'}
+            </p>
+
+            <div class="ev-highlights-box">
+              <h3>Key Programme Highlights</h3>
+              <ul>
+                <li>Hands-on exposure guided by senior clinical preceptors and VPC pharmacy faculty.</li>
+                <li>Aligned with PCI New Delhi &amp; NEP 2020 B.Pharm curriculum competencies.</li>
+                <li>Interactive Q&amp;A, case-based learning modules, and certificate of participation.</li>
+                <li>Hosted at {eventVenue}.</li>
+              </ul>
+            </div>
+
+            <div class="ev-gallery-block">
+              <h3>Related Event &amp; Campus Visuals</h3>
+              <div class="ev-gallery-grid">
+                {mediaSet.gallery.map((imgUrl: string, idx: number) => (
+                  <button
+                    type="button"
+                    class="ev-gallery-thumb"
+                    data-lightbox-src={imgUrl}
+                    aria-label={`View event image ${idx + 1}`}
+                  >
+                    <img src={imgUrl} alt={`${event.title} visual ${idx + 1}`} loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {otherEvents.length > 0 && (
+        <div class="ev-more-section">
+          <div class="ev-more-head">
+            <h2>More Upcoming Events</h2>
+            <a href="/events">View All Events &rarr;</a>
+          </div>
+          <div class="ev-more-grid">
+            {otherEvents.map((item: any) => (
+              <a href={`/events/${item.evSlug}`} class="ev-more-card">
+                <div class="ev-more-date">
+                  <strong>{item.day}</strong>
+                  <span>{item.month} {item.year}</span>
+                </div>
+                <div class="ev-more-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.description || item.venue || 'VEL Pharmacy College'}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Flyer & Gallery Images -->
+  <div class="ev-lightbox" id="evLightbox" hidden aria-modal="true" role="dialog" aria-label="Event image preview">
+    <button type="button" class="ev-lightbox-close" id="evLightboxClose" aria-label="Close preview">&times;</button>
+    <img src="" alt="Event flyer preview" id="evLightboxImg" />
+  </div>
+</BaseLayout>
+
+<style>
+  .ev-detail-hero {
+    background: linear-gradient(155deg, #1E6A4D 0%, #15513A 65%, #0D2E21 100%);
+    color: #FFFFFF;
+    padding: clamp(2.25rem, 4.5vw, 3.75rem) 0;
+    border-bottom: 3px solid #D6B56D;
+  }
+
+  .ev-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: rgba(245, 247, 244, 0.78);
+    margin-bottom: 1.25rem;
+  }
+
+  .ev-breadcrumb a {
+    color: #D6B56D;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .ev-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .ev-cat-pill {
+    display: inline-block;
+    background: #D6B56D;
+    color: #0D2E21;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+
+  .ev-hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.18;
+    margin: 0 0 0.85rem;
+    max-width: 820px;
+  }
+
+  .ev-hero-sub {
+    font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+    line-height: 1.65;
+    color: rgba(245, 247, 244, 0.88);
+    max-width: 760px;
+    margin: 0 0 1.5rem;
+  }
+
+  .ev-meta-chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    max-width: 820px;
+    margin-bottom: 1.6rem;
+  }
+
+  .ev-meta-chip {
+    background: rgba(13, 46, 33, 0.65);
+    border: 1px solid rgba(214, 181, 109, 0.45);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+  }
+
+  .ev-meta-lbl {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #D6B56D;
+    margin-bottom: 0.2rem;
+  }
+
+  .ev-meta-chip strong {
+    font-size: 0.92rem;
+    color: #FFFFFF;
+    line-height: 1.35;
+    display: block;
+  }
+
+  .ev-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .ev-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    background: #D6B56D;
+    color: #0D2E21;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 0.78rem 1.45rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .ev-btn-gold:hover {
+    background: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .ev-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.78rem 1.35rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .ev-btn-outline:hover {
+    border-color: #D6B56D;
+    background: rgba(214, 181, 109, 0.14);
+  }
+
+  .ev-showcase-section {
+    background: #F5F7F4;
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+  }
+
+  .ev-showcase-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  /* Designed Flyer Poster Frame */
+  .ev-flyer-poster {
+    background: #0D2E21;
+    border: 2px solid #D6B56D;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 44px rgba(13, 46, 33, 0.2);
+    cursor: zoom-in;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .ev-flyer-poster:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 52px rgba(13, 46, 33, 0.28);
+  }
+
+  .ev-flyer-top-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.15rem;
+    background: #15513A;
+    border-bottom: 1.5px solid #D6B56D;
+  }
+
+  .ev-flyer-org {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #FFFFFF;
+  }
+
+  .ev-flyer-tag {
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: #D6B56D;
+    color: #0D2E21;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .ev-flyer-visual {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #15513A;
+  }
+
+  .ev-flyer-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ev-flyer-date-stamp {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(13, 46, 33, 0.92);
+    border: 1.5px solid #D6B56D;
+    border-radius: 12px;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .efd-day {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #D6B56D;
+  }
+
+  .efd-mon {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.06em;
+  }
+
+  .efd-yr {
+    display: block;
+    font-size: 0.64rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .ev-flyer-zoom-hint {
+    position: absolute;
+    bottom: 0.85rem;
+    right: 0.85rem;
+    background: rgba(13, 46, 33, 0.88);
+    color: #D6B56D;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 181, 109, 0.55);
+  }
+
+  .ev-flyer-footer-band {
+    padding: 1.35rem 1.25rem;
+    color: #FFFFFF;
+    border-top: 2px solid #D6B56D;
+  }
+
+  .ev-flyer-poster-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 0.45rem;
+    line-height: 1.3;
+  }
+
+  .ev-flyer-poster-meta {
+    font-size: 0.84rem;
+    color: #D6B56D;
+    font-weight: 600;
+    margin: 0 0 0.9rem;
+  }
+
+  .ev-flyer-contact-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(214, 181, 109, 0.3);
+    font-size: 0.76rem;
+    color: rgba(245, 247, 244, 0.82);
+  }
+
+  /* Event Content Card */
+  .ev-content-card {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(30, 106, 77, 0.16);
+    border-radius: 20px;
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    box-shadow: 0 14px 32px rgba(13, 46, 33, 0.06);
+  }
+
+  .ev-section-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #B48A36;
+    margin-bottom: 0.35rem;
+  }
+
+  .ev-content-heading {
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #0D2E21;
+    margin: 0 0 0.85rem;
+  }
+
+  .ev-content-lead {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #264B3C;
+    margin: 0 0 1.4rem;
+  }
+
+  .ev-highlights-box {
+    background: #F5F7F4;
+    border-left: 4px solid #1E6A4D;
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .ev-highlights-box h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0D2E21;
+    margin: 0 0 0.65rem;
+  }
+
+  .ev-highlights-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: #264B3C;
+    line-height: 1.5;
+  }
+
+  .ev-gallery-block h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0D2E21;
+    margin: 0 0 0.85rem;
+  }
+
+  .ev-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .ev-gallery-thumb {
+    border: 1.5px solid rgba(30, 106, 77, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 0;
+    aspect-ratio: 4 / 3;
+    cursor: zoom-in;
+    background: #15513A;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ev-gallery-thumb:hover {
+    transform: translateY(-2px);
+    border-color: #D6B56D;
+  }
+
+  .ev-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* More Upcoming Events */
+  .ev-more-section {
+    margin-top: 3rem;
+    padding-top: 2.25rem;
+    border-top: 1.5px solid rgba(30, 106, 77, 0.15);
+  }
+
+  .ev-more-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ev-more-head h2 {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0D2E21;
+    margin: 0;
+  }
+
+  .ev-more-head a {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1E6A4D;
+    text-decoration: none;
+  }
+
+  .ev-more-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .ev-more-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    background: #FFFFFF;
+    border: 1px solid rgba(30, 106, 77, 0.15);
+    border-left: 4px solid #1E6A4D;
+    border-radius: 14px;
+    padding: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ev-more-card:hover {
+    transform: translateY(-2px);
+    border-color: #D6B56D;
+  }
+
+  .ev-more-date {
+    min-width: 56px;
+    background: #15513A;
+    color: #FFFFFF;
+    border: 1px solid #D6B56D;
+    border-radius: 10px;
+    padding: 0.45rem 0.35rem;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .ev-more-date strong {
+    display: block;
+    font-size: 1.1rem;
+    color: #D6B56D;
+  }
+
+  .ev-more-date span {
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  .ev-more-body h3 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #0D2E21;
+    margin: 0 0 0.25rem;
+  }
+
+  .ev-more-body p {
+    font-size: 0.82rem;
+    color: rgba(13, 46, 33, 0.76);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ev-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(8, 28, 20, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .ev-lightbox[hidden] {
+    display: none;
+  }
+
+  .ev-lightbox img {
+    max-width: min(92vw, 1080px);
+    max-height: 86vh;
+    border-radius: 14px;
+    border: 2px solid #D6B56D;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+
+  .ev-lightbox-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid #D6B56D;
+    background: #0D2E21;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .ev-showcase-grid,
+    .ev-meta-chips,
+    .ev-more-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .ev-gallery-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<script>
+  const lightbox = document.getElementById('evLightbox');
+  const lightboxImg = document.getElementById('evLightboxImg') as HTMLImageElement | null;
+  const closeBtn = document.getElementById('evLightboxClose');
+  const flyerPoster = document.getElementById('evFlyerPoster');
+
+  function openLightbox(src: string) {
+    if (!lightbox || !lightboxImg || !src) return;
+    lightboxImg.src = src;
+    lightbox.hidden = false;
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+  }
+
+  if (flyerPoster) {
+    const posterImg = flyerPoster.querySelector('.ev-flyer-visual img') as HTMLImageElement | null;
+    flyerPoster.addEventListener('click', () => {
+      if (posterImg?.src) openLightbox(posterImg.src);
+    });
+  }
+
+  document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-lightbox-src');
+      if (src) openLightbox(src);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>

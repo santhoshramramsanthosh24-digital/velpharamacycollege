@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { assetUrl, getAllPagesContent, getEvents, slugifyEvent } from '../../lib/strapi';
+
+const [allCms, strapiEvents] = await Promise.all([getAllPagesContent(), getEvents()]);
+const homeEvents = Array.isArray(allCms.home?.events_highlights?.events) ? allCms.home.events_highlights.events : [];
+const allEventsRaw = strapiEvents.length > 0 ? strapiEvents : homeEvents;
+const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+const events = allEventsRaw.map((ev: any) => {
+  let month = ev.month || '';
+  let day = ev.day || '';
+  let year = ev.year || '';
+  if (ev.date) {
+    const d = new Date(ev.date);
+    if (!Number.isNaN(d.getTime())) {
+      if (!month) month = months[d.getUTCMonth()];
+      if (!day) day = String(d.getUTCDate()).padStart(2, '0');
+      if (!year) year = String(d.getUTCFullYear());
+    }
+  }
+  const text = `${ev.title || ''} ${ev.category || ''}`.toLowerCase();
+  let thumb = assetUrl('assets/images/research-lab-modern.jpg');
+  if (ev.flyer_url) thumb = assetUrl(ev.flyer_url);
+  else if (text.includes('hospital') || text.includes('vmch')) thumb = assetUrl('assets/images/hospital-facility.jpg');
+  else if (text.includes('pharmacovigilance') || text.includes('symposium')) thumb = assetUrl('assets/images/seminar-hall.jpg');
+  else if (text.includes('rural') || text.includes('camp') || text.includes('week')) thumb = assetUrl('assets/images/Group_pic.jpg');
+  return { ...ev, month, day, year, thumb, evSlug: slugifyEvent(ev) };
+});
+---
+
+<BaseLayout
+  title="Upcoming Events & Flyers | VEL Pharmacy College"
+  description="Explore upcoming academic symposia, hospital pharmacy rounds, and clinical workshops at VEL Pharmacy College."
+  currentPage="events"
+>
+  <section class="ev-list-hero">
+    <div class="container">
+      <span class="ev-list-badge">UPCOMING EVENTS &amp; FLYERS</span>
+      <h1>What's Next at VEL Pharmacy College</h1>
+      <p>Click any upcoming event below to view its official flyer poster, programme details, and related campus visuals.</p>
+    </div>
+  </section>
+
+  <section class="ev-list-section">
+    <div class="container">
+      <div class="ev-list-grid">
+        {events.map((ev: any) => (
+          <a href={`/events/${ev.evSlug}`} class="ev-list-card">
+            <div class="ev-list-media">
+              <img src={ev.thumb} alt={ev.title} loading="lazy" />
+              <div class="ev-list-date">
+                <strong>{ev.day}</strong>
+                <span>{ev.month} {ev.year}</span>
+              </div>
+            </div>
+            <div class="ev-list-body">
+              <span class="ev-list-cat">{ev.category || 'Academic Event'}</span>
+              <h2>{ev.title}</h2>
+              <p>{ev.description || ev.venue || 'VEL Pharmacy College, VMCH Campus'}</p>
+              <span class="ev-list-cta">View Event Flyer &amp; Details &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ev-list-hero {
+    background: linear-gradient(155deg, #1E6A4D 0%, #15513A 70%, #0D2E21 100%);
+    color: #FFFFFF;
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    border-bottom: 3px solid #D6B56D;
+  }
+
+  .ev-list-badge {
+    display: inline-block;
+    background: #D6B56D;
+    color: #0D2E21;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    padding: 0.28rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .ev-list-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 0.65rem;
+  }
+
+  .ev-list-hero p {
+    color: rgba(245, 247, 244, 0.88);
+    max-width: 660px;
+    margin: 0;
+  }
+
+  .ev-list-section {
+    background: #F5F7F4;
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+  }
+
+  .ev-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .ev-list-card {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(30, 106, 77, 0.16);
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ev-list-card:hover {
+    transform: translateY(-4px);
+    border-color: #D6B56D;
+    box-shadow: 0 16px 32px rgba(13, 46, 33, 0.12);
+  }
+
+  .ev-list-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #15513A;
+    overflow: hidden;
+  }
+
+  .ev-list-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ev-list-date {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: #0D2E21;
+    border: 1.5px solid #D6B56D;
+    border-radius: 10px;
+    padding: 0.4rem 0.65rem;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .ev-list-date strong {
+    display: block;
+    font-size: 1.15rem;
+    color: #D6B56D;
+  }
+
+  .ev-list-date span {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .ev-list-body {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .ev-list-cat {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #B48A36;
+    margin-bottom: 0.4rem;
+  }
+
+  .ev-list-body h2 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0D2E21;
+    margin: 0 0 0.55rem;
+    line-height: 1.32;
+  }
+
+  .ev-list-body p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: rgba(13, 46, 33, 0.78);
+    margin: 0 0 1rem;
+    flex: 1;
+  }
+
+  .ev-list-cta {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #1E6A4D;
+  }
+
+  @media (max-width: 960px) {
+    .ev-list-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ev-list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

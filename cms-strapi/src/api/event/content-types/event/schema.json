@@ -49,6 +49,22 @@
     "description": {
       "type": "text"
     },
+    "full_content": {
+      "type": "text"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "flyer_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "gallery_images": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
+    },
     "link": {
       "type": "string"
     }

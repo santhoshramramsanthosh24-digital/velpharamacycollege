@@ -1,3 +1,4 @@
+
 ---
 import { assetUrl } from '../lib/strapi';
 
@@ -90,7 +91,40 @@ const navAnnouncement =
     </div>
   </div>
 
-  <!-- Tier 2: Clean Centered Navigation Bar -->
+  <!-- Tier 2: Announcement Marquee Bar -->
+  <div class="announcement-bar" id="announcements" role="region" aria-label="College Announcements">
+    <div class="announcement-container-fluid">
+      <div class="announcement-inner">
+        <div class="announcement-label" aria-label="University Notices">
+          <span class="al-c1">U</span><span class="al-c2">N</span><span class="al-c3">I</span><span class="al-c4">V</span><span class="al-c5">E</span><span class="al-c1">R</span><span class="al-c2">S</span><span class="al-c3">I</span><span class="al-c4">T</span><span class="al-c5">Y</span>
+          <span class="al-gap"></span>
+          <span class="al-c2">N</span><span class="al-c4">O</span><span class="al-c1">T</span><span class="al-c3">I</span><span class="al-c5">C</span><span class="al-c2">E</span><span class="al-c4">S</span>
+        </div>
+        <div class="announcement-marquee-track">
+          <div class="announcement-content">
+            <span class="announcement-segment">
+              <span class="announcement-text">{navAnnouncement}</span>
+              <span class="announcement-pill">ADMISSIONS</span>
+              <span class="announcement-text">Merit-based entry for +2 PCM/PCB students &bull; Call Admissions: {navPhone}</span>
+              <span class="announcement-pill">EVENTS</span>
+              <span class="announcement-text">PCI Approved 4-Year B.Pharm Program (193 Credits &bull; NEP 2020) | Email: {navEmail}</span>
+              <span class="announcement-pill">NOTICE</span>
+            </span>
+            <span class="announcement-segment" aria-hidden="true">
+              <span class="announcement-text">{navAnnouncement}</span>
+              <span class="announcement-pill">ADMISSIONS</span>
+              <span class="announcement-text">Merit-based entry for +2 PCM/PCB students &bull; Call Admissions: {navPhone}</span>
+              <span class="announcement-pill">EVENTS</span>
+              <span class="announcement-text">PCI Approved 4-Year B.Pharm Program (193 Credits &bull; NEP 2020) | Email: {navEmail}</span>
+              <span class="announcement-pill">NOTICE</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 3: Clean Centered Navigation Bar -->
   <div class="header-nav-row">
     <div class="header-nav-container">
       <nav class="site-nav" id="siteNav" aria-label="Main Navigation">
@@ -156,21 +190,6 @@ const navAnnouncement =
           </div>
         </div>
       </nav>
-    </div>
-  </div>
-
-  <!-- Tier 3: Announcement Marquee Bar -->
-  <div class="announcement-bar" id="announcements" role="region" aria-label="College Announcements">
-    <div class="announcement-container-fluid">
-      <div class="announcement-inner">
-        <span class="announcement-badge">Notice</span>
-        <div class="announcement-marquee-track">
-          <div class="announcement-content">
-            <span>★ {navAnnouncement} &bull; Merit-based entry for +2 PCM/PCB students &bull; Call Admissions: {navPhone} &bull; Email: {navEmail} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-            <span>★ {navAnnouncement} &bull; Merit-based entry for +2 PCM/PCB students &bull; Call Admissions: {navPhone} &bull; Email: {navEmail} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </header>

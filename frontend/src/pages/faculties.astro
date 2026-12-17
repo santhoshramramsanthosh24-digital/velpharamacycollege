@@ -7,19 +7,25 @@ const [facultiesRaw, facPageCms] = await Promise.all([
   getPageContent('faculties_page'),
 ]);
 
-const faculties = facultiesRaw.map((f: any) => ({
-  ...f,
-  image: f.image ? assetUrl(f.image) : '',
-  specializations: Array.isArray(f.specializations) ? f.specializations : [],
-  subjects: Array.isArray(f.subjects) ? f.subjects : [],
-  achievements: Array.isArray(f.achievements) ? f.achievements : [],
-}));
-
-const banner = facPageCms.banner || {};
-
 function getCleanFacultyName(name: string): string {
   return (name || '').trim().replace(/^(Dr\.|Mrs\.|Mr\.|Ms\.|Prof\.)\s*/i, '').trim();
 }
+
+const faculties = facultiesRaw
+  .map((f: any) => ({
+    ...f,
+    image: f.image ? assetUrl(f.image) : '',
+    specializations: Array.isArray(f.specializations) ? f.specializations : [],
+    subjects: Array.isArray(f.subjects) ? f.subjects : [],
+    achievements: Array.isArray(f.achievements) ? f.achievements : [],
+  }))
+  .sort((a: any, b: any) =>
+    getCleanFacultyName(a.name || '').localeCompare(getCleanFacultyName(b.name || ''), undefined, {
+      sensitivity: 'base',
+    })
+  );
+
+const banner = facPageCms.banner || {};
 
 const availableLetters = new Set<string>();
 const deptCounts: Record<string, number> = {};
@@ -97,7 +103,7 @@ const customSchema = {
   </section>
 
   <!-- LIVE ACADEMIC CADRE STATS STRIP -->
-  <div class="faculty-quick-stats-bar" style="background: #FFFFFF; border-bottom: 1px solid #D6B56D; padding: 1.25rem 0;">
+  <!--<div class="faculty-quick-stats-bar" style="background: #FFFFFF; border-bottom: 1px solid #D6B56D; padding: 1.25rem 0;">
     <div class="container-wide">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem; text-align: center;">
         <div>
@@ -122,7 +128,7 @@ const customSchema = {
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 
   <!-- INTERACTIVE FACULTY CONTROL BAR -->
   <section class="faculty-controls-section" aria-label="Search and Filter Faculty">
@@ -211,23 +217,6 @@ const customSchema = {
               </div>
 
               <div class="faculty-card-body">
-                <div class={`faculty-dept-badge dept-badge-${fac.dept_slug || 'chemistry'}`}>
-                  {fac.dept_slug === 'chemistry' ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
-                  ) : fac.dept_slug === 'pharmacology' ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
-                  ) : fac.dept_slug === 'pharmacognosy' ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 4 13C4 8.5 8 3 12 2c4 1 8 6.5 8 11a7 7 0 0 1-7 7Zm0 0v-8" /></svg>
-                  ) : fac.dept_slug === 'pharmaceutics' ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31M14 9.3V1.99M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0" /></svg>
-                  ) : fac.dept_slug === 'practice' ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
-                  ) : (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
-                  )}
-                  <span>{fac.department || ''}</span>
-                </div>
-
                 <h2 class="faculty-card-name">{fac.name || ''}</h2>
                 <div class="faculty-card-designation">{fac.designation || ''}</div>
 
@@ -246,7 +235,7 @@ const customSchema = {
 
                 <div class="faculty-card-footer">
                   <button type="button" class="btn-open-dossier" aria-label={`Open detailed card for ${fac.name || ''}`}>
-                    <span>View Full Details &amp; Dossier</span>
+                    <span>View Full Details</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                       <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                     </svg>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { assetUrl, getAllPagesContent, getContactSettings, getEvents, getHomePageData } from '../lib/strapi';
+import { assetUrl, getAllPagesContent, getContactSettings, getEvents, getHomePageData, slugifyEvent } from '../lib/strapi';
 
 const [allCms, contactCfg, strapiHome, strapiEvents] = await Promise.all([
   getAllPagesContent(),
@@ -398,7 +398,7 @@ const customSchema = {
     <div class="container">
       <div class="campus-pulse-grid">
         <!-- LEFT COLUMN: HIGHLIGHTS CAROUSEL -->
-        <div class="cp-highlights-col">
+        <div class="cp-highlights-col motion-from-left">
           <div class="cp-left-header">
             <span class="cp-eyebrow-light">{eventsHighlights.subtitle || 'CAMPUS PULSE'}</span>
             <h2 class="cp-heading-light" id="eventsHighlightsTitle">{eventsHighlights.highlights_title || 'VPC Highlights'}</h2>
@@ -451,7 +451,7 @@ const customSchema = {
         </div>
 
         <!-- RIGHT COLUMN: UPCOMING EVENTS -->
-        <div class="cp-events-card">
+        <div class="cp-events-card motion-from-right delay-1">
           <div class="cp-events-header">
             <span class="cp-eyebrow-gold">UPCOMING EVENTS</span>
             <h2 class="cp-heading-dark">{eventsHighlights.events_title || "What's Next at VEL Pharmacy College"}</h2>
@@ -459,7 +459,7 @@ const customSchema = {
 
           <div class="cp-events-list">
             {activeUpcomingEvents.slice(0, 5).map((ev: any) => (
-              <a href={linkHref(ev.link, '/enquiry')} class="cp-event-row" data-event-date={ev.date || ''} title={ev.title}>
+              <a href={`/events/${slugifyEvent(ev)}`} class="cp-event-row" data-event-date={ev.date || ''} title={ev.title}>
                 <div class="cp-date-box">
                   <span class="cp-date-day">{ev.day}</span>
                   <span class="cp-date-mon">{ev.month}</span>

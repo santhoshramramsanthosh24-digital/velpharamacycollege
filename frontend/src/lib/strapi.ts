@@ -153,9 +153,27 @@ export async function getHomePageData(): Promise<Record<string, any>> {
   return (pagesFallback as any).home || {};
 }
 
+export function slugifyEvent(ev: any): string {
+  if (ev?.slug) return String(ev.slug).trim();
+  const base = String(ev?.title || ev?.documentId || ev?.id || 'event')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return base || 'event';
+}
+
 export async function getEvents(): Promise<any[]> {
-  const res = await strapiFetch<{ data?: any[] }>('/events?sort=date:asc&pagination[pageSize]=100');
-  if (res?.data && res.data.length > 0) return res.data;
+  await getStrapiMediaMap();
+  const res = await strapiFetch<{ data?: any[] }>('/events?populate=*&sort=date:asc&pagination[pageSize]=100');
+  if (res?.data && res.data.length > 0) {
+    return res.data.map((ev: any) => ({
+      ...ev,
+      flyer_url: ev.flyer_image?.url || ev.flyer_url || '',
+      gallery_urls: Array.isArray(ev.gallery_images)
+        ? ev.gallery_images.map((g: any) => g?.url).filter(Boolean)
+        : [],
+    }));
+  }
   return (pagesFallback as any).home?.events_highlights?.events || [];
 }
 

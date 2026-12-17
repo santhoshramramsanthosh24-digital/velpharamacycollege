@@ -88,13 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastScrollY = Math.max(0, window.pageYOffset || document.documentElement.scrollTop || 0);
     let accumulatedDelta = 0;
     let isTicking = false;
-    let isTransitioning = false;
+    let cooldownUntil = 0;
     let transitionTimer = null;
 
-    const TOP_ZONE = 40;           // Near top: always keep logo, menus & notice fully visible
-    const MIN_SCROLL_TO_HIDE = 260;// Only hide after scrolling past the header itself
-    const DELTA_HIDE = 45;         // Accumulated downward scroll needed to hide
-    const DELTA_SHOW = -30;        // Accumulated upward scroll needed to reveal
+    const TOP_ZONE = 40;            // Near top: always keep logo, menus & notice fully visible
+    const MIN_SCROLL_TO_HIDE = 360; // High enough that header collapse never drops scrollY into top zone
+    const DELTA_HIDE = 55;          // Accumulated downward scroll needed to hide
+    const DELTA_SHOW = -45;         // Accumulated upward scroll needed to reveal
 
     const setHeaderHidden = (hidden) => {
       const isCurrentlyHidden = header.classList.contains('menu-notice-hidden');
@@ -107,12 +107,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       accumulatedDelta = 0;
-      isTransitioning = true;
+      cooldownUntil = Date.now() + 500;
       if (transitionTimer) clearTimeout(transitionTimer);
       transitionTimer = setTimeout(() => {
-        isTransitioning = false;
         lastScrollY = Math.max(0, window.pageYOffset || document.documentElement.scrollTop || 0);
-      }, 320);
+        accumulatedDelta = 0;
+      }, 360);
     };
 
     const updateHeader = () => {
@@ -126,11 +126,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Add elevated shadow when scrolled
-      if (currentScrollY > 15) {
+      // Add elevated shadow when scrolled (with hysteresis to avoid flicker)
+      if (currentScrollY > 30) {
         header.classList.add('scrolled');
-      } else {
+      } else if (currentScrollY < 10) {
         header.classList.remove('scrolled');
+      }
+
+      // Ignore scroll events triggered by the header's own CSS height transition
+      if (Date.now() < cooldownUntil) {
+        lastScrollY = currentScrollY;
+        isTicking = false;
+        return;
       }
 
       // 1. Near the top of the page: always show logo, menus & notice
@@ -141,42 +148,27 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // If we are currently transitioning, ignore intermediate scroll events
-      if (isTransitioning) {
-        lastScrollY = currentScrollY;
-        isTicking = false;
-        return;
-      }
-
       const delta = currentScrollY - lastScrollY;
 
-      // Ignore sub-pixel / micro-scroll jitter (< 2px)
-      if (Math.abs(delta) < 2) {
+      // Ignore sub-pixel / micro-scroll jitter (< 3px)
+      if (Math.abs(delta) < 3) {
         isTicking = false;
         return;
       }
 
-      // 2. Only consider hiding once past the header
-      if (currentScrollY > MIN_SCROLL_TO_HIDE) {
-        // Reset accumulated delta if direction reverses
-        if ((delta > 0 && accumulatedDelta < 0) || (delta < 0 && accumulatedDelta > 0)) {
-          accumulatedDelta = 0;
-        }
-        accumulatedDelta += delta;
+      // Reset accumulated delta if scroll direction reverses
+      if ((delta > 0 && accumulatedDelta < 0) || (delta < 0 && accumulatedDelta > 0)) {
+        accumulatedDelta = 0;
+      }
+      accumulatedDelta += delta;
 
-        // Scrolling DOWN: Menus & Notice smoothly hide
-        if (accumulatedDelta >= DELTA_HIDE) {
-          setHeaderHidden(true);
-        }
-        // Scrolling UP: Menus & Notice smoothly slide back down into view
-        else if (accumulatedDelta <= DELTA_SHOW) {
-          setHeaderHidden(false);
-        }
-      } else {
-        // Buffer zone: if scrolling up, reveal
-        if (delta < -10) {
-          setHeaderHidden(false);
-        }
+      // 2. Scrolling DOWN past threshold: Menus & Notice smoothly hide
+      if (currentScrollY > MIN_SCROLL_TO_HIDE && accumulatedDelta >= DELTA_HIDE) {
+        setHeaderHidden(true);
+      }
+      // 3. Scrolling UP deliberately: Menus & Notice smoothly slide back down
+      else if (accumulatedDelta <= DELTA_SHOW) {
+        setHeaderHidden(false);
       }
 
       lastScrollY = currentScrollY;
@@ -184,13 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addEventListener('scroll', () => {
-      if (!isTicking) {
-        window.requestAnimationFrame(updateHeader);
-        isTicking = true;
-      }
-    }, { passive: true });
-
-    window.addEventListener('resize', () => {
       if (!isTicking) {
         window.requestAnimationFrame(updateHeader);
         isTicking = true;
