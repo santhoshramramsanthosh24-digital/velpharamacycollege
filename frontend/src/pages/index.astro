@@ -250,7 +250,12 @@ const customSchema = {
       <div class="vpc-split-hero__grid">
         <!-- Left Editorial Column (Pinned to Side) -->
         <div class="vpc-split-hero__left">
-          <h1 class="vpc-split-hero__title">VEL Pharmacy College</h1>
+          <h1 class="vpc-split-hero__title" aria-label="VEL Pharmacy College">
+            <span class="vpc-type-ghost" aria-hidden="true">VEL Pharmacy College</span>
+            <span class="vpc-type-live-wrap" aria-hidden="true">
+              <span id="heroTypeLive"></span><span class="vpc-type-cursor" id="heroTypeCursor"></span>
+            </span>
+          </h1>
           <p class="vpc-split-hero__sub">
             Vels Institute of Science, Technology &amp; Advanced Studies (VISTAS)
           </p>
@@ -976,6 +981,27 @@ const customSchema = {
             autoTimer = setInterval(() => showSlide(currentIdx + 1), 6000);
           }
         });
+      }
+
+      // Hero Title Typewriter (starts after left text & right video slide-in)
+      const typeLiveEl = document.getElementById('heroTypeLive');
+      const typeCursorEl = document.getElementById('heroTypeCursor');
+      if (typeLiveEl) {
+        const fullTitle = 'VEL Pharmacy College';
+        let charPos = 0;
+        typeLiveEl.textContent = '';
+        setTimeout(() => {
+          const typeInterval = setInterval(() => {
+            charPos++;
+            typeLiveEl.textContent = fullTitle.slice(0, charPos);
+            if (charPos >= fullTitle.length) {
+              clearInterval(typeInterval);
+              if (typeCursorEl) {
+                setTimeout(() => typeCursorEl.classList.add('is-done'), 1000);
+              }
+            }
+          }, 50);
+        }, 700);
       }
 
       // Placements Pathways Horizontal Scroll Arrows
