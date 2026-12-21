@@ -623,4 +623,144 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+
+  // 8. Ultra-Smooth Butter Wheel Scrolling (Lenis) + Stadum GSAP Motion
+  let lenisInstance = null;
+  if (typeof Lenis !== 'undefined') {
+    lenisInstance = new Lenis({
+      duration: 1.45,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
+    });
+
+    function lenisRaf(time) {
+      lenisInstance.raf(time);
+      requestAnimationFrame(lenisRaf);
+    }
+    requestAnimationFrame(lenisRaf);
+
+    if (typeof ScrollTrigger !== 'undefined') {
+      lenisInstance.on('scroll', ScrollTrigger.update);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          lenisInstance.scrollTo(target, { duration: 1.3 });
+        }
+      });
+    });
+  }
+
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Helper: clean SplitText word+char splitter
+    const splitIntoChars = (el) => {
+      const rawText = (el.textContent || '').trim();
+      if (!rawText || el.querySelector('a, button, svg')) return [];
+      el.dataset.splitDone = '1';
+      el.setAttribute('aria-label', rawText);
+      el.textContent = '';
+      const chars = [];
+      rawText.split(/\s+/).forEach((word, wIdx, arr) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'text-anim-word';
+        wordSpan.setAttribute('aria-hidden', 'true');
+        for (const ch of word) {
+          const charSpan = document.createElement('span');
+          charSpan.className = 'text-anim-char';
+          charSpan.textContent = ch;
+          wordSpan.appendChild(charSpan);
+          chars.push(charSpan);
+        }
+        el.appendChild(wordSpan);
+        if (wIdx < arr.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+      return chars;
+    };
+
+    // 8b. Stadum .text-anim on Eyebrows / Subtitles (power2.out, x: 20, stagger: 0.025)
+    document.querySelectorAll('.section-subtitle, .cp-eyebrow-light, .cp-eyebrow-gold, .vp-dash-eyebrow').forEach((el) => {
+      if (el.closest('#heroSection') || el.dataset.splitDone === '1') return;
+      const chars = splitIntoChars(el);
+      if (chars.length > 0) {
+        gsap.from(chars, {
+          duration: 1.5,
+          delay: 0.08,
+          x: 20,
+          autoAlpha: 0,
+          stagger: 0.025,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        });
+      }
+    });
+
+    // 8c. Stadum .text-anim2 on Section Headings (back.out(1.7), x: 50, stagger: 0.02)
+    document.querySelectorAll('.section-title, .cp-heading-light, .cp-heading-dark, .vp-dash-title, .cta-banner h2').forEach((el) => {
+      if (el.closest('#heroSection') || el.dataset.splitDone === '1') return;
+      const chars = splitIntoChars(el);
+      if (chars.length > 0) {
+        gsap.set(el, { perspective: 400 });
+        gsap.set(chars, { opacity: 0, x: 50 });
+        gsap.to(chars, {
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          x: 0,
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          ease: 'back.out(1.7)',
+          stagger: 0.02,
+        });
+      }
+    });
+
+    // 8d. Stadum .reveal Curtain Reveal on Showcase Images (zero competing CSS transitions)
+    document.querySelectorAll('.course-spotlight-img, .vp-flyer-card, .vp-achiever-wide').forEach((box) => {
+      const img = box.querySelector('img');
+      if (!img) return;
+      box.classList.remove('fade-up', 'scroll-animate');
+      box.classList.add('vpc-curtain-reveal');
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: box, start: 'top 88%', toggleActions: 'play none none none' },
+      });
+      tl.set(box, { autoAlpha: 1 })
+        .from(box, { xPercent: -100, duration: 1, ease: 'power2.out' })
+        .from(img, { xPercent: 100, scale: 1, duration: 1, ease: 'power2.out' }, '<');
+    });
+
+    // 8e. Stadum .gsap-parallax Scrub Parallax on Card Media (zero CSS transition lag)
+    document.querySelectorAll('.research-img-wrap, .pillar-img-wrap').forEach((wrap) => {
+      const img = wrap.querySelector('img');
+      if (!img) return;
+      img.classList.add('vpc-parallax-img');
+      gsap.fromTo(
+        img,
+        { yPercent: -12, scale: 1.18 },
+        {
+          yPercent: 12,
+          scale: 1.18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+    });
+  }
+
+  // 8f. Subtle Stadum-style floating motion on pillar badges
+  document.querySelectorAll('.pillar-badge-pill').forEach((badge) => {
+    badge.classList.add('movingY');
+  });
 });

@@ -89,7 +89,7 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -8392,24 +8392,57 @@ iframe {
   margin: 0;
 }
 
+.cp-events-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  height: 0;
+  min-height: 480px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 94%, transparent 100%);
+}
+
+.cp-events-viewport::before {
+  content: '';
+  position: absolute;
+  left: 36px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(to bottom, #D6B56D, rgba(30, 106, 77, 0.22));
+  z-index: 0;
+}
+
+.cp-events-track {
+  display: flex;
+  flex-direction: column;
+  animation: cpEventsScroll 22s linear infinite;
+  will-change: transform;
+}
+
+.cp-events-viewport:hover .cp-events-track {
+  animation-play-state: paused;
+}
+
+@keyframes cpEventsScroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
 .cp-events-list {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 0.9rem;
-  flex: 1;
+  padding-bottom: 0.9rem;
 }
 
 .cp-events-list::before {
-  content: '';
-  position: absolute;
-  left: 36px;
-  top: 24px;
-  bottom: 24px;
-  width: 2px;
-  background: linear-gradient(to bottom, #D6B56D, rgba(30, 106, 77, 0.2));
-  z-index: 0;
+  display: none;
 }
 
 .cp-event-row {
@@ -8499,6 +8532,11 @@ iframe {
   .campus-pulse-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+  .cp-events-viewport {
+    height: 420px;
+    min-height: 420px;
+    flex: none;
   }
 }
 
@@ -11066,6 +11104,7 @@ iframe {
 }
 
 .vpc-split-hero__left {
+  margin-top: -22px;
   animation: vpcHeroFromLeft 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: transform, opacity;
 }
@@ -11211,6 +11250,7 @@ iframe {
 /* Puzzle-Piece Video Showcase (Steady & Crisp, with Gold Silhouette Shadow) */
 .vpc-puzzle-stage {
   position: relative;
+  top: -16px;
   width: 100%;
   aspect-ratio: 16 / 9.5;
   transform: scale(1.03);
@@ -11241,16 +11281,18 @@ iframe {
 }
 
 .vpc-puzzle-box .vpc-hero-v3__fs-btn {
-  top: 12%;
-  right: 11%;
+  top: 24%;
+  right: 3.5%;
 }
 
 .vpc-puzzle-box .vpc-hero-v3__media-btn {
-  bottom: 12%;
-  right: 11%;
+  bottom: 24%;
+  right: 3.5%;
+  left: auto;
 }
 
 .vpc-puzzle-stage.has-fullscreen {
+  top: 0 !important;
   transform: none !important;
   z-index: 10000 !important;
 }
@@ -11313,6 +11355,9 @@ iframe {
     width: 100%;
     max-width: 620px;
     margin: 0 auto;
+  }
+  .vpc-split-hero__left {
+    margin-top: 0;
   }
   .vpc-split-hero__right {
     display: flex;
@@ -11687,4 +11732,81 @@ iframe {
   font-weight: 700;
   color: #1E6A4D;
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   STADUM-STYLE SMOOTH SCROLL, SPLIT-TEXT, CURTAIN REVEAL & MOVING MOTION
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.text-anim-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.text-anim-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.vpc-curtain-reveal {
+  overflow: hidden !important;
+  transition: none !important;
+}
+
+.vpc-curtain-reveal img,
+.vpc-parallax-img {
+  transition: none !important;
+  will-change: transform;
+}
+
+@keyframes vpcMovingX {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes vpcMovingY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.movingX {
+  animation: vpcMovingX 5.5s ease-in-out infinite;
+}
+
+.movingY {
+  animation: vpcMovingY 4.5s ease-in-out infinite;
+}
+
+.pillar-card,
+.research-card,
+.vp-flyer-card,
+.vp-achiever-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.pillar-card:hover,
+.research-card:hover {
+  transform: translateY(-6px);
 }
