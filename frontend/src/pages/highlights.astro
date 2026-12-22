@@ -263,8 +263,14 @@ const availableYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a)
     .notice-lightbox-title { font-size: 1.05rem; font-weight: 700; margin: 0; color: #F5F7F4; line-height: 1.35; }
     .notice-lightbox-close { background: rgba(255, 255, 255, 0.2); border: none; color: #F5F7F4; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; flex-shrink: 0; }
     .notice-lightbox-close:hover { background: rgba(255, 255, 255, 0.35); transform: rotate(90deg); }
-    .notice-lightbox-body { padding: 1.25rem; overflow-y: auto; text-align: center; background: #1E6A4D; display: flex; align-items: center; justify-content: center; min-height: 320px; }
-    .notice-lightbox-body img { max-width: 100%; max-height: 65vh; object-fit: contain; margin: 0 auto; border-radius: var(--radius-md); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    .notice-lightbox-body { padding: 1.25rem; overflow-y: auto; text-align: center; background: #1E6A4D; display: flex; flex-direction: column; align-items: center; gap: 1rem; min-height: 320px; }
+    .notice-lightbox-body img#noticeModalImg { max-width: 100%; max-height: 52vh; object-fit: contain; margin: 0 auto; border-radius: var(--radius-md); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    .notice-related-wrap { width: 100%; text-align: left; border-top: 1px solid rgba(214, 181, 109, 0.35); padding-top: 0.9rem; }
+    .notice-related-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #D6B56D; margin-bottom: 0.6rem; display: block; }
+    .notice-related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.65rem; }
+    .notice-related-thumb { padding: 0; border: 2px solid rgba(214, 181, 109, 0.4); border-radius: 8px; overflow: hidden; background: #0D2E21; aspect-ratio: 16 / 10; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .notice-related-thumb:hover, .notice-related-thumb.is-active { border-color: #D6B56D; transform: translateY(-2px); box-shadow: 0 0 0 2px #D6B56D; }
+    .notice-related-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .notice-lightbox-footer { padding: 0.85rem 1.35rem; background: #F5F7F4; border-top: 1px solid #D6B56D; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
     @media (max-width: 991px) {
       .hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -359,6 +365,15 @@ const availableYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a)
           const isHidden = activeFilter !== 'all' && (hl.category || '') !== activeFilter;
           const noticeImg = assetUrl(hl.notice_image || 'assets/images/campus-front.jpg');
           const dParts = parseHighlightDate(hl.date);
+          const cmsGallery = Array.isArray(hl.gallery_images) ? hl.gallery_images.map((g: string) => assetUrl(g)) : [];
+          const fallbackRelated = [
+            assetUrl('assets/images/campus-main-entrance.jpg'),
+            assetUrl('assets/images/pharmacy-lab-main.jpg'),
+            assetUrl('assets/images/hospital-facility.jpg'),
+            assetUrl('assets/images/seminar-hall.jpg'),
+          ].filter((u) => u !== noticeImg);
+          const relatedGallery = Array.from(new Set([noticeImg, ...(cmsGallery.length > 0 ? cmsGallery : fallbackRelated.slice(0, 3))]));
+          const galleryJson = JSON.stringify(relatedGallery);
           return (
             <article
               class="hl-card"
@@ -373,6 +388,7 @@ const availableYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a)
                 data-title={hl.title || ''}
                 data-img={noticeImg}
                 data-ref={hl.circular_no || ''}
+                data-gallery={galleryJson}
                 title="Click to preview notice image"
               >
                 <img src={noticeImg} alt={hl.title || ''} class="hl-card-img" loading="lazy" />
@@ -394,6 +410,7 @@ const availableYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a)
                     data-title={hl.title || ''}
                     data-img={noticeImg}
                     data-ref={hl.circular_no || ''}
+                    data-gallery={galleryJson}
                   >
                     <span>View Details &rarr;</span>
                   </button>
@@ -420,6 +437,10 @@ const availableYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a)
       </div>
       <div class="notice-lightbox-body">
         <img src="" alt="Notice Document" id="noticeModalImg" />
+        <div class="notice-related-wrap" id="noticeModalRelatedWrap">
+          <span class="notice-related-label">Related Images</span>
+          <div class="notice-related-grid" id="noticeModalGallery"></div>
+        </div>
       </div>
       <div class="notice-lightbox-footer">
         <span id="noticeModalRef" style="font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.85rem; color: var(--color-primary-dark); font-weight: 700;"></span>
@@ -434,101 +455,159 @@ const availableYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a)
   </div>
 
   <script is:inline>
-    document.addEventListener('DOMContentLoaded', function () {
-      const filterButtons = document.querySelectorAll('.hl-filter-chip');
-      const cards = document.querySelectorAll('.hl-card');
-      const searchInput = document.getElementById('hlSearchInput');
-      const yearSelect = document.getElementById('hlYearSelect');
-      const showingCount = document.getElementById('hlShowingCount');
-      const modal = document.getElementById('noticeModal');
-      const modalTitle = document.getElementById('noticeModalTitle');
-      const modalImg = document.getElementById('noticeModalImg');
-      const modalRef = document.getElementById('noticeModalRef');
-      const modalDownload = document.getElementById('noticeModalDownload');
-      const modalCloseBtn = document.getElementById('noticeModalCloseBtn');
+    (function () {
+      function initHighlightsPage() {
+        const filterButtons = document.querySelectorAll('.hl-filter-chip');
+        const cards = document.querySelectorAll('.hl-card');
+        const searchInput = document.getElementById('hlSearchInput');
+        const yearSelect = document.getElementById('hlYearSelect');
+        const showingCount = document.getElementById('hlShowingCount');
+        const modal = document.getElementById('noticeModal');
+        const modalTitle = document.getElementById('noticeModalTitle');
+        const modalImg = document.getElementById('noticeModalImg');
+        const modalRef = document.getElementById('noticeModalRef');
+        const modalDownload = document.getElementById('noticeModalDownload');
+        const modalCloseBtn = document.getElementById('noticeModalCloseBtn');
 
-      let currentFilter = 'all';
-      const urlParams = new URLSearchParams(window.location.search);
-      const initialFilter = urlParams.get('filter');
-      if (initialFilter) {
-        const targetChip = document.querySelector('.hl-filter-chip[data-filter="' + initialFilter + '"]');
-        if (targetChip) {
-          currentFilter = initialFilter;
-          filterButtons.forEach(function (b) { b.classList.remove('active'); });
-          targetChip.classList.add('active');
+        let currentFilter = 'all';
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialFilter = urlParams.get('filter');
+        if (initialFilter) {
+          const targetChip = document.querySelector('.hl-filter-chip[data-filter="' + initialFilter + '"]');
+          if (targetChip) {
+            currentFilter = initialFilter;
+            filterButtons.forEach(function (b) { b.classList.remove('active'); });
+            targetChip.classList.add('active');
+          }
         }
-      }
 
-      if (window.location.hash) {
-        const hashTarget = document.querySelector(window.location.hash);
-        if (hashTarget) {
-          setTimeout(function () {
-            hashTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            hashTarget.classList.add('hl-card-focused');
-          }, 250);
+        if (window.location.hash && window.location.hash.length > 1) {
+          const rawId = decodeURIComponent(window.location.hash.slice(1));
+          const hashTarget = document.getElementById(rawId);
+          if (hashTarget) {
+            setTimeout(function () {
+              hashTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              hashTarget.classList.add('hl-card-focused');
+            }, 250);
+          }
         }
-      }
 
-      function applyAllFilters() {
-        const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
-        const yr = yearSelect ? yearSelect.value : 'all';
-        let visible = 0;
-        cards.forEach(function (card) {
-          const cat = card.getAttribute('data-category') || '';
-          const cardYr = card.getAttribute('data-year') || '';
-          const txt = card.getAttribute('data-search') || '';
-          const matchCat = currentFilter === 'all' || cat === currentFilter;
-          const matchYr = yr === 'all' || cardYr === yr;
-          const matchSearch = !q || txt.indexOf(q) !== -1;
-          const show = matchCat && matchYr && matchSearch;
-          card.style.display = show ? 'flex' : 'none';
-          if (show) visible++;
+        function applyAllFilters() {
+          const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+          const yr = yearSelect ? yearSelect.value : 'all';
+          let visible = 0;
+          cards.forEach(function (card) {
+            const cat = card.getAttribute('data-category') || '';
+            const cardYr = card.getAttribute('data-year') || '';
+            const txt = card.getAttribute('data-search') || '';
+            const matchCat = currentFilter === 'all' || cat === currentFilter;
+            const matchYr = yr === 'all' || cardYr === yr;
+            const matchSearch = !q || txt.indexOf(q) !== -1;
+            const show = matchCat && matchYr && matchSearch;
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
+          });
+          if (showingCount) {
+            showingCount.textContent = visible > 0
+              ? 'Showing 1\u2013' + visible + ' of ' + cards.length + ' highlights'
+              : 'No highlights match your filter';
+          }
+        }
+
+        filterButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentFilter = this.getAttribute('data-filter') || 'all';
+            filterButtons.forEach(function (b) { b.classList.remove('active'); });
+            this.classList.add('active');
+            applyAllFilters();
+          });
         });
-        if (showingCount) {
-          showingCount.textContent = visible > 0
-            ? 'Showing 1\u2013' + visible + ' of ' + cards.length + ' highlights'
-            : 'No highlights match your filter';
-        }
-      }
 
-      filterButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          currentFilter = this.getAttribute('data-filter') || 'all';
-          filterButtons.forEach(function (b) { b.classList.remove('active'); });
-          this.classList.add('active');
-          applyAllFilters();
-        });
-      });
+        if (searchInput) searchInput.addEventListener('input', applyAllFilters);
+        if (yearSelect) yearSelect.addEventListener('change', applyAllFilters);
+        applyAllFilters();
 
-      if (searchInput) searchInput.addEventListener('input', applyAllFilters);
-      if (yearSelect) yearSelect.addEventListener('change', applyAllFilters);
-      applyAllFilters();
+        function openNoticeFromTrigger(trigger) {
+          if (!trigger || !modal || !modalImg || !modalTitle) return;
+          const title = trigger.getAttribute('data-title') || '';
+          const img = trigger.getAttribute('data-img') || '';
+          const ref = trigger.getAttribute('data-ref') || '';
+          let gallery = [];
+          try {
+            gallery = JSON.parse(trigger.getAttribute('data-gallery') || '[]');
+          } catch (err) {}
+          if (!Array.isArray(gallery) || gallery.length === 0) gallery = [img];
 
-      document.querySelectorAll('.btn-open-notice').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          const title = this.getAttribute('data-title');
-          const img = this.getAttribute('data-img');
-          const ref = this.getAttribute('data-ref');
           modalTitle.textContent = title;
           modalImg.src = img;
           modalImg.alt = title;
-          modalRef.textContent = ref;
-          modalDownload.href = img;
+          if (modalRef) modalRef.textContent = ref;
+          if (modalDownload) modalDownload.href = img;
+
+          const galleryEl = document.getElementById('noticeModalGallery');
+          if (galleryEl) {
+            galleryEl.innerHTML = '';
+            gallery.forEach(function (src, idx) {
+              const thumbBtn = document.createElement('button');
+              thumbBtn.type = 'button';
+              thumbBtn.className = 'notice-related-thumb' + (src === img ? ' is-active' : '');
+              thumbBtn.setAttribute('aria-label', 'View related image ' + (idx + 1));
+              const tImg = document.createElement('img');
+              tImg.src = src;
+              tImg.alt = title + ' - image ' + (idx + 1);
+              thumbBtn.appendChild(tImg);
+              thumbBtn.addEventListener('click', function () {
+                modalImg.src = src;
+                if (modalDownload) modalDownload.href = src;
+                galleryEl.querySelectorAll('.notice-related-thumb').forEach(function (el) {
+                  el.classList.remove('is-active');
+                });
+                thumbBtn.classList.add('is-active');
+              });
+              galleryEl.appendChild(thumbBtn);
+            });
+          }
+
           modal.classList.add('open');
           document.body.style.overflow = 'hidden';
-        });
-      });
+        }
 
-      function closeModal() {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
+        document.addEventListener('click', function (e) {
+          const target = e.target;
+          if (!(target instanceof Element)) return;
+          const btn = target.closest('.btn-open-notice');
+          if (btn) {
+            e.preventDefault();
+            openNoticeFromTrigger(btn);
+            return;
+          }
+          const card = target.closest('.hl-card');
+          if (card && !target.closest('a')) {
+            const cardTrigger = card.querySelector('.btn-open-notice');
+            if (cardTrigger) {
+              e.preventDefault();
+              openNoticeFromTrigger(cardTrigger);
+            }
+          }
+        });
+
+        function closeModal() {
+          if (!modal) return;
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+        if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
+        });
       }
-      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
-      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
-      });
-    });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHighlightsPage);
+      } else {
+        initHighlightsPage();
+      }
+    })();
   </script>
 </BaseLayout>

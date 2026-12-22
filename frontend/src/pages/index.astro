@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { assetUrl, getAllPagesContent, getContactSettings, getEvents, getHomePageData, slugifyEvent } from '../lib/strapi';
+import { assetUrl, getAllPagesContent, getContactSettings, getEvents, getHighlights, getHomePageData, slugifyEvent } from '../lib/strapi';
 
-const [allCms, contactCfg, strapiHome, strapiEvents] = await Promise.all([
+const [allCms, contactCfg, strapiHome, strapiEvents, strapiHighlights] = await Promise.all([
   getAllPagesContent(),
   getContactSettings(),
   getHomePageData(),
   getEvents(),
+  getHighlights(),
 ]);
 const homeFallback = allCms.home || allCms.home_hero || {};
 const homeCms = { ...homeFallback, ...strapiHome };
@@ -75,7 +76,56 @@ const placements = {
   stat_3_label: strapiHome.placements_stat_3_label || homeFallback.placements?.stat_3_label,
   stat_4_num: strapiHome.placements_stat_4_num || homeFallback.placements?.stat_4_num,
   stat_4_label: strapiHome.placements_stat_4_label || homeFallback.placements?.stat_4_label,
+  stat_5_num: strapiHome.placements_stat_5_num || '50+',
+  stat_5_label: strapiHome.placements_stat_5_label || 'Pharma & hospital recruiters',
 };
+
+const placementGalleryImgs: string[] =
+  Array.isArray(strapiHome.placement_gallery_urls) && strapiHome.placement_gallery_urls.length > 0
+    ? strapiHome.placement_gallery_urls.map((u: string) => assetUrl(u))
+    : [
+        assetUrl('assets/images/campus-front.jpg'),
+        assetUrl('assets/images/pharmacy-lab-main.jpg'),
+        assetUrl('assets/images/hospital-facility.jpg'),
+        assetUrl('assets/images/Group_pic.jpg'),
+      ];
+
+const defaultPartners = [
+  'Sun Pharma',
+  'Cipla',
+  "Dr. Reddy's",
+  'Apollo Pharmacy',
+  'Biocon',
+  'Lupin',
+  'Zydus Lifesciences',
+  'Pfizer',
+  'Aurobindo Pharma',
+  'VMCH Hospital',
+];
+const partnerNames: string[] = strapiHome.recruiting_partners
+  ? String(strapiHome.recruiting_partners)
+      .split(',')
+      .map((s: string) => s.trim())
+      .filter(Boolean)
+  : defaultPartners;
+const recruitingPartners = partnerNames.map((name: string) => {
+  const words = name.replace(/[^A-Za-z0-9\s]/g, '').trim().split(/\s+/);
+  const code = words.length >= 2 ? `${words[0][0]}${words[1][0]}`.toUpperCase() : name.slice(0, 2).toUpperCase();
+  return { name, code };
+});
+
+const achieverCards =
+  Array.isArray(strapiHome.placement_achiever_cards) && strapiHome.placement_achiever_cards.length > 0
+    ? strapiHome.placement_achiever_cards.map((c: any) => ({
+        title: c.item_title || c.label || 'Campus Training',
+        link: linkHref(c.url, '/facilities'),
+        image: assetUrl(c.image_url || 'assets/images/hospital-facility.jpg'),
+      }))
+    : [
+        { title: 'VMCH Hospital Immersion', link: '/facilities#hospital', image: assetUrl('assets/images/hospital-facility.jpg') },
+        { title: 'Analytical & R&D Labs', link: '/facilities#labs', image: assetUrl('assets/images/research-lab-modern.jpg') },
+        { title: 'Placement & Career Drives', link: '/highlights', image: assetUrl('assets/images/seminar-hall.jpg') },
+      ];
 const faqs = {
   ...(homeFallback.faqs || {}),
   subtitle: strapiHome.faqs_subtitle || homeFallback.faqs?.subtitle,
@@ -129,7 +179,9 @@ for (const ev of rawEvents) {
       desc:
         ev.description ||
         `Successfully conducted at ${ev.venue || 'VEL Pharmacy College'} with high student engagement and research discussions.`,
-      link: ev.link || '/about-us',
+      image: ev.flyer_url || '',
+      slug: slugifyEvent(ev),
+      link: `/events/${slugifyEvent(ev)}`,
       is_transferred_event: true,
     });
   } else {
@@ -137,7 +189,19 @@ for (const ev of rawEvents) {
   }
 }
 
-const baseHighlights = Array.isArray(eventsHighlights.highlights) ? eventsHighlights.highlights : [];
+const cmsHighlightsMapped = Array.isArray(strapiHighlights) && strapiHighlights.length > 0
+  ? strapiHighlights.map((h: any) => ({
+      tag: h.category || 'Institutional Highlight',
+      badge: h.date_label || h.category || 'Institutional Highlight',
+      title: h.title || '',
+      desc: h.summary || '',
+      image: h.notice_image || '',
+      slug: h.slug || '',
+    }))
+  : [];
+const baseHighlights = cmsHighlightsMapped.length > 0
+  ? cmsHighlightsMapped
+  : (Array.isArray(eventsHighlights.highlights) ? eventsHighlights.highlights : []);
 const allHighlights = [...baseHighlights, ...pastEventsToHighlights];
 
 function resolveHighlightImg(hl: any): string {
@@ -721,8 +785,8 @@ const customSchema = {
               <div class="vp-dash-stat-lbl">{placements.stat_4_label || 'Standard / Average Package'}</div>
             </div>
             <div class="vp-dash-stat vp-dash-stat-wide">
-              <div class="vp-dash-stat-val">50+</div>
-              <div class="vp-dash-stat-lbl">Pharma &amp; hospital recruiters</div>
+              <div class="vp-dash-stat-val">{placements.stat_5_num}</div>
+              <div class="vp-dash-stat-lbl">{placements.stat_5_label}</div>
             </div>
           </div>
         </div>
@@ -745,18 +809,11 @@ const customSchema = {
           </div>
 
           <div class="vp-dash-flyers-grid" id="vpCardsTrack">
-            <div class="vp-flyer-card">
-              <img src={assetUrl('assets/images/campus-front.jpg')} alt="VEL Pharmacy College Placement 1" />
-            </div>
-            <div class="vp-flyer-card">
-              <img src={assetUrl('assets/images/pharmacy-lab-main.jpg')} alt="VEL Pharmacy College Placement 2" />
-            </div>
-            <div class="vp-flyer-card">
-              <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VEL Pharmacy College Placement 3" />
-            </div>
-            <div class="vp-flyer-card">
-              <img src={assetUrl('assets/images/Group_pic.jpg')} alt="VEL Pharmacy College Placement 4" />
-            </div>
+            {placementGalleryImgs.map((imgSrc: string, idx: number) => (
+              <div class="vp-flyer-card">
+                <img src={imgSrc} alt={`VEL Pharmacy College Placement ${idx + 1}`} />
+              </div>
+            ))}
           </div>
         </div>
 
@@ -766,28 +823,7 @@ const customSchema = {
             <h3 class="vp-subhead" style="margin-bottom: 0.9rem;">Our Recruiting Partners</h3>
             <div class="vp-partners-marquee" aria-label="Recruiting Partners Marquee">
               <div class="vp-partners-track">
-                {[
-                  { name: 'Sun Pharma', code: 'SP' },
-                  { name: 'Cipla', code: 'CP' },
-                  { name: "Dr. Reddy's", code: 'DR' },
-                  { name: 'Apollo Pharmacy', code: 'AP' },
-                  { name: 'Biocon', code: 'BC' },
-                  { name: 'Lupin', code: 'LP' },
-                  { name: 'Zydus Lifesciences', code: 'ZL' },
-                  { name: 'Pfizer', code: 'PF' },
-                  { name: 'Aurobindo Pharma', code: 'AU' },
-                  { name: 'VMCH Hospital', code: 'VM' },
-                  { name: 'Sun Pharma', code: 'SP' },
-                  { name: 'Cipla', code: 'CP' },
-                  { name: "Dr. Reddy's", code: 'DR' },
-                  { name: 'Apollo Pharmacy', code: 'AP' },
-                  { name: 'Biocon', code: 'BC' },
-                  { name: 'Lupin', code: 'LP' },
-                  { name: 'Zydus Lifesciences', code: 'ZL' },
-                  { name: 'Pfizer', code: 'PF' },
-                  { name: 'Aurobindo Pharma', code: 'AU' },
-                  { name: 'VMCH Hospital', code: 'VM' },
-                ].map((partner) => (
+                {[...recruitingPartners, ...recruitingPartners].map((partner) => (
                   <div class="vp-partner-rect">
                     <span class="vp-partner-mark">{partner.code}</span>
                     <span class="vp-partner-name">{partner.name}</span>
@@ -800,20 +836,22 @@ const customSchema = {
           <div class="vp-dash-panel">
             <h3 class="vp-subhead" style="margin-bottom: 0.9rem;">Student Achievers &amp; Training</h3>
             <div class="vp-dash-achievers-col">
-              <a href="/facilities#hospital" class="vp-achiever-card vp-achiever-wide">
-                <img src={assetUrl('assets/images/hospital-facility.jpg')} alt="VMCH Hospital Clinical Immersion" />
-                <div class="vp-achiever-cap">VMCH Hospital Immersion</div>
-              </a>
-              <div class="vp-dash-achievers-sub">
-                <a href="/facilities#labs" class="vp-achiever-card">
-                  <img src={assetUrl('assets/images/research-lab-modern.jpg')} alt="Central Analytical & R&D Labs" />
-                  <div class="vp-achiever-cap">Analytical &amp; R&amp;D Labs</div>
+              {achieverCards[0] && (
+                <a href={achieverCards[0].link} class="vp-achiever-card vp-achiever-wide">
+                  <img src={achieverCards[0].image} alt={achieverCards[0].title} />
+                  <div class="vp-achiever-cap">{achieverCards[0].title}</div>
                 </a>
-                <a href="/highlights" class="vp-achiever-card">
-                  <img src={assetUrl('assets/images/seminar-hall.jpg')} alt="Industry Workshops & Placement Drives" />
-                  <div class="vp-achiever-cap">Placement &amp; Career Drives</div>
-                </a>
-              </div>
+              )}
+              {achieverCards.length > 1 && (
+                <div class="vp-dash-achievers-sub">
+                  {achieverCards.slice(1, 3).map((card: any) => (
+                    <a href={card.link} class="vp-achiever-card">
+                      <img src={card.image} alt={card.title} />
+                      <div class="vp-achiever-cap">{card.title}</div>
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -221,6 +221,28 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "placements_stat_5_num": {
+      "type": "string"
+    },
+    "placements_stat_5_label": {
+      "type": "string"
+    },
+    "recruiting_partners": {
+      "type": "text"
+    },
+    "placement_gallery_images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "placement_achiever_cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "vpc.section-item"
     }
   }
 }

@@ -132,7 +132,7 @@ export async function getContactSettings(): Promise<Record<string, any>> {
 export async function getHomePageData(): Promise<Record<string, any>> {
   await getStrapiMediaMap();
   const res = await strapiFetch<{ data?: any }>(
-    '/home-page?populate[hero_image_media]=true&populate[hero_video_media]=true&populate[hero_emblem_media]=true&populate[course_spotlight_image_media]=true&populate[pillars][populate][image_media]=true&populate[research_labs][populate][image_media]=true&populate[faq_items]=true&populate[comparative_faqs]=true'
+    '/home-page?populate[hero_image_media]=true&populate[hero_video_media]=true&populate[hero_emblem_media]=true&populate[course_spotlight_image_media]=true&populate[pillars][populate][image_media]=true&populate[research_labs][populate][image_media]=true&populate[faq_items]=true&populate[comparative_faqs]=true&populate[placement_gallery_images]=true&populate[placement_achiever_cards][populate][image]=true'
   );
   if (res?.data) {
     const d = res.data;
@@ -147,6 +147,15 @@ export async function getHomePageData(): Promise<Record<string, any>> {
         : undefined,
       research_labs: Array.isArray(d.research_labs)
         ? d.research_labs.map((r: any) => ({ ...r, image: r.image_media?.url || r.image }))
+        : undefined,
+      placement_gallery_urls: Array.isArray(d.placement_gallery_images)
+        ? d.placement_gallery_images.map((m: any) => m?.url).filter(Boolean)
+        : undefined,
+      placement_achiever_cards: Array.isArray(d.placement_achiever_cards)
+        ? d.placement_achiever_cards.map((c: any) => ({
+            ...c,
+            image_url: c.image?.url || '',
+          }))
         : undefined,
     };
   }
@@ -179,11 +188,14 @@ export async function getEvents(): Promise<any[]> {
 
 export async function getHighlights(): Promise<any[]> {
   await getStrapiMediaMap();
-  const res = await strapiFetch<{ data?: any[] }>('/highlights?populate[notice_media]=true&pagination[pageSize]=100');
+  const res = await strapiFetch<{ data?: any[] }>('/highlights?populate[notice_media]=true&populate[gallery_images]=true&pagination[pageSize]=100');
   if (res?.data && res.data.length > 0) {
     return res.data.map((h: any) => ({
       ...h,
       notice_image: h.notice_media?.url || h.notice_image,
+      gallery_images: Array.isArray(h.gallery_images)
+        ? h.gallery_images.map((g: any) => g?.url).filter(Boolean)
+        : [],
     }));
   }
   return (pagesFallback as any).highlights?.items || [];
