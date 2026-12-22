@@ -104,7 +104,7 @@ export async function runSyncToFrontend(strapi: Core.Strapi) {
     });
     const rawEvents: any[] = await strapi.documents('api::event.event').findMany({
       limit: 100,
-      populate: ['flyer_image', 'gallery_images'],
+      populate: { flyer_image: true, gallery_images: true },
     });
     const events = rawEvents.map((ev: any) => ({
       ...ev,
@@ -115,7 +115,7 @@ export async function runSyncToFrontend(strapi: Core.Strapi) {
     }));
     const rawHighlights: any[] = await strapi.documents('api::highlight.highlight').findMany({
       limit: 100,
-      populate: ['notice_media', 'gallery_images'],
+      populate: { notice_media: true, gallery_images: true },
     });
     if (rawHighlights.length > 0) {
       existingPages.highlights = {
