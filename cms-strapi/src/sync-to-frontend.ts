@@ -261,7 +261,7 @@ export async function runSyncToFrontend(strapi: Core.Strapi) {
     }
 
     const hlp: any = await strapi.documents('api::highlights-page.highlights-page').findFirst({ populate: ['banner_image_media'] });
-    const hlItems: any[] = await strapi.documents('api::highlight.highlight').findMany({ limit: 100, populate: ['notice_media'] });
+    const hlItems: any[] = await strapi.documents('api::highlight.highlight').findMany({ limit: 100, status: 'published', populate: ['notice_media', 'gallery_images'] });
     existingPages.highlights = {
       ...(existingPages.highlights || {}),
       ...(hlp ? {
@@ -269,7 +269,13 @@ export async function runSyncToFrontend(strapi: Core.Strapi) {
         intro: { title: hlp.intro_title, subtitle: hlp.intro_subtitle },
       } : {}),
       items: hlItems.length > 0
-        ? hlItems.map((h: any) => ({ ...h, notice_image: h.notice_media?.url || h.notice_image }))
+        ? hlItems.map((h: any) => ({
+            ...h,
+            notice_image: h.notice_media?.url || h.notice_image,
+            gallery_images: Array.isArray(h.gallery_images)
+              ? h.gallery_images.map((g: any) => g?.url).filter(Boolean)
+              : [],
+          }))
         : existingPages.highlights?.items || [],
     };
 

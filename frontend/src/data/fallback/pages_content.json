@@ -2848,7 +2848,10 @@
           "updatedAt": "2026-12-22T05:27:45.127Z",
           "publishedAt": "2026-12-22T05:27:45.127Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Screenshot_2026_11_25_142223_1_e9d314e366.png"
+        ]
       },
       {
         "id": 3,
@@ -2916,7 +2919,10 @@
           "updatedAt": "2026-12-22T05:49:40.766Z",
           "publishedAt": "2026-12-22T05:49:40.767Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Screenshot_2026_11_25_142414_d4931322bf.png"
+        ]
       },
       {
         "id": 4,
@@ -3008,7 +3014,14 @@
           "updatedAt": "2026-12-22T05:51:57.407Z",
           "publishedAt": "2026-12-22T05:51:57.407Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Copy_of_Whats_App_Image_2026_08_03_at_3_12_33_PM_f45da16313.jpeg",
+          "/uploads/Copy_of_Copy_of_Whats_App_Image_2026_08_03_at_3_12_32_PM_7846d0fce3.jpeg",
+          "/uploads/Copy_of_Copy_of_OT_4_ed2f6d03ed.jpeg",
+          "/uploads/Copy_of_Copy_of_OT_2_abff78784a.jpeg",
+          "/uploads/Copy_of_Copy_of_OT_1_89cbaf0c10.jpeg"
+        ]
       },
       {
         "id": 5,
@@ -3076,7 +3089,12 @@
           "updatedAt": "2026-12-22T05:53:28.760Z",
           "publishedAt": "2026-12-22T05:53:28.760Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Screenshot_2026_11_25_151410_75c1a2dcad.png",
+          "/uploads/Screenshot_2026_11_25_151346_9ad2917fdd.png",
+          "/uploads/Screenshot_2026_11_25_151258_4374cbf543.png"
+        ]
       },
       {
         "id": 6,
@@ -3168,7 +3186,15 @@
           "updatedAt": "2026-12-22T06:07:55.861Z",
           "publishedAt": "2026-12-22T06:07:55.861Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Image_2026_02_10_at_9_12_29_PM_1_156f03893a.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_10_at_9_12_29_PM_08e08d3e95.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_10_at_9_12_28_PM_1_67ed25243d.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_10_at_9_12_27_PM_6e1c43ef83.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_10_at_9_12_27_PM_1_56e15c0e75.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_10_at_9_12_26_PM_50491c0bc2.jpeg"
+        ]
       },
       {
         "id": 7,
@@ -3260,7 +3286,20 @@
           "updatedAt": "2026-12-22T06:10:27.306Z",
           "publishedAt": "2026-12-22T06:10:27.306Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_9_07_50_AM_81dd314071.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_4_29_02_PM_16c8048773.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_4_24_13_PM_b08e136eb6.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_4_24_13_PM_1_cfc7fcf831.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_3_42_27_PM_c36181fe19.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_3_42_08_PM_b686cde014.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_3_42_05_PM_256c368527.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_3_42_02_PM_52b1ef481c.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_3_41_56_PM_97b250d04f.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_3_41_54_PM_7d3ae1372b.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_02_25_at_3_41_07_PM_e2c7a1052d.jpeg"
+        ]
       },
       {
         "id": 8,
@@ -3352,7 +3391,18 @@
           "updatedAt": "2026-12-22T06:15:25.150Z",
           "publishedAt": "2026-12-22T06:15:25.151Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_17_AM_675123ba1a.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_17_AM_2_991ad367e0.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_17_AM_1_311f84ba5c.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_16_AM_9edb2eaee4.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_16_AM_1_9591e4db43.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_15_AM_2_d7e861ce43.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_14_AM_2c3fb4a775.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_14_AM_2_6c56e780b6.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_03_at_11_00_14_AM_1_7da52f463c.jpeg"
+        ]
       },
       {
         "id": 9,
@@ -3444,7 +3494,12 @@
           "updatedAt": "2026-12-22T06:17:44.272Z",
           "publishedAt": "2026-12-22T06:17:44.272Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Screenshot_2026_11_25_123946_3192d9d7b1.png",
+          "/uploads/Copy_of_Screenshot_2026_11_25_123928_6834e6aac8.png",
+          "/uploads/Copy_of_Screenshot_2026_11_25_123653_b639487e70.png"
+        ]
       },
       {
         "id": 10,
@@ -3536,7 +3591,13 @@
           "updatedAt": "2026-12-22T06:19:55.799Z",
           "publishedAt": "2026-12-22T06:19:55.799Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_IMG_20260112_WA_0066_d5f156a7f2.jpg",
+          "/uploads/Copy_of_IMG_20260112_WA_0065_e985a3d036.jpg",
+          "/uploads/Copy_of_IMG_20260112_WA_0059_ae8e4df059.jpg",
+          "/uploads/Copy_of_IMG_20260112_WA_0058_e1c337eeaa.jpg"
+        ]
       },
       {
         "id": 11,
@@ -3628,7 +3689,16 @@
           "updatedAt": "2026-12-22T08:20:16.397Z",
           "publishedAt": "2026-12-22T08:20:16.398Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_7_41_21_PM_3_c3b5989153.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_7_40_57_PM_23a0d3e62b.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_7_40_41_PM_298167d1b7.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_7_40_40_PM_2_c47f994611.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_6_05_42_PM_915721cad4.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_5_58_06_PM_de7dd2e57c.jpeg",
+          "/uploads/Copy_of_IMG_20260112_WA_0066_5fb58a9ce0.jpg"
+        ]
       },
       {
         "id": 12,
@@ -3720,7 +3790,16 @@
           "updatedAt": "2026-12-22T08:24:23.115Z",
           "publishedAt": "2026-12-22T08:24:23.116Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_11_44_59lu_e73aacd664.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_11_44_59l_a4afb1a30d.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_11_44_57v_f9248a15e9.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_11_44_56u_714120d26a.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_11_44_55f_8eb1a13561.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_11_44_55_13644319c7.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_07_29_at_11_44_54g_31d2547c83.jpeg"
+        ]
       },
       {
         "id": 13,
@@ -3812,7 +3891,12 @@
           "updatedAt": "2026-12-22T08:27:33.207Z",
           "publishedAt": "2026-12-22T08:27:33.207Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_23_bef8aa9ff0.jpeg",
+          "/uploads/Copy_of_8_157e3d9bd2.jpeg",
+          "/uploads/Copy_of_4_edaffcbdf8.jpeg"
+        ]
       },
       {
         "id": 14,
@@ -3904,7 +3988,15 @@
           "updatedAt": "2026-12-22T08:32:36.052Z",
           "publishedAt": "2026-12-22T08:32:36.053Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_zero_waste_day_page_0002_015d7eab1d.jpg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_30_at_4_28_08_PM_1_2c22631762.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_30_at_4_28_05_PM_aa88335a1a.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_30_at_4_28_04_PM_3_ee7d421e53.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_30_at_4_28_04_PM_1_7574721bb5.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_03_30_at_4_28_02_PM_2fa68c387e.jpeg"
+        ]
       },
       {
         "id": 15,
@@ -3996,7 +4088,11 @@
           "updatedAt": "2026-12-22T08:35:05.065Z",
           "publishedAt": "2026-12-22T08:35:05.065Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Image_2026_06_05_at_4_17_22_PM_9f5a72be4d.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_06_05_at_4_17_21_PM_a4c5f9b305.jpeg"
+        ]
       },
       {
         "id": 16,
@@ -4088,7 +4184,13 @@
           "updatedAt": "2026-12-22T08:37:06.933Z",
           "publishedAt": "2026-12-22T08:37:06.933Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_8_1_3417380427.jpeg",
+          "/uploads/Copy_of_6_5924130671.jpeg",
+          "/uploads/Copy_of_4_1_8172493558.jpeg",
+          "/uploads/Copy_of_2_1_ba5274fcf0.jpeg"
+        ]
       },
       {
         "id": 17,
@@ -4180,7 +4282,11 @@
           "updatedAt": "2026-12-22T08:39:13.714Z",
           "publishedAt": "2026-12-22T08:39:13.714Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_4_2_8f28535708.jpeg",
+          "/uploads/Copy_of_3_5bb0e86b7c.jpeg"
+        ]
       },
       {
         "id": 18,
@@ -4272,7 +4378,12 @@
           "updatedAt": "2026-12-22T08:41:11.973Z",
           "publishedAt": "2026-12-22T08:41:11.973Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_1_1_3dcde2554b.jpeg",
+          "/uploads/Copy_of_7_1_16748c4d1e.jpeg",
+          "/uploads/Copy_of_4_3_ccbfeb1926.jpeg"
+        ]
       },
       {
         "id": 19,
@@ -4364,7 +4475,11 @@
           "updatedAt": "2026-12-22T08:44:01.359Z",
           "publishedAt": "2026-12-22T08:44:01.359Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Untitled_05_October_2026_at_20_45_04_6_a711a1b536.png",
+          "/uploads/Copy_of_Screenshot_2026_10_06_10_11_51_30_ef634ab0a744fd035b88627414f28d5e_4feeecd4ae.jpg"
+        ]
       },
       {
         "id": 20,
@@ -4456,7 +4571,13 @@
           "updatedAt": "2026-12-22T08:46:25.609Z",
           "publishedAt": "2026-12-22T08:46:25.609Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Copy_of_Whats_App_Image_2025f_09_09_at_12_16_46_2ccf3b6479.jpeg",
+          "/uploads/Copy_of_Copy_of_Whats_App_Image_2025_09_09_at_12_16_56_f0215c33fe.jpeg",
+          "/uploads/Copy_of_Copy_of_Whats_App_Image_202f5_09_09_at_12_16_46_930369367e.jpeg",
+          "/uploads/Copy_of_Copy_of_Whadts_App_Image_2025_09_09_at_12_16_50_ba0dd81e17.jpeg"
+        ]
       },
       {
         "id": 21,
@@ -4548,7 +4669,12 @@
           "updatedAt": "2026-12-22T08:48:25.342Z",
           "publishedAt": "2026-12-22T08:48:25.342Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Imfage_2025_09_11_at_09_28_53_e81046fc35.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2025_09_11_at_09_28_52_ebd535b358.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2025_09_04_at_12_40_27_015e504a6b.jpeg"
+        ]
       },
       {
         "id": 22,
@@ -4640,7 +4766,17 @@
           "updatedAt": "2026-12-22T08:50:48.213Z",
           "publishedAt": "2026-12-22T08:50:48.214Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Image_2026_09_16_at_2_15_07_PM_95b60275e9.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_16_at_2_15_06_PM_8e34b7ef50.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_16_at_2_15_04_PM_6c72a9aaff.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_16_at_2_15_00_PM_5259e2dd04.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_16_at_2_14_38_PM_13657b8869.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_16_at_2_14_26_PM_6ab20d4336.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_16_at_2_14_20_PM_Copy_1af7ef2113.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_16_at_2_14_17_PM_Copy_5b48540119.jpeg"
+        ]
       },
       {
         "id": 23,
@@ -4732,7 +4868,15 @@
           "updatedAt": "2026-12-22T08:53:12.207Z",
           "publishedAt": "2026-12-22T08:53:12.207Z",
           "locale": null
-        }
+        },
+        "gallery_images": [
+          "/uploads/Copy_of_Whats_App_Image_2026_09_25_at_12_31_17_cab72e1902.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_25_at_11_52_38_1_a779bda7b9.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_25_at_11_52_36_1_a887224196.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_25_at_11_52_21_98ecbb34c4.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_25_at_11_52_04_bb1d57e620.jpeg",
+          "/uploads/Copy_of_Whats_App_Image_2026_09_25_at_11_51_54_9286490135.jpeg"
+        ]
       }
     ]
   },
