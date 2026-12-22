@@ -14,9 +14,22 @@ function syncUploadsFolder() {
   if (!fs.existsSync(STRAPI_UPLOADS_DIR)) return;
   fs.mkdirSync(FRONTEND_ASSETS_UPLOADS_DIR, { recursive: true });
 
+  const isVariant = (name: string) => /^(thumbnail|small|medium|large)_/i.test(name);
+
+  // Clean up unused Strapi-generated thumbnail/size variants in frontend fallback to stay well below Vercel size limits
+  for (const existing of fs.readdirSync(FRONTEND_ASSETS_UPLOADS_DIR)) {
+    if (isVariant(existing)) {
+      try {
+        fs.unlinkSync(path.join(FRONTEND_ASSETS_UPLOADS_DIR, existing));
+      } catch {
+        // ignore
+      }
+    }
+  }
+
   const files = fs.readdirSync(STRAPI_UPLOADS_DIR);
   for (const file of files) {
-    if (file.startsWith('.')) continue;
+    if (file.startsWith('.') || isVariant(file)) continue;
     const src = path.join(STRAPI_UPLOADS_DIR, file);
     const dst = path.join(FRONTEND_ASSETS_UPLOADS_DIR, file);
     try {
