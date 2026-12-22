@@ -824,12 +824,16 @@ export interface ApiEventEvent extends Struct.CollectionTypeSchema {
     date: Schema.Attribute.String;
     day: Schema.Attribute.String;
     description: Schema.Attribute.Text;
+    flyer_image: Schema.Attribute.Media<'images'>;
+    full_content: Schema.Attribute.Text;
+    gallery_images: Schema.Attribute.Media<'images', true>;
     link: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::event.event'> &
       Schema.Attribute.Private;
     month: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.String;
     time: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
@@ -1044,6 +1048,7 @@ export interface ApiHighlightHighlight extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     date: Schema.Attribute.String;
+    gallery_images: Schema.Attribute.Media<'images', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1159,6 +1164,11 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     pillars_eyebrow: Schema.Attribute.String;
     pillars_subtitle: Schema.Attribute.Text;
     pillars_title: Schema.Attribute.String;
+    placement_achiever_cards: Schema.Attribute.Component<
+      'vpc.section-item',
+      true
+    >;
+    placement_gallery_images: Schema.Attribute.Media<'images', true>;
     placements_desc_p1: Schema.Attribute.Text;
     placements_desc_p2: Schema.Attribute.Text;
     placements_stat_1_label: Schema.Attribute.String;
@@ -1169,9 +1179,12 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     placements_stat_3_num: Schema.Attribute.String;
     placements_stat_4_label: Schema.Attribute.String;
     placements_stat_4_num: Schema.Attribute.String;
+    placements_stat_5_label: Schema.Attribute.String;
+    placements_stat_5_num: Schema.Attribute.String;
     placements_subtitle: Schema.Attribute.String;
     placements_title: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    recruiting_partners: Schema.Attribute.Text;
     research_hub_description: Schema.Attribute.Text;
     research_hub_subtitle: Schema.Attribute.String;
     research_hub_title: Schema.Attribute.String;

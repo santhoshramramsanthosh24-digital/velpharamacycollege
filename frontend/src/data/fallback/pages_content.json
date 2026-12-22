@@ -557,7 +557,11 @@
           "publishedAt": "2026-12-11T10:27:12.586Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 2,
@@ -578,7 +582,11 @@
           "publishedAt": "2026-12-11T10:27:12.589Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 3,
@@ -599,7 +607,11 @@
           "publishedAt": "2026-12-11T10:27:12.592Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 4,
@@ -620,7 +632,11 @@
           "publishedAt": "2026-12-11T10:27:12.595Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 5,
@@ -641,7 +657,11 @@
           "publishedAt": "2026-12-11T10:27:12.599Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 6,
@@ -662,7 +682,11 @@
           "publishedAt": "2026-12-11T10:27:12.602Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 7,
@@ -683,7 +707,11 @@
           "publishedAt": "2026-12-11T10:27:12.604Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 8,
@@ -704,7 +732,11 @@
           "publishedAt": "2026-12-11T10:27:12.607Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 9,
@@ -725,7 +757,11 @@
           "publishedAt": "2026-12-17T09:44:44.348Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         },
         {
           "id": 10,
@@ -746,7 +782,11 @@
           "publishedAt": "2026-12-17T09:44:44.360Z",
           "locale": null,
           "full_content": null,
-          "slug": null
+          "slug": null,
+          "flyer_image": null,
+          "gallery_images": [],
+          "flyer_url": "",
+          "gallery_urls": []
         }
       ],
       "highlights_title": "College Highlights",
@@ -1774,7 +1814,10 @@
     "hero_emblem": "/uploads/college_logo_circle_5ea81c2c6f.png",
     "placements_stat_5_num": null,
     "placements_stat_5_label": null,
-    "recruiting_partners": null
+    "recruiting_partners": null,
+    "placement_gallery_images": [],
+    "placement_achiever_cards": [],
+    "placement_gallery_urls": []
   },
   "about_us": {
     "banner": {

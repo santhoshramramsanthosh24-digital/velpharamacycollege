@@ -27,7 +27,7 @@ export async function getStrapiMediaMap(): Promise<Map<string, string>> {
     }
     if (map.size > 0) {
       cachedMediaMap = map;
-      cachedMediaExpires = now + 60_000;
+      cachedMediaExpires = now + 3_000;
     }
   }
   return map;

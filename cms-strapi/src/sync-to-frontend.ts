@@ -74,7 +74,7 @@ export async function runSyncToFrontend(strapi: Core.Strapi) {
       };
     }
 
-    // 2. Home Page + Events
+    // 2. Home Page + Events + Highlights
     const hp: any = await strapi.documents('api::home-page.home-page').findFirst({
       populate: {
         hero_image_media: true,
@@ -85,9 +85,37 @@ export async function runSyncToFrontend(strapi: Core.Strapi) {
         research_labs: { populate: ['image_media'] },
         faq_items: true,
         comparative_faqs: true,
+        placement_gallery_images: true,
+        placement_achiever_cards: { populate: ['image'] },
       },
     });
-    const events: any[] = await strapi.documents('api::event.event').findMany({ limit: 100 });
+    const rawEvents: any[] = await strapi.documents('api::event.event').findMany({
+      limit: 100,
+      populate: ['flyer_image', 'gallery_images'],
+    });
+    const events = rawEvents.map((ev: any) => ({
+      ...ev,
+      flyer_url: ev.flyer_image?.url || ev.flyer_url || '',
+      gallery_urls: Array.isArray(ev.gallery_images)
+        ? ev.gallery_images.map((g: any) => g?.url).filter(Boolean)
+        : [],
+    }));
+    const rawHighlights: any[] = await strapi.documents('api::highlight.highlight').findMany({
+      limit: 100,
+      populate: ['notice_media', 'gallery_images'],
+    });
+    if (rawHighlights.length > 0) {
+      existingPages.highlights = {
+        ...(existingPages.highlights || {}),
+        items: rawHighlights.map((h: any) => ({
+          ...h,
+          notice_image: h.notice_media?.url || h.notice_image,
+          gallery_images: Array.isArray(h.gallery_images)
+            ? h.gallery_images.map((g: any) => g?.url).filter(Boolean)
+            : [],
+        })),
+      };
+    }
     if (hp) {
       existingPages.home = {
         ...(existingPages.home || {}),
@@ -102,6 +130,12 @@ export async function runSyncToFrontend(strapi: Core.Strapi) {
         research_labs: Array.isArray(hp.research_labs)
           ? hp.research_labs.map((r: any) => ({ ...r, image: r.image_media?.url || r.image }))
           : existingPages.home?.research_labs,
+        placement_gallery_urls: Array.isArray(hp.placement_gallery_images)
+          ? hp.placement_gallery_images.map((m: any) => m?.url).filter(Boolean)
+          : existingPages.home?.placement_gallery_urls,
+        placement_achiever_cards: Array.isArray(hp.placement_achiever_cards)
+          ? hp.placement_achiever_cards.map((c: any) => ({ ...c, image_url: c.image?.url || '' }))
+          : existingPages.home?.placement_achiever_cards,
         events_highlights: {
           ...(existingPages.home?.events_highlights || {}),
           events: events.length > 0 ? events : existingPages.home?.events_highlights?.events || [],
