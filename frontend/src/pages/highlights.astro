@@ -152,12 +152,60 @@ const defaultHighlights = [
   },
 ];
 
-const highlightsData =
+const rawHighlightsData =
   Array.isArray(strapiHighlights) && strapiHighlights.length > 0
     ? strapiHighlights
     : Array.isArray(highlightsCms.items) && highlightsCms.items.length > 0
       ? highlightsCms.items
       : defaultHighlights;
+
+const MONTH_INDEX: Record<string, number> = {
+  jan: 1, january: 1,
+  feb: 2, february: 2,
+  mar: 3, march: 3,
+  apr: 4, april: 4,
+  may: 5,
+  jun: 6, june: 6,
+  jul: 7, july: 7,
+  aug: 8, august: 8,
+  sep: 9, sept: 9, september: 9,
+  oct: 10, october: 10,
+  nov: 11, november: 11,
+  dec: 12, december: 12,
+};
+
+function getDateSortKey(dateStr?: string) {
+  const s = String(dateStr || '').trim();
+  const parsed = Date.parse(s);
+  if (!Number.isNaN(parsed)) {
+    const dt = new Date(parsed);
+    return {
+      yearNum: dt.getFullYear(),
+      monthNum: dt.getMonth() + 1,
+      dayNum: dt.getDate(),
+    };
+  }
+  const yrMatch = s.match(/(20\d{2})/);
+  const monthMatch = s.toLowerCase().match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/);
+  return {
+    yearNum: yrMatch ? Number(yrMatch[1]) : 0,
+    monthNum: monthMatch ? MONTH_INDEX[monthMatch[1]] || 0 : 0,
+    dayNum: 1,
+  };
+}
+
+const currentYear = new Date().getFullYear();
+const highlightsData = [...rawHighlightsData].sort((a, b) => {
+  const ka = getDateSortKey(a.date);
+  const kb = getDateSortKey(b.date);
+  const aIsCurrent = ka.yearNum === currentYear ? 1 : 0;
+  const bIsCurrent = kb.yearNum === currentYear ? 1 : 0;
+  if (aIsCurrent !== bIsCurrent) return bIsCurrent - aIsCurrent;
+  if (ka.yearNum !== kb.yearNum) return kb.yearNum - ka.yearNum;
+  if (ka.monthNum !== kb.monthNum) return kb.monthNum - ka.monthNum;
+  return kb.dayNum - ka.dayNum;
+});
+
 const activeFilter = (Astro.url.searchParams.get('filter') || 'all').trim().toLowerCase();
 
 const counts: Record<string, number> = {
@@ -330,33 +378,6 @@ const availableYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a)
               ))}
             </select>
           </div>
-        </div>
-
-        <div class="hl-filter-bar" role="tablist" aria-label="Filter Highlights">
-          <button type="button" class={`hl-filter-chip ${activeFilter === 'all' ? 'active' : ''}`} data-filter="all">
-            <span>All</span>
-            <span class="hl-filter-count">{counts.all}</span>
-          </button>
-          <button type="button" class={`hl-filter-chip ${activeFilter === 'concluded' ? 'active' : ''}`} data-filter="concluded">
-            <span>Concluded Events</span>
-            <span class="hl-filter-count">{counts.concluded}</span>
-          </button>
-          <button type="button" class={`hl-filter-chip ${activeFilter === 'pci' ? 'active' : ''}`} data-filter="pci">
-            <span>PCI &amp; Statutory</span>
-            <span class="hl-filter-count">{counts.pci}</span>
-          </button>
-          <button type="button" class={`hl-filter-chip ${activeFilter === 'curriculum' ? 'active' : ''}`} data-filter="curriculum">
-            <span>Curriculum &amp; AI</span>
-            <span class="hl-filter-count">{counts.curriculum}</span>
-          </button>
-          <button type="button" class={`hl-filter-chip ${activeFilter === 'infrastructure' ? 'active' : ''}`} data-filter="infrastructure">
-            <span>Research Labs &amp; Hospital</span>
-            <span class="hl-filter-count">{counts.infrastructure}</span>
-          </button>
-        </div>
-
-        <div class="hl-showing-count" id="hlShowingCount">
-          Showing 1–{highlightsData.length} of {highlightsData.length} highlights
         </div>
       </div>
 

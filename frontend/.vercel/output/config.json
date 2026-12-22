@@ -1,0 +1,91 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"src": "^/_astro(?:/(.*))$",
+			"headers": {
+				"cache-control": "public, max-age=31536000, immutable"
+			},
+			"continue": true
+		},
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/_server-islands/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/_image/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/404/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/about-us/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/anti-ragging/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/contact-us/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/courses/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/enquiry/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/enquiry-form/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/events/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/events/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/facilities/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/faculties/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/highlights/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/leadership/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/sitemap\\.xml$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/student-corner/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/.*$",
+			"dest": "_render"
+		}
+	]
+}

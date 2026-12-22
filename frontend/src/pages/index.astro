@@ -13,13 +13,13 @@ const homeFallback = allCms.home || allCms.home_hero || {};
 const homeCms = { ...homeFallback, ...strapiHome };
 
 const phonePrimary = contactCfg.phone_primary || '+91 812 261 3300';
-const heroBadge = homeCms.pill_badge || 'ADMISSIONS OPEN 2027–2028 | PCI Approved | VISTAS University';
+const heroBadge = homeCms.pill_badge || 'ADMISSIONS OPEN 2027â€“2028 | PCI Approved | VISTAS University';
 const heroT1 = homeCms.title_main || 'Excellence in';
 const heroT2 = homeCms.title_highlight || 'Pharmaceutical Sciences';
 const heroDesc =
   homeCms.description ||
   '4-Year Bachelor of Pharmacy (B.Pharm) Degree Program at Vels Medical College & Hospital Campus (VMCH), Tiruvallur. World-class research laboratories with hands-on hospital clinical training.';
-const heroCta1Txt = homeCms.cta_primary_text || 'Apply for Admissions 2027–2028';
+const heroCta1Txt = homeCms.cta_primary_text || 'Apply for Admissions 2027â€“2028';
 const heroCta1Lnk = homeCms.cta_primary_link || '/enquiry';
 const heroCta2Txt = homeCms.cta_secondary_text || 'Explore Curriculum';
 const heroCta2Lnk = homeCms.cta_secondary_link || '/courses';
@@ -174,7 +174,7 @@ for (const ev of rawEvents) {
       : evDate;
     pastEventsToHighlights.push({
       tag: 'Concluded Event Highlight',
-      badge: `Concluded • ${formattedDate}`,
+      badge: `Concluded â€¢ ${formattedDate}`,
       title: ev.title || '',
       desc:
         ev.description ||
@@ -308,7 +308,7 @@ const customSchema = {
   customSchema={customSchema}
 >
   <!-- HERO SECTION (PLAIN DEEP GREEN WITH PUZZLE VIDEO SHOWCASE) -->
-  <section class="vpc-split-hero" id="heroSection" aria-label="VEL Pharmacy College Admissions 2027–2028">
+  <section class="vpc-split-hero" id="heroSection" aria-label="VEL Pharmacy College Admissions 2027â€“2028">
 
     <div class="vpc-split-hero__wrap">
       <div class="vpc-split-hero__grid">
@@ -345,7 +345,7 @@ const customSchema = {
             </div>
             <div class="vpc-split-hero__stat">
               <dt>PCIApproved</dt>
-              <dd>193 CREDITS • NEP 2020</dd>
+              <dd>193 CREDITS â€¢ NEP 2020</dd>
             </div>
           </dl>
         </div>
@@ -539,7 +539,7 @@ const customSchema = {
                     <div class="cp-event-info">
                       <h3 class="cp-event-title">{ev.title}</h3>
                       <p class="cp-event-desc">
-                        {ev.description || [ev.category, ev.time, ev.venue].filter(Boolean).join(' • ')}
+                        {ev.description || [ev.category, ev.time, ev.venue].filter(Boolean).join(' â€¢ ')}
                       </p>
                     </div>
                   </a>
@@ -556,7 +556,7 @@ const customSchema = {
                     <div class="cp-event-info">
                       <h3 class="cp-event-title">{ev.title}</h3>
                       <p class="cp-event-desc">
-                        {ev.description || [ev.category, ev.time, ev.venue].filter(Boolean).join(' • ')}
+                        {ev.description || [ev.category, ev.time, ev.venue].filter(Boolean).join(' â€¢ ')}
                       </p>
                     </div>
                   </a>
@@ -568,6 +568,7 @@ const customSchema = {
       </div>
     </div>
   </section>
+
 
   <!-- ADVANCED RESEARCH LABORATORIES & INSTRUMENTATION HUB -->
   <section class="section research-showcase-section" id="researchHub" aria-labelledby="researchHubTitle">
@@ -615,7 +616,7 @@ const customSchema = {
             <p class="research-card-desc">Equipped with state-of-the-art analytical instrumentation for quantitative drug estimation, stability testing, and purity profiling conforming to ICH and Indian Pharmacopoeia standards.</p>
             <ul class="research-specs-list">
               <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>HPLC:</strong> Isocratic &amp; binary gradient pumps, Photodiode Array (PDA) detector, automated sample injector.</span></li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>UV-Vis Spectroscopy:</strong> Double-beam spectrophotometer (190–1100 nm) for dissolution absorbance kinetics.</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg><span><strong>UV-Vis Spectroscopy:</strong> Double-beam spectrophotometer (190â€“1100 nm) for dissolution absorbance kinetics.</span></li>
             </ul>
             <div class="research-footer-tag"><span>PCI &amp; ICH Compliant</span><span style="color: #D6B56D;">Direct Student Hands-on</span></div>
           </div>
@@ -720,10 +721,10 @@ const customSchema = {
       <div class="course-featured-card">
         <div class="course-featured-media motion-from-left">
           <img src={assetUrl(courseSpotlight.image || 'assets/images/pharmacy-lab-main.jpg')} alt="VEL Pharmacy College B.Pharm Laboratory" loading="lazy" width="600" height="420" />
-          <div class="course-media-badge">{courseSpotlight.badge || 'PCI Approved • NEP 2020'}</div>
+          <div class="course-media-badge">{courseSpotlight.badge || 'PCI Approved â€¢ NEP 2020'}</div>
         </div>
         <div class="course-featured-body motion-from-right">
-          <span class="course-pill">{courseSpotlight.pill || '4 Years • 8 Semesters • 193 Total Credits'}</span>
+          <span class="course-pill">{courseSpotlight.pill || '4 Years â€¢ 8 Semesters â€¢ 193 Total Credits'}</span>
           <h3 class="course-title">{courseSpotlight.heading || courseSpotlight.title || 'Bachelor of Pharmacy (B.Pharm)'}</h3>
           <p class="course-desc">
             {courseSpotlight.desc || 'Designed to develop practice-ready healthcare leaders. Students master medicinal chemistry, formulation technology, pharmacology, clinical AI, hospital practice at VMCH, and complete a 12-credit capstone thesis.'}
@@ -913,7 +914,7 @@ const customSchema = {
     <div class="container">
       <div class="cta-banner fade-up">
         <h2>{ctaBanner.title || 'Begin Your Journey in Pharmacy at VEL Pharmacy College'}</h2>
-        <p>{ctaBanner.subtitle || 'Admissions are open for the 2027–2028 academic batch. Connect with our admissions counselors today.'}</p>
+        <p>{ctaBanner.subtitle || 'Admissions are open for the 2027â€“2028 academic batch. Connect with our admissions counselors today.'}</p>
         <div class="cta-buttons">
           <a href={linkHref(ctaBanner.btn_link, '/enquiry')} class="btn btn-primary" style="background: #D6B56D; color: #1E6A4D; font-weight: 700;">
             <span>{ctaBanner.btn_text || 'Fill Online Enquiry Form'}</span>
