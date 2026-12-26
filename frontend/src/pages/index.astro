@@ -108,10 +108,24 @@ const partnerNames: string[] = strapiHome.recruiting_partners
       .map((s: string) => s.trim())
       .filter(Boolean)
   : defaultPartners;
+const PARTNER_LOGOS: Record<string, string> = {
+  'sun pharma': '/assets/images/partners/sun-pharma.png',
+  'cipla': '/assets/images/partners/cipla.png',
+  "dr. reddy's": '/assets/images/partners/dr-reddys.png',
+  'apollo pharmacy': '/assets/images/partners/apollo-pharmacy.svg',
+  'biocon': '/assets/images/partners/biocon.png',
+  'lupin': '/assets/images/partners/lupin.png',
+  'zydus lifesciences': '/assets/images/partners/zydus.png',
+  'pfizer': '/assets/images/partners/pfizer.png',
+  'aurobindo pharma': '/assets/images/partners/aurobindo.webp',
+  'vmch hospital': '/assets/images/partners/vmch.png',
+};
+
 const recruitingPartners = partnerNames.map((name: string) => {
   const words = name.replace(/[^A-Za-z0-9\s]/g, '').trim().split(/\s+/);
   const code = words.length >= 2 ? `${words[0][0]}${words[1][0]}`.toUpperCase() : name.slice(0, 2).toUpperCase();
-  return { name, code };
+  const logo = PARTNER_LOGOS[name.toLowerCase()] || '';
+  return { name, code, logo };
 });
 
 const achieverCards =
@@ -749,116 +763,510 @@ const customSchema = {
     </div>
   </section>
 
-  <!-- PLACEMENTS & CAREER ADVANCEMENT CELL (EDITORIAL DASHBOARD + BENTO SHOWCASE) -->
-  <section class="section vpc-placements-dash" aria-labelledby="placementTitle">
-    <div class="container-wide">
-      <!-- Top Deep Green Dashboard Card: Header + 5-Stat Bento Matrix -->
-      <div class="vp-dash-hero">
-        <div class="vp-dash-intro">
-          <span class="vp-dash-eyebrow">{placements.subtitle || 'CAREER OPPORTUNITIES'}</span>
-          <h2 class="vp-dash-title" id="placementTitle">{placements.title || 'Placements @ VISTAS Network'}</h2>
-          <p class="vp-dash-desc">
+  <!-- PLACEMENTS & CAREER ADVANCEMENT CELL (MODERN EDITORIAL SHOWCASE) -->
+  <section class="section vp-modern-placements" id="placements" aria-labelledby="placementTitle">
+    <div class="container">
+      <!-- Top Editorial Header -->
+      <div class="vpm-header fade-up">
+        <div class="vpm-header-text">
+          <span class="vpm-eyebrow">{placements.subtitle || 'CAREER OPPORTUNITIES'}</span>
+          <h2 class="vpm-title" id="placementTitle">{placements.title || 'Placements @ VISTAS Network'}</h2>
+          <p class="vpm-desc">
             {placements.desc_p1 || 'Records, recruiting partners, career pathways, and the clinical & industrial training that prepares B.Pharm graduates for top healthcare roles.'}
           </p>
-          <a href="/facilities#placements" class="vp-dash-cta">
-            <span>Explore placements</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
-          </a>
         </div>
+        <a href="/facilities#placements" class="vpm-cta-btn">
+          <span>Explore Placements</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+        </a>
+      </div>
 
-        <div class="vp-dash-stats-box">
-          <div class="vp-dash-stats-label">Placement Highlights</div>
-          <div class="vp-dash-stats-grid">
-            <div class="vp-dash-stat">
-              <div class="vp-dash-stat-val"><span class="count-up" data-target={Number(placements.stat_2_num || 3000)}>{placements.stat_2_num || '3,000+'}</span></div>
-              <div class="vp-dash-stat-lbl">{placements.stat_2_label || 'Students in Annual Placement'}</div>
-            </div>
-            <div class="vp-dash-stat">
-              <div class="vp-dash-stat-val">{placements.stat_1_num || '90%+'}</div>
-              <div class="vp-dash-stat-lbl">{placements.stat_1_label || 'Assured Placements'}</div>
-            </div>
-            <div class="vp-dash-stat">
-              <div class="vp-dash-stat-val">{placements.stat_3_num || '8 LPA'}</div>
-              <div class="vp-dash-stat-lbl">{placements.stat_3_label || 'Highest Package'}</div>
-            </div>
-            <div class="vp-dash-stat">
-              <div class="vp-dash-stat-val">{placements.stat_4_num || '5 LPA'}</div>
-              <div class="vp-dash-stat-lbl">{placements.stat_4_label || 'Standard / Average Package'}</div>
-            </div>
-            <div class="vp-dash-stat vp-dash-stat-wide">
-              <div class="vp-dash-stat-val">{placements.stat_5_num}</div>
-              <div class="vp-dash-stat-lbl">{placements.stat_5_label}</div>
-            </div>
-          </div>
+      <!-- Minimal 5-Stat Metric Ribbon -->
+      <div class="vpm-metrics-bar fade-up">
+        <div class="vpm-metric-item">
+          <div class="vpm-metric-val"><span class="count-up" data-target={Number(placements.stat_2_num || 3000)}>{placements.stat_2_num || '3,000+'}</span></div>
+          <div class="vpm-metric-lbl">{placements.stat_2_label || 'Students in Annual Placement'}</div>
+        </div>
+        <div class="vpm-metric-item">
+          <div class="vpm-metric-val">{placements.stat_1_num || '90%+'}</div>
+          <div class="vpm-metric-lbl">{placements.stat_1_label || 'Assured Placements'}</div>
+        </div>
+        <div class="vpm-metric-item">
+          <div class="vpm-metric-val">{placements.stat_3_num || '8 LPA'}</div>
+          <div class="vpm-metric-lbl">{placements.stat_3_label || 'Highest Package'}</div>
+        </div>
+        <div class="vpm-metric-item">
+          <div class="vpm-metric-val">{placements.stat_4_num || '5 LPA'}</div>
+          <div class="vpm-metric-lbl">{placements.stat_4_label || 'Standard / Average Package'}</div>
+        </div>
+        <div class="vpm-metric-item vpm-metric-last">
+          <div class="vpm-metric-val">{placements.stat_5_num}</div>
+          <div class="vpm-metric-lbl">{placements.stat_5_label}</div>
         </div>
       </div>
 
-      <!-- Lower Asymmetric Split: Placement Gallery (Left) + Partners & Achievers (Right) -->
-      <div class="vp-dash-lower">
-        <!-- Left: Placement (4-card 2x2 Bento Grid) -->
-        <div class="vp-dash-panel">
-          <div class="vp-dash-panel-head">
-            <h3 class="vp-subhead" style="margin: 0;">Placement</h3>
-            <div class="vp-track-arrows" style="margin: 0;">
-              <button type="button" class="vp-arrow-btn" id="vpTrackPrev" aria-label="Scroll placement left">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+      <!-- Modern 2-Column Content Split: Gallery Strip (Left) + Career Pathways (Right) -->
+      <div class="vpm-split fade-up">
+        <div class="vpm-gallery-col">
+          <div class="vpm-col-head">
+            <h3 class="vpm-col-title">Placement Highlights</h3>
+            <div class="vpm-nav-btns">
+              <button type="button" class="vpm-nav-btn" id="vpTrackPrev" aria-label="Scroll placement left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
               </button>
-              <button type="button" class="vp-arrow-btn" id="vpTrackNext" aria-label="Scroll placement right">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+              <button type="button" class="vpm-nav-btn" id="vpTrackNext" aria-label="Scroll placement right">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
               </button>
             </div>
           </div>
 
-          <div class="vp-dash-flyers-grid" id="vpCardsTrack">
+          <div class="vpm-gallery-track" id="vpCardsTrack">
             {placementGalleryImgs.map((imgSrc: string, idx: number) => (
-              <div class="vp-flyer-card">
-                <img src={imgSrc} alt={`VEL Pharmacy College Placement ${idx + 1}`} />
+              <div class="vpm-gallery-card">
+                <img src={imgSrc} alt={`VEL Pharmacy College Placement ${idx + 1}`} loading="lazy" />
               </div>
             ))}
           </div>
         </div>
 
-        <!-- Right: Recruiting Partners + Student Achievers & Training -->
-        <div class="vp-dash-side">
-          <div class="vp-dash-panel vp-dash-partners-panel">
-            <h3 class="vp-subhead" style="margin-bottom: 0.9rem;">Our Recruiting Partners</h3>
-            <div class="vp-partners-marquee" aria-label="Recruiting Partners Marquee">
-              <div class="vp-partners-track">
-                {[...recruitingPartners, ...recruitingPartners].map((partner) => (
-                  <div class="vp-partner-rect">
-                    <span class="vp-partner-mark">{partner.code}</span>
-                    <span class="vp-partner-name">{partner.name}</span>
-                  </div>
+        <div class="vpm-pathways-col">
+          <div class="vpm-col-head">
+            <h3 class="vpm-col-title">Student Achievers &amp; Training</h3>
+          </div>
+          <div class="vpm-pathways-viewport">
+            <div class="vpm-pathways-track">
+              <div class="vpm-pathways-list">
+                {achieverCards.slice(0, 3).map((card: any) => (
+                  <a href={card.link} class="vpm-pathway-row">
+                    <div class="vpm-pathway-thumb">
+                      <img src={card.image} alt={card.title} loading="lazy" />
+                    </div>
+                    <div class="vpm-pathway-info">
+                      <span class="vpm-pathway-title">{card.title}</span>
+                      <span class="vpm-pathway-sub">Clinical &amp; Industry Readiness</span>
+                    </div>
+                    <span class="vpm-pathway-arrow" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <div class="vpm-pathways-list" aria-hidden="true">
+                {achieverCards.slice(0, 3).map((card: any) => (
+                  <a href={card.link} class="vpm-pathway-row" tabindex="-1">
+                    <div class="vpm-pathway-thumb">
+                      <img src={card.image} alt={card.title} loading="lazy" />
+                    </div>
+                    <div class="vpm-pathway-info">
+                      <span class="vpm-pathway-title">{card.title}</span>
+                      <span class="vpm-pathway-sub">Clinical &amp; Industry Readiness</span>
+                    </div>
+                    <span class="vpm-pathway-arrow" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                    </span>
+                  </a>
                 ))}
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          <div class="vp-dash-panel">
-            <h3 class="vp-subhead" style="margin-bottom: 0.9rem;">Student Achievers &amp; Training</h3>
-            <div class="vp-dash-achievers-col">
-              {achieverCards[0] && (
-                <a href={achieverCards[0].link} class="vp-achiever-card vp-achiever-wide">
-                  <img src={achieverCards[0].image} alt={achieverCards[0].title} />
-                  <div class="vp-achiever-cap">{achieverCards[0].title}</div>
-                </a>
-              )}
-              {achieverCards.length > 1 && (
-                <div class="vp-dash-achievers-sub">
-                  {achieverCards.slice(1, 3).map((card: any) => (
-                    <a href={card.link} class="vp-achiever-card">
-                      <img src={card.image} alt={card.title} />
-                      <div class="vp-achiever-cap">{card.title}</div>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+      <!-- Clean Full-Width Recruiting Partners Logo Marquee -->
+      <div class="vpm-partners-strip fade-up">
+        <span class="vpm-partners-label">Our Recruiting Partners</span>
+        <div class="vpm-marquee" aria-label="Recruiting Partners Marquee">
+          <div class="vpm-marquee-track">
+            {[...recruitingPartners, ...recruitingPartners].map((partner) => (
+              <div class="vpm-partner-logo-card" title={partner.name}>
+                {partner.logo ? (
+                  <img src={partner.logo} alt={partner.name} loading="lazy" />
+                ) : (
+                  <span class="vpm-partner-badge">{partner.code}</span>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <style>
+    .vp-modern-placements {
+      background: #FFFFFF;
+      padding: 5.5rem 0;
+      border-top: 1px solid rgba(30, 106, 77, 0.08);
+      border-bottom: 1px solid rgba(30, 106, 77, 0.08);
+    }
+    .vpm-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .vpm-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B48A36;
+      background: rgba(214, 181, 109, 0.16);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .vpm-title {
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: #1E6A4D;
+      margin: 0 0 0.6rem;
+      line-height: 1.18;
+    }
+    .vpm-desc {
+      margin: 0;
+      max-width: 640px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: rgba(30, 106, 77, 0.78);
+    }
+    .vpm-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      background: #1E6A4D;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .vpm-cta-btn:hover {
+      background: #154E38;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(30, 106, 77, 0.22);
+    }
+
+    .vpm-metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: #1E6A4D;
+      border-radius: 18px;
+      padding: 1.6rem 0.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 16px 36px rgba(30, 106, 77, 0.14);
+    }
+    .vpm-metric-item {
+      padding: 0.35rem 1.35rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .vpm-metric-last {
+      border-right: none;
+    }
+    .vpm-metric-val {
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 800;
+      color: #D6B56D;
+      line-height: 1.15;
+      margin-bottom: 0.3rem;
+    }
+    .vpm-metric-lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.35;
+    }
+
+    .vpm-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+      margin-bottom: 2.25rem;
+    }
+    .vpm-gallery-col,
+    .vpm-pathways-col {
+      background: #F6F8F6;
+      border: 1px solid rgba(30, 106, 77, 0.1);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .vpm-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .vpm-col-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #1E6A4D;
+      margin: 0;
+    }
+    .vpm-nav-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .vpm-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(30, 106, 77, 0.22);
+      background: #FFFFFF;
+      color: #1E6A4D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .vpm-nav-btn:hover {
+      background: #1E6A4D;
+      color: #FFFFFF;
+      border-color: #1E6A4D;
+    }
+    .vpm-gallery-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      flex: 1;
+      align-items: stretch;
+    }
+    .vpm-gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+    .vpm-gallery-card {
+      flex: 0 0 calc(50% - 0.5rem);
+      scroll-snap-align: start;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #E8EFEA;
+      border: 1px solid rgba(30, 106, 77, 0.12);
+    }
+    .vpm-gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .vpm-gallery-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .vpm-pathways-viewport {
+      overflow: hidden;
+      height: 274px;
+      position: relative;
+      mask-image: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .vpm-pathways-track {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      animation: vpmScrollPathways 14s linear infinite;
+    }
+    .vpm-pathways-viewport:hover .vpm-pathways-track {
+      animation-play-state: paused;
+    }
+    @keyframes vpmScrollPathways {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50%); }
+    }
+    .vpm-pathways-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .vpm-pathway-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 106, 77, 0.1);
+      text-decoration: none;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .vpm-pathway-row:hover {
+      transform: translateX(4px);
+      border-color: #D6B56D;
+      box-shadow: 0 8px 20px rgba(30, 106, 77, 0.08);
+    }
+    .vpm-pathway-thumb {
+      width: 72px;
+      height: 54px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1E6A4D;
+    }
+    .vpm-pathway-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vpm-pathway-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .vpm-pathway-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1E6A4D;
+      line-height: 1.3;
+    }
+    .vpm-pathway-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(30, 106, 77, 0.65);
+    }
+    .vpm-pathway-arrow {
+      color: #B48A36;
+      flex-shrink: 0;
+      display: inline-flex;
+      transition: transform 0.22s ease;
+    }
+    .vpm-pathway-row:hover .vpm-pathway-arrow {
+      transform: translateX(3px);
+    }
+
+    .vpm-partners-strip {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.1rem 1.35rem;
+      border-radius: 16px;
+      background: #F6F8F6;
+      border: 1px solid rgba(30, 106, 77, 0.1);
+      overflow: hidden;
+    }
+    .vpm-partners-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1E6A4D;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-right: 1rem;
+      border-right: 1px solid rgba(30, 106, 77, 0.18);
+    }
+    .vpm-marquee {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .vpm-marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      width: max-content;
+      animation: vpmScrollPartners 28s linear infinite;
+    }
+    .vpm-marquee:hover .vpm-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes vpmScrollPartners {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .vpm-partner-logo-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 54px;
+      min-width: 110px;
+      padding: 0.55rem 1.2rem;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 106, 77, 0.14);
+      box-shadow: 0 2px 8px rgba(30, 106, 77, 0.05);
+      flex-shrink: 0;
+    }
+    .vpm-partner-logo-card img {
+      height: 100%;
+      width: auto;
+      max-width: 130px;
+      object-fit: contain;
+      display: block;
+    }
+    .vpm-partner-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1E6A4D;
+      color: #D6B56D;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 991px) {
+      .vpm-metrics-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem 0;
+      }
+      .vpm-metric-item {
+        border-right: none;
+      }
+      .vpm-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .vp-modern-placements {
+        padding: 4rem 0;
+      }
+      .vpm-metrics-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 1.25rem 0.75rem;
+      }
+      .vpm-metric-last {
+        grid-column: span 2;
+      }
+      .vpm-gallery-card {
+        flex: 0 0 82%;
+      }
+      .vpm-partners-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      .vpm-partners-label {
+        border-right: none;
+        padding-right: 0;
+      }
+      .vpm-marquee {
+        width: 100%;
+      }
+    }
+  </style>
 
   <!-- FREQUENTLY ASKED QUESTIONS -->
   <section class="section section-alt" aria-labelledby="faqTitle">
@@ -1064,13 +1472,34 @@ const customSchema = {
         }, 700);
       }
 
-      // Placements Pathways Horizontal Scroll Arrows
+      // Placements Highlights Horizontal Auto-Scroll + Manual Arrows
       const vpTrack = document.getElementById('vpCardsTrack');
       const vpPrev = document.getElementById('vpTrackPrev');
       const vpNext = document.getElementById('vpTrackNext');
       if (vpTrack) {
-        if (vpPrev) vpPrev.addEventListener('click', () => vpTrack.scrollBy({ left: -300, behavior: 'smooth' }));
-        if (vpNext) vpNext.addEventListener('click', () => vpTrack.scrollBy({ left: 300, behavior: 'smooth' }));
+        const scrollStep = () => {
+          const card = vpTrack.querySelector('.vpm-gallery-card');
+          return card ? card.getBoundingClientRect().width + 16 : 300;
+        };
+        if (vpPrev) vpPrev.addEventListener('click', () => vpTrack.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
+        if (vpNext) vpNext.addEventListener('click', () => vpTrack.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
+
+        let vpPaused = false;
+        vpTrack.addEventListener('mouseenter', () => { vpPaused = true; });
+        vpTrack.addEventListener('mouseleave', () => { vpPaused = false; });
+        vpTrack.addEventListener('touchstart', () => { vpPaused = true; }, { passive: true });
+        vpTrack.addEventListener('touchend', () => { vpPaused = false; });
+
+        setInterval(() => {
+          if (vpPaused) return;
+          const maxScroll = vpTrack.scrollWidth - vpTrack.clientWidth;
+          if (maxScroll <= 4) return;
+          if (vpTrack.scrollLeft >= maxScroll - 8) {
+            vpTrack.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            vpTrack.scrollBy({ left: scrollStep(), behavior: 'smooth' });
+          }
+        }, 2800);
       }
 
       // More Questions FAQ Toggle
